@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Follow a Qwen decision through the model
 
+The [covariance restoration study](research/ternary2/README.md) completed 432 native CPU/Metal responses. Local development error fell from 57.44% to 46.96%, with no correct opposite-rule pairs. The protected variant preserved all eight original controls. No candidate was promoted.
+
 The [research handoff in Italian](NEXT_STEPS_CODEX.txt) summarizes the results and proposes the next comparison.
 
 The [ternary study](research/ternary/README.md) completed 960 CPU/Metal responses without retraining. Restoring 64 activation-selected columns reduced local error but lost correct responses against the original. Ternarizing all 168 block matrices lost every control. No candidate was promoted.

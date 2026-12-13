@@ -11,12 +11,13 @@ ARMS=('original','ternary','random','diagonal','covariance','protected')
 def read(p):return json.loads(Path(p).read_bytes())
 def run(raw=False):
     meta=read(HERE/'weights.json');result={}
+    insist(all(sha(HERE/k)==v for k,v in meta['signature'].items()),'frozen study changed')
     for split in ('development','test'):
         result[split]={}
         for arm in ARMS:
             docs=[read(HERE/f'{split}-{b}-{arm}.json') for b in ('cpu','metal')]
             for b,d in zip(('cpu','metal'),docs):
-                insist(d['model']==meta['artifacts'][arm] and d['weights']==sha(HERE/'weights.json'),'binding')
+                insist(d['model']==meta['artifacts'][arm] and d['weights']==sha(HERE/'weights.json') and d['signature']==meta['signature'] and d['native']==meta['native'],'binding')
                 insist(d['summary']==totals(cases(split),d['rows']),'summary')
                 for v,r in zip(cases(split),d['rows'],strict=True):
                     insist(r['grade']==assess(v,r['text'],r['ended']),'grade')

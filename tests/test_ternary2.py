@@ -30,3 +30,16 @@ class Selection(unittest.TestCase):
             for v in cases(split):
                 self.assertNotIn(v['prompt'],prompts);prompts.add(v['prompt'])
                 self.assertTrue(assess(v,v['ref'],True)['ok'],v['id'])
+    def test_published_audit_and_tampered_grade(self):
+        from research.ternary2.verify import verify
+        from research.ternary2 import audit
+        from unittest.mock import patch
+        self.assertTrue(verify())
+        original=audit.read
+        def changed(path):
+            doc=original(path)
+            if str(path).endswith('test-cpu-original.json'):
+                doc['rows'][0]['grade']['ok']=not doc['rows'][0]['grade']['ok']
+            return doc
+        with patch.object(audit,'read',side_effect=changed),self.assertRaises(ValueError):
+            audit.run()

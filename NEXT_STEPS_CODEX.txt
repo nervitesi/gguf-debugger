@@ -1,8 +1,16 @@
-PROMPT DI RIPRESA · GGUF DEBUGGER · 13 DICEMBRE 2026
+PROMPT DI RIPRESA · GGUF DEBUGGER · FASE CONCLUSA
 
 Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
 
-PRIMO PASSO
+STATO DOPO L’ESECUZIONE DEL PIANO
+
+La prova in research/ternary2 è conclusa. Leggi research/ternary2/README.md e research/ternary2/journal.md. Sono completate 432 risposte native CPU/Metal e l’audit. La covarianza riduce l’errore di sviluppo dal 57,44% al 46,96%. Nessuna coppia di regole opposte corretta da alcun candidato. Il ripristino protetto conserva gli otto controlli originali, gli altri ne perdono uno. Nessun candidato promosso. I valori ripristinati vengono dall’originale. Questi 60 prompt sono ora osservati. Conserva il piano sotto come documentazione dell’esperimento eseguito.
+
+    python3 -B -S -m research.ternary2.verify
+
+La prosecuzione richiede una nuova ipotesi e una nuova preregistrazione. Nel rapporto è proposta la misura causale della sensibilità dei logits, incluso EOS. È una possibilità ancora da verificare. La ricostruzione dell’originale conserva anche i suoi errori. Per correggerli serve definire l’effetto voluto sulla costruzione del codice.
+
+VERIFICHE DELLE FASI PRECEDENTI
 
 Leggi research/ternary/README.md, research/ternary/protocol.md e research/ternary/journal.md. Verifica lo stato del checkout e i risultati pubblicati. Dalla radice del progetto usa Python 3.11 o successivo. Questi comandi lavorano sui dati registrati senza avviare inferenze.
 
@@ -24,7 +32,7 @@ COSA ABBIAMO MISURATO
 
 • CPU e Metal. Nel replay a prefisso fissato il token vincente coincide in tutte le 2.850 posizioni. In generazione libera coincidono 477 sequenze su 480. I controlli con e senza tracing hanno scarto nullo su 280 righe. Sono due esecuzioni degli stessi problemi. Nessun candidato è stato promosso.
 
-PROSSIMA IPOTESI DA PREREGISTRARE · PROVA ANCORA DA ESEGUIRE
+PIANO PREREGISTRATO ED ESEGUITO IN RESEARCH/TERNARY2 · CONSERVATO COME STORIA DELLA PROVA
 
 A parità di 64 colonne ripristinate nel blocco 14, tenere conto delle correlazioni fra attivazioni aiuta a conservare le risposte corrette? Proteggere anche le direzioni di uscita che influenzano la scelta dell’operatore e la fine della risposta dà un beneficio ulteriore?
 

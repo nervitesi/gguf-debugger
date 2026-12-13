@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Segui una decisione di Qwen nel modello
 
+La [ricostruzione con covarianza](research/ternary2/README.md) completa 432 risposte native CPU/Metal. L’errore locale scende dal 57,44% al 46,96%, senza correggere coppie di regole opposte. La variante protetta conserva gli otto controlli originali. Nessun candidato promosso.
+
 Il [prompt di ripresa](NEXT_STEPS_CODEX.txt) riassume i risultati e propone il prossimo confronto.
 
 La [prova dei pesi ternari](research/ternary/README.md) ha completato 960 risposte CPU/Metal senza riaddestramento. Ripristinare 64 colonne selezionate dalle attivazioni riduce lo scarto locale ma perde risposte rispetto all’originale. La conversione di 168 matrici perde tutti i controlli. Nessun candidato promosso.
