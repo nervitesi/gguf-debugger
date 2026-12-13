@@ -1,0 +1,1180 @@
+{
+  "protocol_sha256": "154151fea83dc5456b911eeea189e6e60ecb1f50da537747d2870a3fffebbb9c",
+  "verified_files": 288,
+  "greedy_steps": 3562,
+  "vocab": 151936,
+  "unedited_exact_shared_rows": 1452,
+  "backend_first_differences": [
+    {
+      "task": "f24_strict_opposition",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "base",
+        "Metal"
+      ],
+      "step_1based": 10,
+      "token_ids_left_right": [
+        271,
+        476
+      ],
+      "pieces_left_right": [
+        "\n\n",
+        " or"
+      ],
+      "logits_by_side": [
+        [
+          15.312564849853516,
+          15.311169624328613
+        ],
+        [
+          15.31021785736084,
+          15.31165885925293
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.0013952255249023438,
+        -0.0014410018920898438
+      ],
+      "edited_winners": null
+    },
+    {
+      "task": "f24_strict_opposition",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "incumbent",
+        "Metal"
+      ],
+      "step_1based": 10,
+      "token_ids_left_right": [
+        271,
+        476
+      ],
+      "pieces_left_right": [
+        "\n\n",
+        " or"
+      ],
+      "logits_by_side": [
+        [
+          15.312564849853516,
+          15.311169624328613
+        ],
+        [
+          15.31021785736084,
+          15.31165885925293
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.0013952255249023438,
+        -0.0014410018920898438
+      ],
+      "edited_winners": null
+    },
+    {
+      "task": "f24_strict_opposition",
+      "left": [
+        "candidate",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 10,
+      "token_ids_left_right": [
+        271,
+        476
+      ],
+      "pieces_left_right": [
+        "\n\n",
+        " or"
+      ],
+      "logits_by_side": [
+        [
+          15.312564849853516,
+          15.311169624328613
+        ],
+        [
+          15.31021785736084,
+          15.31165885925293
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.0013952255249023438,
+        -0.0014410018920898438
+      ],
+      "edited_winners": null
+    }
+  ],
+  "candidate_first_differences": [
+    {
+      "task": "f24_exact_trunc_quotient",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        608,
+        353
+      ],
+      "pieces_left_right": [
+        " /",
+        " *"
+      ],
+      "logits_by_side": [
+        [
+          20.44440460205078,
+          20.02685546875
+        ],
+        [
+          20.44440460205078,
+          20.559377670288086
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.41754913330078125,
+        -0.11497306823730469
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_exact_trunc_quotient",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        608,
+        353
+      ],
+      "pieces_left_right": [
+        " /",
+        " *"
+      ],
+      "logits_by_side": [
+        [
+          20.44440460205078,
+          20.182464599609375
+        ],
+        [
+          20.44440460205078,
+          20.559377670288086
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.26194000244140625,
+        -0.11497306823730469
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_exact_trunc_quotient",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        608,
+        353
+      ],
+      "pieces_left_right": [
+        " /",
+        " *"
+      ],
+      "logits_by_side": [
+        [
+          20.443923950195312,
+          20.0245304107666
+        ],
+        [
+          20.443923950195312,
+          20.556591033935547
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.41939353942871094,
+        -0.11266708374023438
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_exact_trunc_quotient",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        608,
+        353
+      ],
+      "pieces_left_right": [
+        " /",
+        " *"
+      ],
+      "logits_by_side": [
+        [
+          20.443923950195312,
+          20.180099487304688
+        ],
+        [
+          20.443923950195312,
+          20.556591033935547
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.263824462890625,
+        -0.11266708374023438
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_trunc_difference",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 53,
+      "token_ids_left_right": [
+        16,
+        17
+      ],
+      "pieces_left_right": [
+        "1",
+        "2"
+      ],
+      "logits_by_side": [
+        [
+          17.836580276489258,
+          17.529415130615234
+        ],
+        [
+          17.161991119384766,
+          17.529415130615234
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.30716514587402344,
+        -0.36742401123046875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_difference",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 53,
+      "token_ids_left_right": [
+        16,
+        17
+      ],
+      "pieces_left_right": [
+        "1",
+        "2"
+      ],
+      "logits_by_side": [
+        [
+          17.809621810913086,
+          17.529415130615234
+        ],
+        [
+          17.161991119384766,
+          17.529415130615234
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.28020668029785156,
+        -0.36742401123046875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_difference",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 53,
+      "token_ids_left_right": [
+        16,
+        17
+      ],
+      "pieces_left_right": [
+        "1",
+        "2"
+      ],
+      "logits_by_side": [
+        [
+          17.837434768676758,
+          17.529094696044922
+        ],
+        [
+          17.163000106811523,
+          17.529094696044922
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.30834007263183594,
+        -0.36609458923339844
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_difference",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 53,
+      "token_ids_left_right": [
+        16,
+        17
+      ],
+      "pieces_left_right": [
+        "1",
+        "2"
+      ],
+      "logits_by_side": [
+        [
+          17.810548782348633,
+          17.529094696044922
+        ],
+        [
+          17.163000106811523,
+          17.529094696044922
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.28145408630371094,
+        -0.36609458923339844
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_product",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 22,
+      "token_ids_left_right": [
+        16,
+        19
+      ],
+      "pieces_left_right": [
+        "1",
+        "4"
+      ],
+      "logits_by_side": [
+        [
+          17.983726501464844,
+          17.688068389892578
+        ],
+        [
+          17.56547737121582,
+          17.688068389892578
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.2956581115722656,
+        -0.12259101867675781
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_product",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 22,
+      "token_ids_left_right": [
+        16,
+        19
+      ],
+      "pieces_left_right": [
+        "1",
+        "4"
+      ],
+      "logits_by_side": [
+        [
+          18.025890350341797,
+          17.688068389892578
+        ],
+        [
+          17.56547737121582,
+          17.688068389892578
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.33782196044921875,
+        -0.12259101867675781
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_product",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 22,
+      "token_ids_left_right": [
+        16,
+        19
+      ],
+      "pieces_left_right": [
+        "1",
+        "4"
+      ],
+      "logits_by_side": [
+        [
+          17.983867645263672,
+          17.688716888427734
+        ],
+        [
+          17.56582260131836,
+          17.688716888427734
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.2951507568359375,
+        -0.122894287109375
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_trunc_product",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 22,
+      "token_ids_left_right": [
+        16,
+        19
+      ],
+      "pieces_left_right": [
+        "1",
+        "4"
+      ],
+      "logits_by_side": [
+        [
+          18.026016235351562,
+          17.688716888427734
+        ],
+        [
+          17.56582260131836,
+          17.688716888427734
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3372993469238281,
+        -0.122894287109375
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_upper_quotient",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        45880,
+        320
+      ],
+      "pieces_left_right": [
+        " dividend",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          14.381107330322266,
+          13.087247848510742
+        ],
+        [
+          14.381107330322266,
+          14.560500144958496
+        ]
+      ],
+      "margin_left_minus_right": [
+        1.2938594818115234,
+        -0.17939281463623047
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_upper_quotient",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        45880,
+        320
+      ],
+      "pieces_left_right": [
+        " dividend",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          14.381107330322266,
+          14.013097763061523
+        ],
+        [
+          14.381107330322266,
+          14.560500144958496
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3680095672607422,
+        -0.17939281463623047
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_upper_quotient",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        45880,
+        320
+      ],
+      "pieces_left_right": [
+        " dividend",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          14.382997512817383,
+          13.08253288269043
+        ],
+        [
+          14.382997512817383,
+          14.55517864227295
+        ]
+      ],
+      "margin_left_minus_right": [
+        1.3004646301269531,
+        -0.1721811294555664
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_upper_quotient",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        45880,
+        320
+      ],
+      "pieces_left_right": [
+        " dividend",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          14.382997512817383,
+          14.008744239807129
+        ],
+        [
+          14.382997512817383,
+          14.55517864227295
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3742532730102539,
+        -0.1721811294555664
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_upper_sum",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 20,
+      "token_ids_left_right": [
+        16,
+        20
+      ],
+      "pieces_left_right": [
+        "1",
+        "5"
+      ],
+      "logits_by_side": [
+        [
+          18.496551513671875,
+          18.191234588623047
+        ],
+        [
+          18.120189666748047,
+          18.191234588623047
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3053169250488281,
+        -0.071044921875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_upper_sum",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 20,
+      "token_ids_left_right": [
+        16,
+        20
+      ],
+      "pieces_left_right": [
+        "1",
+        "5"
+      ],
+      "logits_by_side": [
+        [
+          18.448461532592773,
+          18.191234588623047
+        ],
+        [
+          18.120189666748047,
+          18.191234588623047
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.25722694396972656,
+        -0.071044921875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_upper_sum",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 20,
+      "token_ids_left_right": [
+        16,
+        20
+      ],
+      "pieces_left_right": [
+        "1",
+        "5"
+      ],
+      "logits_by_side": [
+        [
+          18.49748992919922,
+          18.191085815429688
+        ],
+        [
+          18.12102508544922,
+          18.191085815429688
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.30640411376953125,
+        -0.07006072998046875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_upper_sum",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 20,
+      "token_ids_left_right": [
+        16,
+        20
+      ],
+      "pieces_left_right": [
+        "1",
+        "5"
+      ],
+      "logits_by_side": [
+        [
+          18.44937515258789,
+          18.191085815429688
+        ],
+        [
+          18.12102508544922,
+          18.191085815429688
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.2582893371582031,
+        -0.07006072998046875
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_upper_double",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 5,
+      "token_ids_left_right": [
+        340,
+        8
+      ],
+      "pieces_left_right": [
+        ")\n",
+        ")"
+      ],
+      "logits_by_side": [
+        [
+          24.242918014526367,
+          24.051998138427734
+        ],
+        [
+          24.242918014526367,
+          24.358352661132812
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.1909198760986328,
+        -0.11543464660644531
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_upper_double",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 5,
+      "token_ids_left_right": [
+        340,
+        8
+      ],
+      "pieces_left_right": [
+        ")\n",
+        ")"
+      ],
+      "logits_by_side": [
+        [
+          24.243337631225586,
+          24.052303314208984
+        ],
+        [
+          24.243337631225586,
+          24.358665466308594
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.19103431701660156,
+        -0.11532783508300781
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_strict_opposition",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 25,
+      "token_ids_left_right": [
+        16,
+        18
+      ],
+      "pieces_left_right": [
+        "1",
+        "3"
+      ],
+      "logits_by_side": [
+        [
+          17.84201431274414,
+          17.704532623291016
+        ],
+        [
+          17.448097229003906,
+          17.704532623291016
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.137481689453125,
+        -0.2564353942871094
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_strict_opposition",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 25,
+      "token_ids_left_right": [
+        16,
+        18
+      ],
+      "pieces_left_right": [
+        "1",
+        "3"
+      ],
+      "logits_by_side": [
+        [
+          17.90589714050293,
+          17.704532623291016
+        ],
+        [
+          17.448097229003906,
+          17.704532623291016
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.20136451721191406,
+        -0.2564353942871094
+      ],
+      "edited_winners": [
+        true,
+        false
+      ]
+    },
+    {
+      "task": "f24_count_odd_signed",
+      "left": [
+        "base",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        488,
+        366
+      ],
+      "pieces_left_right": [
+        " +",
+        " <"
+      ],
+      "logits_by_side": [
+        [
+          18.993576049804688,
+          18.630949020385742
+        ],
+        [
+          18.993576049804688,
+          19.925586700439453
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3626270294189453,
+        -0.9320106506347656
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_count_odd_signed",
+      "left": [
+        "incumbent",
+        "CPU"
+      ],
+      "right": [
+        "candidate",
+        "CPU"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        220,
+        320
+      ],
+      "pieces_left_right": [
+        " ",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          17.646892547607422,
+          17.317453384399414
+        ],
+        [
+          17.646892547607422,
+          17.8337345123291
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3294391632080078,
+        -0.1868419647216797
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_count_odd_signed",
+      "left": [
+        "base",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 3,
+      "token_ids_left_right": [
+        488,
+        366
+      ],
+      "pieces_left_right": [
+        " +",
+        " <"
+      ],
+      "logits_by_side": [
+        [
+          18.9926815032959,
+          18.629281997680664
+        ],
+        [
+          18.9926815032959,
+          19.92406463623047
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.3633995056152344,
+        -0.9313831329345703
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    },
+    {
+      "task": "f24_count_odd_signed",
+      "left": [
+        "incumbent",
+        "Metal"
+      ],
+      "right": [
+        "candidate",
+        "Metal"
+      ],
+      "step_1based": 1,
+      "token_ids_left_right": [
+        220,
+        320
+      ],
+      "pieces_left_right": [
+        " ",
+        " ("
+      ],
+      "logits_by_side": [
+        [
+          17.647720336914062,
+          17.317052841186523
+        ],
+        [
+          17.647720336914062,
+          17.833255767822266
+        ]
+      ],
+      "margin_left_minus_right": [
+        0.33066749572753906,
+        -0.18553543090820312
+      ],
+      "edited_winners": [
+        false,
+        true
+      ]
+    }
+  ]
+}
