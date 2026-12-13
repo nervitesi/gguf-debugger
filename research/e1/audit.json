@@ -1,0 +1,20 @@
+{
+  "status": "verified_native_captures",
+  "captures": 160,
+  "frames": 2168,
+  "files": 800,
+  "max_selected_logit_error": 1.9354352502887195e-06,
+  "raw_states_equal_to_npz": true,
+  "counts": {
+    "plain": 80,
+    "in_context": 80
+  },
+  "receipt_sha256": {
+    "protocol": "522077a1b213e8113aa1ce04dc5003c458213654b302a83739dbd41560ef9a86",
+    "freeze": "b4bcd66b3f126362ef9c61aacd92405fa73ab8d016ff96e78327b5458bf492da",
+    "attempt": "cc84a26bf257f6f245a775961e062a6a5eeac08dbdc91459bd39c2bc0ba37c9b",
+    "results": "ecdf4eb00670a151d2cc3e2767b6ef7853eda2b6eaa70d081f6c03b86a3195a0"
+  },
+  "lab_audit_sha256": "fad4407d60a159ef96583c1980cf73dd05d10ed48bb2750ae2d1fd75e2a04d47",
+  "native_inference_retries": 0
+}
