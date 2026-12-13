@@ -19,3 +19,11 @@ Nel campione indipendente di due richieste di sviluppo, per tutti e cinque i mod
 Verificati Gitea 8a3ac12 e GitHub 85783ab. Ripristinare tutte le colonne della proiezione ternaria produce nuovamente l'esatto SHA-256 del GGUF originale. L'[ambiente](environment.json) conserva le impronte dei due binari, del fit e delle due basi.
 
 Sui primi tre bracci CPU completati, i conteggi delle funzioni coincidono con Metal. Il ternario locale supera 2.609 ingressi vicini su CPU e 2.615 su Metal, con una sequenza libera diversa. L'originale ha la differenza di sequenza già osservata in E2. La ricostruzione selettiva coincide sui token fra dispositivi.
+
+## Chiusura del confronto
+
+Confermati Gitea 2f04619 e GitHub d465d16. Completate tutte le 960 generazioni. Nessuna promozione. La conversione globale perde tutti i controlli su entrambi i dispositivi e non termina entro 64 token. I risultati della selezione dalle attivazioni coincidono fra dispositivi ma non recuperano funzioni complete. Il casuale perde anche test-guard-08 sulla CPU, generando testo extra.
+
+Riletti 433.017.600 valori dei logits su 2.850 posizioni forzate. Nessun cambio di vincitore CPU/Metal. Scarto massimo assoluto 0,0283231735. In generazione libera coincidono 477 sequenze su 480 coppie di esecuzioni. Le differenze riguardano originale, ternario locale e casuale, una per braccio. Le sequenze dell'originale riproducono esattamente quelle E2 sul proprio dispositivo.
+
+Sei test specifici superati. L'audit funziona con Python 3.12 e 3.14 senza pacchetti esterni. SHA-256 della ricevuta eb15c1c352ef77266ef729bf3b6267d78fba9103613294196f535390cca04a7d. Conservati candidati e file grezzi per controlli futuri. Le copie duplicate della verifica di esportazione e della ricostruzione completa sono state rimosse automaticamente.

@@ -20,6 +20,19 @@ def audit():
            and book['source']==ORIGINAL and book['source_unchanged'] and book['tasks']==digest(cases('test')),
            'registration')
     pieces={int(k):bytes.fromhex(v) for k,v in read('logits.json')['pieces'].items()}
+    insist(book['shape']==[896,896] and len(book['columns'])==len(book['random'])==64
+           and len(set(book['random']))==64 and all(0<=i<896 for i in book['random'])
+           and book['columns']==sorted(range(896),key=lambda i:(-book['scores'][i],i))[:64],
+           'column selection')
+    tensors=read('tensors.json')
+    for arm in ARMS[1:]:
+        insist(tensors[arm]['sha256']==book['artifacts'][arm] and
+               tensors[arm]['changed']==book[arm+'_changed'] and
+               len(tensors[arm]['changed'])==(168 if arm=='global' else 1),'tensor boundaries')
+    tracing=read('tracing.json')
+    insist(tracing['weights']==sha(HERE/'weights.json'),'tracing binding')
+    insist(all(x['rows']==14 and x['max_error']==0 and x['top_changes']==0
+               for b in tracing['results'].values() for a in b.values() for x in a),'tracing parity')
     output={}
     rows={}
     for b in ('cpu','metal'):
@@ -54,6 +67,11 @@ def audit():
         changed=sum(sum(x!=y for x,y in zip(c['forced'],m['forced'],strict=True))
                     for c,m in zip(rows['cpu'][a],rows['metal'][a],strict=True) if 'forced' in c)
         insist(changed==log['arms'][a]['top_changes'],'top agreement')
+        steps=log['arms'][a]['steps']
+        insist(sum(len(s['maxima']) for s in steps)==log['arms'][a]['frames'] and
+               sum(s['changed'] for s in steps)==changed and
+               max(max(s['maxima']) for s in steps)==log['arms'][a]['max_error'] and
+               log['arms'][a]['logit_pairs']==151936*log['arms'][a]['frames'],'logit reduction')
         agreement[a]=dict(free_differences=different,**log['arms'][a])
     return dict(weights=sha(HERE/'weights.json'),scores=output,agreement=agreement,
                 files={p.name:sha(p) for p in HERE.glob('*') if p.suffix in ('.json','.py') and p.name!='audit.json'})
@@ -90,13 +108,19 @@ def raw():
 if __name__=='__main__':
     p=argparse.ArgumentParser()
     p.add_argument('--raw',action='store_true')
+    p.add_argument('--check-raw',action='store_true')
     p.add_argument('--record',action='store_true')
     args=p.parse_args()
     def save(path,obj):
         with path.open('xb') as f:
             f.write(encoded(obj)+b'\n')
-    if args.raw:
-        save(HERE/'logits.json',raw())
+    if args.raw or args.check_raw:
+        measured=raw()
+        if args.check_raw:
+            insist(measured==read('logits.json'),'raw logit audit changed')
+            print('All raw logits verified')
+        else:
+            save(HERE/'logits.json',measured)
     else:
         result=audit()
         if args.record:save(HERE/'audit.json',result)

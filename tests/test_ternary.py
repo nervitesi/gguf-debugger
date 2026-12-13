@@ -3,6 +3,21 @@ import numpy as np
 from research.ternary.study import ternary, columns, restored
 
 class Ternary(unittest.TestCase):
+    def test_published_audit(self):
+        from research.ternary.audit import audit, read
+        self.assertEqual(audit(),read('audit.json'))
+
+    def test_bad_selection_rejected(self):
+        import copy
+        from unittest.mock import patch
+        from research.ternary import audit
+        actual=audit.read
+        catalog=copy.deepcopy(actual('weights.json'))
+        catalog['columns'][0]=catalog['columns'][1]
+        with patch.object(audit,'read',side_effect=lambda name:catalog if name=='weights.json' else actual(name)):
+            with self.assertRaisesRegex(ValueError,'column selection'):
+                audit.audit()
+
     def test_symbols_and_zero_rows(self):
         w=np.array([[0,0,0],[-3,0,3]],dtype='<f2')
         t,s,a=ternary(w)
