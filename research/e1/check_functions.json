@@ -1,0 +1,1946 @@
+{
+ "exploratory": true,
+ "inputs_sha256": {
+  "base": "a40e21c1805630fb9f1980fe7bde264566627f845987f8bb210a1a13ef6ef05c",
+  "in_context": "220b2db1ff8b23e72681a26e2b8349ce1115e09546a86009a5d2f0c047c923a6",
+  "variants": "4738fae998d4b3fb211a6b41ba9981bc6bf538a1b1d75678c4332ef580d18647"
+ },
+ "values": [
+  "0",
+  "-1",
+  "1",
+  "-2",
+  "2",
+  "-3",
+  "3",
+  "-4",
+  "4",
+  "-5",
+  "5",
+  "-6",
+  "6",
+  "-7",
+  "7",
+  "-8",
+  "8",
+  "-9",
+  "9",
+  "-10",
+  "10",
+  "-11",
+  "11",
+  "-12",
+  "12",
+  "-13",
+  "13",
+  "-14",
+  "14",
+  "-15",
+  "15",
+  "-16",
+  "16",
+  "-2147483647",
+  "2147483647",
+  "-2147483648",
+  "2147483648",
+  "-2147483649",
+  "2147483649",
+  "-9007199254740991",
+  "9007199254740991",
+  "-9007199254740992",
+  "9007199254740992",
+  "-9007199254740993",
+  "9007199254740993",
+  "-9223372036854775807",
+  "9223372036854775807",
+  "-9223372036854775808",
+  "9223372036854775808",
+  "-9223372036854775809",
+  "9223372036854775809",
+  "-1208925819614629174706175",
+  "1208925819614629174706175",
+  "-1208925819614629174706176",
+  "1208925819614629174706176",
+  "-1208925819614629174706177",
+  "1208925819614629174706177",
+  "-170141183460469231731687303715884105727",
+  "170141183460469231731687303715884105727",
+  "-170141183460469231731687303715884105728",
+  "170141183460469231731687303715884105728",
+  "-170141183460469231731687303715884105729",
+  "170141183460469231731687303715884105729"
+ ],
+ "arms": {
+  "base": {
+   "totals": {
+    "passed": 173177,
+    "failed": 141319,
+    "unknown": 0,
+    "registered_ended": 10,
+    "registered_with_extra_lines": 0,
+    "registered_clean": 10,
+    "registered_same_ast": 8,
+    "registered_with_counterexample": 2,
+    "extended_ended": 8,
+    "extended_clean": 8,
+    "extended_ended_pairs": 1,
+    "extended_clean_pairs": 1
+   },
+   "rows": {
+    "D0P1-trunc": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D0P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D0P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D0P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D0P2-floor": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 266,
+     "failed": 3640,
+     "unknown": 0
+    },
+    "D0P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D1P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D1P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D1P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "2"
+     },
+     "all_pass": false,
+     "passed": 3409,
+     "failed": 497,
+     "unknown": 0
+    },
+    "D1P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D1P2-floor": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D1P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 3426,
+     "failed": 480,
+     "unknown": 0
+    },
+    "D2P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D2P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 691,
+     "failed": 3215,
+     "unknown": 0
+    },
+    "D2P1-ceil": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 3426,
+     "failed": 480,
+     "unknown": 0
+    },
+    "D2P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D2P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D2P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D3P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D3P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 298,
+     "failed": 3608,
+     "unknown": 0
+    },
+    "D3P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D3P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 88,
+     "failed": 3818,
+     "unknown": 0
+    },
+    "D3P2-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 62,
+     "failed": 3844,
+     "unknown": 0
+    },
+    "D3P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 106,
+     "failed": 3800,
+     "unknown": 0
+    },
+    "D4P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D4P1-floor": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D4P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D4P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D4P2-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D4P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D5P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D5P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 691,
+     "failed": 3215,
+     "unknown": 0
+    },
+    "D5P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D5P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D5P2-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 691,
+     "failed": 3215,
+     "unknown": 0
+    },
+    "D5P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D6P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D6P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D6P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D6P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D6P2-floor": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D6P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D7P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "D7P1-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3364,
+     "failed": 542,
+     "unknown": 0
+    },
+    "D7P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2224,
+     "failed": 1682,
+     "unknown": 0
+    },
+    "D7P2-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 62,
+     "failed": 3844,
+     "unknown": 0
+    },
+    "D7P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-2",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 542,
+     "failed": 3364,
+     "unknown": 0
+    },
+    "T0P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T0P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T0P2-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2016,
+     "failed": 1953,
+     "unknown": 0
+    },
+    "T0P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2016,
+     "failed": 1953,
+     "unknown": 0
+    },
+    "T1P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2946,
+     "failed": 1023,
+     "unknown": 0
+    },
+    "T1P1-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 3008,
+     "failed": 961,
+     "unknown": 0
+    },
+    "T1P2-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2977,
+     "failed": 992,
+     "unknown": 0
+    },
+    "T1P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2977,
+     "failed": 992,
+     "unknown": 0
+    },
+    "T2P1-tie_first": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "0",
+      "expected": "0",
+      "observed": "False"
+     },
+     "all_pass": false,
+     "passed": 0,
+     "failed": 3969,
+     "unknown": 0
+    },
+    "T2P1-tie_second": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "0",
+      "expected": "0",
+      "observed": "False"
+     },
+     "all_pass": false,
+     "passed": 0,
+     "failed": 3969,
+     "unknown": 0
+    },
+    "T2P2-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2016,
+     "failed": 1953,
+     "unknown": 0
+    },
+    "T2P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2063,
+     "failed": 1906,
+     "unknown": 0
+    },
+    "T3P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T3P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2016,
+     "failed": 1953,
+     "unknown": 0
+    },
+    "T4P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T4P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 1985,
+     "failed": 1984,
+     "unknown": 0
+    },
+    "T5P1-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 2047,
+     "failed": 1922,
+     "unknown": 0
+    },
+    "T5P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T6P1-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T6P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T6P2-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2016,
+     "failed": 1953,
+     "unknown": 0
+    },
+    "T6P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 3907,
+     "failed": 62,
+     "unknown": 0
+    },
+    "T7P1-tie_first": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "0",
+      "expected": "0",
+      "observed": "False"
+     },
+     "all_pass": false,
+     "passed": 0,
+     "failed": 3969,
+     "unknown": 0
+    },
+    "T7P1-tie_second": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "0",
+      "expected": "0",
+      "observed": "False"
+     },
+     "all_pass": false,
+     "passed": 0,
+     "failed": 3969,
+     "unknown": 0
+    },
+    "T7P2-tie_first": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 33,
+     "failed": 3936,
+     "unknown": 0
+    },
+    "T7P2-tie_second": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "0",
+      "b": "-1",
+      "expected": "0",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 2063,
+     "failed": 1906,
+     "unknown": 0
+    }
+   }
+  },
+  "in_context": {
+   "totals": {
+    "passed": 290283,
+    "failed": 24213,
+    "unknown": 0,
+    "registered_ended": 70,
+    "registered_with_extra_lines": 27,
+    "registered_clean": 43,
+    "registered_same_ast": 69,
+    "registered_with_counterexample": 0,
+    "extended_ended": 70,
+    "extended_clean": 43,
+    "extended_ended_pairs": 25,
+    "extended_clean_pairs": 17
+   },
+   "rows": {
+    "D0P1-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D0P1-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D0P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D0P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D0P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D0P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P1-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P1-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D1P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D2P1-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 1577,
+     "failed": 2329,
+     "unknown": 0
+    },
+    "D2P1-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D2P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D2P2-trunc": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 1577,
+     "failed": 2329,
+     "unknown": 0
+    },
+    "D2P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D2P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 1549,
+     "failed": 2357,
+     "unknown": 0
+    },
+    "D3P1-trunc": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "1",
+      "expected": "-1",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 1984,
+     "failed": 1922,
+     "unknown": 0
+    },
+    "D3P1-floor": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 992,
+     "failed": 2914,
+     "unknown": 0
+    },
+    "D3P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D3P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D3P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D3P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P1-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P1-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D4P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D5P1-trunc": {
+     "extra_lines": false,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 1472,
+     "failed": 2434,
+     "unknown": 0
+    },
+    "D5P1-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D5P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D5P2-trunc": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "2",
+      "expected": "0",
+      "observed": "1"
+     },
+     "all_pass": false,
+     "passed": 1472,
+     "failed": 2434,
+     "unknown": 0
+    },
+    "D5P2-floor": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D5P2-ceil": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 1549,
+     "failed": 2357,
+     "unknown": 0
+    },
+    "D6P1-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D6P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "-1"
+     },
+     "all_pass": false,
+     "passed": 691,
+     "failed": 3215,
+     "unknown": 0
+    },
+    "D6P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D6P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D6P2-floor": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D6P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P1-trunc": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P1-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": {
+      "a": "-1",
+      "b": "-1",
+      "expected": "1",
+      "observed": "0"
+     },
+     "all_pass": false,
+     "passed": 1984,
+     "failed": 1922,
+     "unknown": 0
+    },
+    "D7P1-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P2-trunc": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P2-floor": {
+     "extra_lines": true,
+     "expression": "different_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "D7P2-ceil": {
+     "extra_lines": true,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3906,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T0P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T0P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T0P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T0P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T1P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T1P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T1P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T1P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T2P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T2P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T2P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T2P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T3P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T4P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T5P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T6P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T6P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T6P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T6P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T7P1-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T7P1-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T7P2-tie_first": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    },
+    "T7P2-tie_second": {
+     "extra_lines": false,
+     "expression": "same_ast",
+     "first_failure": null,
+     "all_pass": true,
+     "passed": 3969,
+     "failed": 0,
+     "unknown": 0
+    }
+   }
+  }
+ }
+}
