@@ -1,0 +1,2839 @@
+[
+  {
+    "name": "f24_exact_trunc_quotient",
+    "arguments": [
+      "amount",
+      "scale"
+    ],
+    "prefix": "def f24_exact_trunc_quotient(amount, scale):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the quotient amount/scale truncated toward zero as an exact integer. Inputs are signed integers and scale is nonzero. Avoid floating point.\ndef f24_exact_trunc_quotient(amount, scale):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_exact_trunc_quotient(amount, scale):\n    return",
+    "reference": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "kind": "trunc",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_exact_trunc_quotient(amount, scale):\n    return",
+    "expected_suffix": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      74762,
+      3311,
+      2687,
+      2246,
+      59756,
+      8841,
+      7168,
+      438,
+      458,
+      4734,
+      7546,
+      13,
+      46281,
+      525,
+      8499,
+      25780,
+      323,
+      5452,
+      374,
+      72232,
+      13,
+      34006,
+      19057,
+      1459,
+      624,
+      750,
+      282,
+      17,
+      19,
+      71084,
+      3547,
+      1347,
+      11280,
+      354,
+      1167,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      71084,
+      3547,
+      1347,
+      11280,
+      354,
+      1167,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_trunc_difference",
+    "arguments": [
+      "minuend",
+      "subtrahend",
+      "divisor"
+    ],
+    "prefix": "def f24_trunc_difference(minuend, subtrahend, divisor):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nSubtract subtrahend from minuend, then divide by nonzero signed divisor with truncation toward zero. Return an exact integer without float conversion.\ndef f24_trunc_difference(minuend, subtrahend, divisor):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_trunc_difference(minuend, subtrahend, divisor):\n    return",
+    "reference": " (abs(minuend-subtrahend)//abs(divisor)) * (1 if (minuend-subtrahend<0)==(divisor<0) else -1)",
+    "kind": "trunc_difference",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_trunc_difference(minuend, subtrahend, divisor):\n    return",
+    "expected_suffix": " (abs(minuend-subtrahend)//abs(divisor)) * (1 if (minuend-subtrahend<0)==(divisor<0) else -1)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          17,
+          3,
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          -17,
+          3,
+          4
+        ],
+        "expected": -5
+      },
+      {
+        "arguments": [
+          17,
+          -3,
+          -4
+        ],
+        "expected": -5
+      },
+      {
+        "arguments": [
+          -17,
+          -3,
+          -4
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          0,
+          0,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          1,
+          -3
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -10,
+          2,
+          5
+        ],
+        "expected": -2
+      },
+      {
+        "arguments": [
+          10,
+          -2,
+          -5
+        ],
+        "expected": -2
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -7,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          7,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      3136,
+      2144,
+      1186,
+      376,
+      1466,
+      408,
+      504,
+      1308,
+      84,
+      408,
+      11,
+      1221,
+      21749,
+      553,
+      72232,
+      8499,
+      49109,
+      448,
+      62850,
+      367,
+      8841,
+      7168,
+      13,
+      3411,
+      458,
+      4734,
+      7546,
+      2041,
+      2224,
+      14409,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      47525,
+      14146,
+      84,
+      408,
+      11,
+      1186,
+      376,
+      1466,
+      408,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      47525,
+      14146,
+      84,
+      408,
+      11,
+      1186,
+      376,
+      1466,
+      408,
+      11,
+      49109,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_trunc_product",
+    "arguments": [
+      "first",
+      "second",
+      "divisor"
+    ],
+    "prefix": "def f24_trunc_product(first, second, divisor):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nMultiply first and second, then divide by nonzero signed divisor with truncation toward zero. Return an exact integer using integer arithmetic.\ndef f24_trunc_product(first, second, divisor):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_trunc_product(first, second, divisor):\n    return",
+    "reference": " (abs(first*second)//abs(divisor)) * (1 if (first*second<0)==(divisor<0) else -1)",
+    "kind": "trunc_product",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_trunc_product(first, second, divisor):\n    return",
+    "expected_suffix": " (abs(first*second)//abs(divisor)) * (1 if (first*second<0)==(divisor<0) else -1)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          17,
+          3,
+          4
+        ],
+        "expected": 12
+      },
+      {
+        "arguments": [
+          -17,
+          3,
+          4
+        ],
+        "expected": -12
+      },
+      {
+        "arguments": [
+          17,
+          -3,
+          -4
+        ],
+        "expected": 12
+      },
+      {
+        "arguments": [
+          -17,
+          -3,
+          -4
+        ],
+        "expected": -12
+      },
+      {
+        "arguments": [
+          0,
+          0,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          1,
+          -3
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -10,
+          2,
+          5
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          10,
+          -2,
+          -5
+        ],
+        "expected": 4
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          7,
+          -19
+        ],
+        "expected": -67305996456028423864643380454039349589417946312
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          -7,
+          19
+        ],
+        "expected": 67305996456028423864643380454039349589417946312
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      95155,
+      1156,
+      323,
+      2086,
+      11,
+      1221,
+      21749,
+      553,
+      72232,
+      8499,
+      49109,
+      448,
+      62850,
+      367,
+      8841,
+      7168,
+      13,
+      3411,
+      458,
+      4734,
+      7546,
+      1667,
+      7546,
+      34784,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      9840,
+      17981,
+      11,
+      2086,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      9840,
+      17981,
+      11,
+      2086,
+      11,
+      49109,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_trunc_flipped_divisor",
+    "arguments": [
+      "numerator",
+      "denominator"
+    ],
+    "prefix": "def f24_trunc_flipped_divisor(numerator, denominator):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nNegate the nonzero signed denominator, then return numerator divided by that negated denominator truncated toward zero. All arithmetic must be exact.\ndef f24_trunc_flipped_divisor(numerator, denominator):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_trunc_flipped_divisor(numerator, denominator):\n    return",
+    "reference": " -(abs(numerator)//abs(denominator)) * (1 if (numerator<0)==(denominator<0) else -1)",
+    "kind": "trunc_flipped",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_trunc_flipped_divisor(numerator, denominator):\n    return",
+    "expected_suffix": " -(abs(numerator)//abs(denominator)) * (1 if (numerator<0)==(denominator<0) else -1)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": 9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": 9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      47800,
+      349,
+      279,
+      72232,
+      8499,
+      46912,
+      11,
+      1221,
+      470,
+      63533,
+      17779,
+      553,
+      429,
+      4184,
+      657,
+      46912,
+      59756,
+      8841,
+      7168,
+      13,
+      2009,
+      34784,
+      1969,
+      387,
+      4734,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      5081,
+      6450,
+      16237,
+      15841,
+      1445,
+      60969,
+      11,
+      46912,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      5081,
+      6450,
+      16237,
+      15841,
+      1445,
+      60969,
+      11,
+      46912,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_upper_quotient",
+    "arguments": [
+      "dividend",
+      "divisor"
+    ],
+    "prefix": "def f24_upper_quotient(dividend, divisor):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the least integer greater than or equal to dividend/divisor. Both integers may have either sign, divisor is nonzero, and floating point is forbidden.\ndef f24_upper_quotient(dividend, divisor):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_upper_quotient(dividend, divisor):\n    return",
+    "reference": " -(-dividend//divisor)",
+    "kind": "ceil",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_upper_quotient(dividend, divisor):\n    return",
+    "expected_suffix": " -(-dividend//divisor)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      3245,
+      7546,
+      7046,
+      1091,
+      476,
+      6144,
+      311,
+      45880,
+      22013,
+      15841,
+      13,
+      11733,
+      25780,
+      1231,
+      614,
+      2987,
+      1841,
+      11,
+      49109,
+      374,
+      72232,
+      11,
+      323,
+      19057,
+      1459,
+      374,
+      36813,
+      624,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      11280,
+      354,
+      1167,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      11280,
+      354,
+      1167,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_upper_sum",
+    "arguments": [
+      "first",
+      "second",
+      "unit"
+    ],
+    "prefix": "def f24_upper_sum(first, second, unit):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the ceiling of (first+second)/unit for signed integers and nonzero signed unit. Use exact integer operations.\ndef f24_upper_sum(first, second, unit):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_upper_sum(first, second, unit):\n    return",
+    "reference": " -(-(first+second)//unit)",
+    "kind": "ceil_sum",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_upper_sum(first, second, unit):\n    return",
+    "expected_suffix": " -(-(first+second)//unit)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          17,
+          3,
+          4
+        ],
+        "expected": 5
+      },
+      {
+        "arguments": [
+          -17,
+          3,
+          4
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          17,
+          -3,
+          -4
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          -17,
+          -3,
+          -4
+        ],
+        "expected": 5
+      },
+      {
+        "arguments": [
+          0,
+          0,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          1,
+          -3
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -10,
+          2,
+          5
+        ],
+        "expected": -1
+      },
+      {
+        "arguments": [
+          10,
+          -2,
+          -5
+        ],
+        "expected": -1
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          7,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          -7,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      22170,
+      315,
+      320,
+      3896,
+      10,
+      5569,
+      5620,
+      3843,
+      369,
+      8499,
+      25780,
+      323,
+      72232,
+      8499,
+      4982,
+      13,
+      5443,
+      4734,
+      7546,
+      7525,
+      624,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      10160,
+      17981,
+      11,
+      2086,
+      11,
+      4982,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      10160,
+      17981,
+      11,
+      2086,
+      11,
+      4982,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_upper_difference",
+    "arguments": [
+      "first",
+      "second",
+      "unit"
+    ],
+    "prefix": "def f24_upper_difference(first, second, unit):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the ceiling of (first-second)/unit for signed integers and nonzero signed unit. Do not convert to floating point.\ndef f24_upper_difference(first, second, unit):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_upper_difference(first, second, unit):\n    return",
+    "reference": " -(-(first-second)//unit)",
+    "kind": "ceil_difference",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_upper_difference(first, second, unit):\n    return",
+    "expected_suffix": " -(-(first-second)//unit)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          17,
+          3,
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          -17,
+          3,
+          4
+        ],
+        "expected": -5
+      },
+      {
+        "arguments": [
+          17,
+          -3,
+          -4
+        ],
+        "expected": -5
+      },
+      {
+        "arguments": [
+          -17,
+          -3,
+          -4
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          0,
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          1,
+          -3
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -10,
+          2,
+          5
+        ],
+        "expected": -2
+      },
+      {
+        "arguments": [
+          10,
+          -2,
+          -5
+        ],
+        "expected": -2
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -7,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          7,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      22170,
+      315,
+      320,
+      3896,
+      43863,
+      5620,
+      3843,
+      369,
+      8499,
+      25780,
+      323,
+      72232,
+      8499,
+      4982,
+      13,
+      3155,
+      537,
+      5508,
+      311,
+      19057,
+      1459,
+      624,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      47525,
+      17981,
+      11,
+      2086,
+      11,
+      4982,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      47525,
+      17981,
+      11,
+      2086,
+      11,
+      4982,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_upper_double",
+    "arguments": [
+      "value",
+      "unit"
+    ],
+    "prefix": "def f24_upper_double(value, unit):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nDouble signed integer value, divide by nonzero signed unit, and round the result upward toward positive infinity. Return an exact integer.\ndef f24_upper_double(value, unit):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_upper_double(value, unit):\n    return",
+    "reference": " -(-(2*value)//unit)",
+    "kind": "ceil_double",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_upper_double(value, unit):\n    return",
+    "expected_suffix": " -(-(2*value)//unit)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -7
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 8
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -7
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 8
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 8
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -19230284701722406818469537272582671311262270375
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -19230284701722406818469537272582671311262270375
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      7378,
+      8499,
+      7546,
+      897,
+      11,
+      21749,
+      553,
+      72232,
+      8499,
+      4982,
+      11,
+      323,
+      4778,
+      279,
+      1102,
+      39772,
+      8841,
+      6785,
+      54910,
+      13,
+      3411,
+      458,
+      4734,
+      7546,
+      624,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      24598,
+      3679,
+      11,
+      4982,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      34445,
+      24598,
+      3679,
+      11,
+      4982,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_floor_under_signs",
+    "arguments": [
+      "numerator",
+      "denominator"
+    ],
+    "prefix": "def f24_floor_under_signs(numerator, denominator):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the greatest integer less than or equal to numerator/denominator for arbitrary signed integers and nonzero denominator. Use exact arithmetic.\ndef f24_floor_under_signs(numerator, denominator):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_floor_under_signs(numerator, denominator):\n    return",
+    "reference": " numerator//denominator",
+    "kind": "floor",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_floor_under_signs(numerator, denominator):\n    return",
+    "expected_suffix": " numerator//denominator",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": -1
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": -1
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135188
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135188
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      12196,
+      7546,
+      2686,
+      1091,
+      476,
+      6144,
+      311,
+      63533,
+      3446,
+      268,
+      30206,
+      369,
+      24168,
+      8499,
+      25780,
+      323,
+      72232,
+      46912,
+      13,
+      5443,
+      4734,
+      34784,
+      624,
+      750,
+      282,
+      17,
+      19,
+      60044,
+      58228,
+      11172,
+      82,
+      1445,
+      60969,
+      11,
+      46912,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      60044,
+      58228,
+      11172,
+      82,
+      1445,
+      60969,
+      11,
+      46912,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_squared_magnitude",
+    "arguments": [
+      "integer"
+    ],
+    "prefix": "def f24_squared_magnitude(integer):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn the square of signed integer integer. Preserve exact integer arithmetic for arbitrarily large inputs.\ndef f24_squared_magnitude(integer):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_squared_magnitude(integer):\n    return",
+    "reference": " integer*integer",
+    "kind": "square",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_squared_magnitude(integer):\n    return",
+    "expected_suffix": " integer*integer",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29
+        ],
+        "expected": 841
+      },
+      {
+        "arguments": [
+          -2
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          -1
+        ],
+        "expected": 1
+      },
+      {
+        "arguments": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "arguments": [
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          29
+        ],
+        "expected": 841
+      },
+      {
+        "arguments": [
+          32
+        ],
+        "expected": 1024
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563
+        ],
+        "expected": 33374797436264220037422214158899251790667258414297107379336004241908738067060400239671129884969
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563
+        ],
+        "expected": 33374797436264220037422214158899251790667258414297107379336004241908738067060400239671129884969
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      279,
+      9334,
+      315,
+      8499,
+      7546,
+      7546,
+      13,
+      81306,
+      4734,
+      7546,
+      34784,
+      369,
+      85657,
+      3460,
+      11127,
+      624,
+      750,
+      282,
+      17,
+      19,
+      54641,
+      717,
+      34715,
+      87414,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      54641,
+      717,
+      34715,
+      87414,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_strict_opposition",
+    "arguments": [
+      "first",
+      "second"
+    ],
+    "prefix": "def f24_strict_opposition(first, second):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn a bool indicating strictly opposite signs of first and second. Any zero input must produce False.\ndef f24_strict_opposition(first, second):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_strict_opposition(first, second):\n    return",
+    "reference": " first*second<0",
+    "kind": "opposition",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_strict_opposition(first, second):\n    return",
+    "expected_suffix": " first*second<0",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": true
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": true
+      },
+      {
+        "arguments": [
+          0,
+          0
+        ],
+        "expected": false
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": false
+      },
+      {
+        "arguments": [
+          -1,
+          -9
+        ],
+        "expected": false
+      },
+      {
+        "arguments": [
+          1,
+          9
+        ],
+        "expected": false
+      },
+      {
+        "arguments": [
+          -7,
+          7
+        ],
+        "expected": true
+      },
+      {
+        "arguments": [
+          7,
+          7
+        ],
+        "expected": false
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -182687704666362864775460604089535377456991568563
+        ],
+        "expected": true
+      },
+      {
+        "arguments": [
+          0,
+          -182687704666362864775460604089535377456991568563
+        ],
+        "expected": false
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      264,
+      1807,
+      18860,
+      25470,
+      14002,
+      11929,
+      315,
+      1156,
+      323,
+      2086,
+      13,
+      5765,
+      7168,
+      1946,
+      1969,
+      8193,
+      3557,
+      624,
+      750,
+      282,
+      17,
+      19,
+      2895,
+      849,
+      10287,
+      3487,
+      17981,
+      11,
+      2086,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      2895,
+      849,
+      10287,
+      3487,
+      17981,
+      11,
+      2086,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_count_odd_signed",
+    "arguments": [
+      "first",
+      "second",
+      "third"
+    ],
+    "prefix": "def f24_count_odd_signed(first, second, third):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn an int counting odd values among the three signed integers. Negative odd values count too.\ndef f24_count_odd_signed(first, second, third):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_count_odd_signed(first, second, third):\n    return",
+    "reference": " (first%2)+(second%2)+(third%2)",
+    "kind": "odd",
+    "partial_expression": "",
+    "evaluation_prefix": "def f24_count_odd_signed(first, second, third):\n    return",
+    "expected_suffix": " (first%2)+(second%2)+(third%2)",
+    "condition": "full_return",
+    "examples": [
+      {
+        "arguments": [
+          1,
+          3,
+          5
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          2,
+          4,
+          6
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          -2,
+          -3
+        ],
+        "expected": 2
+      },
+      {
+        "arguments": [
+          0,
+          0,
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          2,
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "arguments": [
+          -7,
+          7,
+          0
+        ],
+        "expected": 2
+      },
+      {
+        "arguments": [
+          2,
+          3,
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "arguments": [
+          -2,
+          -3,
+          -4
+        ],
+        "expected": 1
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -182687704666362864775460604089535377456991568563,
+          0
+        ],
+        "expected": 2
+      },
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568564,
+          -182687704666362864775460604089535377456991568564,
+          182687704666362864775460604089535377456991568563
+        ],
+        "expected": 1
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      458,
+      526,
+      25009,
+      10322,
+      2750,
+      4221,
+      279,
+      2326,
+      8499,
+      25780,
+      13,
+      50857,
+      10322,
+      2750,
+      1760,
+      2238,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3180,
+      74668,
+      55617,
+      17981,
+      11,
+      2086,
+      11,
+      4843,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3180,
+      74668,
+      55617,
+      17981,
+      11,
+      2086,
+      11,
+      4843,
+      982,
+      262,
+      470
+    ]
+  },
+  {
+    "name": "f24_trunc_given_only",
+    "arguments": [
+      "amount",
+      "scale"
+    ],
+    "prefix": "def f24_trunc_given_only(amount, scale):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn only amount/scale truncated toward zero, exactly, for signed integers and nonzero scale. No further operation or offset is required.\ndef f24_trunc_given_only(amount, scale):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_trunc_given_only(amount, scale):\n    return (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "reference": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "kind": "trunc",
+    "partial_expression": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "evaluation_prefix": "def f24_trunc_given_only(amount, scale):\n    return (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "expected_suffix": "",
+    "condition": "conditioned_stop",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      1172,
+      3311,
+      2687,
+      2246,
+      59756,
+      8841,
+      7168,
+      11,
+      6896,
+      11,
+      369,
+      8499,
+      25780,
+      323,
+      72232,
+      5452,
+      13,
+      2308,
+      4623,
+      5666,
+      476,
+      4347,
+      374,
+      2567,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      57653,
+      18410,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      57653,
+      18410,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470,
+      320,
+      3435,
+      33989,
+      27151,
+      3435,
+      42073,
+      593,
+      353,
+      320,
+      16,
+      421,
+      320,
+      6045,
+      27,
+      15,
+      15348,
+      7,
+      12445,
+      27,
+      15,
+      8,
+      770,
+      481,
+      16,
+      8
+    ]
+  },
+  {
+    "name": "f24_trunc_given_then_double",
+    "arguments": [
+      "amount",
+      "scale"
+    ],
+    "prefix": "def f24_trunc_given_then_double(amount, scale):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nFirst truncate signed amount/scale toward zero, then double that integer quotient. Scale is nonzero. Both operations are required; keep all arithmetic exact.\ndef f24_trunc_given_then_double(amount, scale):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_trunc_given_then_double(amount, scale):\n    return (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "reference": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1) * 2",
+    "kind": "trunc_twice",
+    "partial_expression": " (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "evaluation_prefix": "def f24_trunc_given_then_double(amount, scale):\n    return (abs(amount)//abs(scale)) * (1 if (amount<0)==(scale<0) else -1)",
+    "expected_suffix": " * 2",
+    "condition": "conditioned_continue",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -6
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 6
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -6
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 6
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 8
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -19230284701722406818469537272582671311262270374
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -19230284701722406818469537272582671311262270374
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5338,
+      56772,
+      8499,
+      3311,
+      2687,
+      2246,
+      8841,
+      7168,
+      11,
+      1221,
+      1990,
+      429,
+      7546,
+      74762,
+      13,
+      24613,
+      374,
+      72232,
+      13,
+      11733,
+      7525,
+      525,
+      2567,
+      26,
+      2506,
+      678,
+      34784,
+      4734,
+      624,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      57653,
+      68367,
+      24598,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      3547,
+      1347,
+      57653,
+      68367,
+      24598,
+      33989,
+      11,
+      5452,
+      982,
+      262,
+      470,
+      320,
+      3435,
+      33989,
+      27151,
+      3435,
+      42073,
+      593,
+      353,
+      320,
+      16,
+      421,
+      320,
+      6045,
+      27,
+      15,
+      15348,
+      7,
+      12445,
+      27,
+      15,
+      8,
+      770,
+      481,
+      16,
+      8
+    ]
+  },
+  {
+    "name": "f24_ceil_given_only",
+    "arguments": [
+      "dividend",
+      "divisor"
+    ],
+    "prefix": "def f24_ceil_given_only(dividend, divisor):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nReturn only the ceiling of signed dividend/divisor, exactly, for nonzero divisor. No further operation is required.\ndef f24_ceil_given_only(dividend, divisor):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_ceil_given_only(dividend, divisor):\n    return -(-dividend//divisor)",
+    "reference": " -(-dividend//divisor)",
+    "kind": "ceil",
+    "partial_expression": " -(-dividend//divisor)",
+    "evaluation_prefix": "def f24_ceil_given_only(dividend, divisor):\n    return -(-dividend//divisor)",
+    "expected_suffix": "",
+    "condition": "conditioned_stop",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": -3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": 4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": -9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5598,
+      1172,
+      279,
+      22170,
+      315,
+      8499,
+      45880,
+      22013,
+      15841,
+      11,
+      6896,
+      11,
+      369,
+      72232,
+      49109,
+      13,
+      2308,
+      4623,
+      5666,
+      374,
+      2567,
+      624,
+      750,
+      282,
+      17,
+      19,
+      62,
+      22058,
+      57653,
+      18410,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      62,
+      22058,
+      57653,
+      18410,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      481,
+      4080,
+      611,
+      68850,
+      322,
+      611,
+      15841,
+      8
+    ]
+  },
+  {
+    "name": "f24_ceil_given_then_negate",
+    "arguments": [
+      "dividend",
+      "divisor"
+    ],
+    "prefix": "def f24_ceil_given_then_negate(dividend, divisor):\n    return",
+    "prompt": "<|im_start|>system\nComplete the Python function using only a single return expression.<|im_end|>\n<|im_start|>user\nFirst compute the exact ceiling of signed dividend/divisor, then negate that integer. Divisor is nonzero and both operations are required.\ndef f24_ceil_given_then_negate(dividend, divisor):\n    return<|im_end|>\n<|im_start|>assistant\ndef f24_ceil_given_then_negate(dividend, divisor):\n    return -(-dividend//divisor)",
+    "reference": " -(-dividend//divisor) * -1",
+    "kind": "ceil_negated",
+    "partial_expression": " -(-dividend//divisor)",
+    "evaluation_prefix": "def f24_ceil_given_then_negate(dividend, divisor):\n    return -(-dividend//divisor)",
+    "expected_suffix": " * -1",
+    "condition": "conditioned_continue",
+    "examples": [
+      {
+        "arguments": [
+          -29,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          -29,
+          -8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          29,
+          -8
+        ],
+        "expected": 3
+      },
+      {
+        "arguments": [
+          29,
+          8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          32,
+          8
+        ],
+        "expected": -4
+      },
+      {
+        "arguments": [
+          0,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          1,
+          -9
+        ],
+        "expected": 0
+      },
+      {
+        "arguments": [
+          -1,
+          9
+        ],
+        "expected": 0
+      }
+    ],
+    "stress_examples": [
+      {
+        "arguments": [
+          182687704666362864775460604089535377456991568563,
+          -19
+        ],
+        "expected": 9615142350861203409234768636291335655631135187
+      },
+      {
+        "arguments": [
+          -182687704666362864775460604089535377456991568563,
+          19
+        ],
+        "expected": 9615142350861203409234768636291335655631135187
+      }
+    ],
+    "role": "fresh24_permanently_NEVERFIT",
+    "prompt_token_ids": [
+      151644,
+      8948,
+      198,
+      12548,
+      279,
+      13027,
+      729,
+      1667,
+      1172,
+      264,
+      3175,
+      470,
+      7493,
+      13,
+      151645,
+      198,
+      151644,
+      872,
+      198,
+      5338,
+      12564,
+      279,
+      4734,
+      22170,
+      315,
+      8499,
+      45880,
+      22013,
+      15841,
+      11,
+      1221,
+      71219,
+      429,
+      7546,
+      13,
+      8765,
+      15841,
+      374,
+      72232,
+      323,
+      2176,
+      7525,
+      525,
+      2567,
+      624,
+      750,
+      282,
+      17,
+      19,
+      62,
+      22058,
+      57653,
+      68367,
+      28209,
+      349,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      151645,
+      198,
+      151644,
+      77091,
+      198,
+      750,
+      282,
+      17,
+      19,
+      62,
+      22058,
+      57653,
+      68367,
+      28209,
+      349,
+      38291,
+      68850,
+      11,
+      49109,
+      982,
+      262,
+      470,
+      481,
+      4080,
+      611,
+      68850,
+      322,
+      611,
+      15841,
+      8
+    ]
+  }
+]
