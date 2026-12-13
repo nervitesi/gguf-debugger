@@ -46,8 +46,16 @@ def run(raw=False):
                         insist(np.isfinite(z).all() and z.argmax(1).tolist()==r['forced'],'raw logits')
                         data.append(z)
                     rows.append(dict(id=a['id'],positions=len(data[0]),max_error=float(np.abs(data[0]-data[1]).max()),
-                                     top_changes=int((data[0].argmax(1)!=data[1].argmax(1)).sum())))
+                                     top_changes=int((data[0].argmax(1)!=data[1].argmax(1)).sum()),
+                                     per_position_max_error=np.abs(data[0]-data[1]).max(1).tolist()))
                 info['logits']=rows
+            info['success']={}
+            for backend,d in zip(('cpu','metal'),docs):
+                refs={name:read(HERE/f'{split}-{backend}-{name}.json') for name in ('original','ternary','random','diagonal')}
+                candidate={r['id']:r for r in d['rows']}
+                preserved=all(not r['grade']['ok'] or candidate[r['id']]['grade']['ok'] for ref in refs.values() for r in ref['rows'])
+                more_pairs=all(sum(d['summary'][f]['pairs'] for f in ('near','far'))>sum(ref['summary'][f]['pairs'] for f in ('near','far')) for name,ref in refs.items() if name!='original')
+                info['success'][backend]=preserved and more_pairs
             result[split][arm]=info
     return result
 if __name__=='__main__':
