@@ -29,3 +29,9 @@ V134 e il diretto scelto risolvono 0/32 richieste di parità e 0/16 coppie in sv
 Nella [scomposizione per testa](heads-dev.json) il massimo effetto positivo medio è della testa 1 (indice da zero), +0,03059 logit. Scambiando insieme le 14 teste si osserva +0,06165. Lo scarto massimo fra implementazione differenziabile e nativa per margini base e con scambio completo è 0,001109. La testa 1 viene bloccata per la rilettura esplorativa.
 
 [Impronte del congelamento](seal.json) e [pesi esportabili](weights.json) fissati prima di aprire il test. SHA-256 della ricevuta `bdd239598804a8c6a49a0eef57d954c59d682932ea520252fd5f5f6b4af0c041`. Le copie GGUF si possono ricostruire con la libreria standard usando `python3 -m research.e2.adapter research/e2/weights.json destinazione`.
+
+## Primo riscontro indipendente dal fit
+
+Apertura dopo la conferma remota del congelamento, Gitea `0d960b5` e GitHub `21d3b00`. Il [test Metal di localizzazione](test-metal.json) conta 64 richieste, con 3.072 scambi, altrettanti controlli casuali e 64 ripetizioni neutre. Nel blocco 14 l'ordine della sonda è corretto per 32/32 coppie e il segno per 60/64 singole richieste. Il verso causale concorda in entrambi i lati solo per 16 coppie su 32. Con riferimento esplicito alla variabile lo scambio concorda in 14/16 coppie, con l'ordinale in 2/16. I testi differiscono anche in altri dettagli. Effetto medio prima del placebo +0,01163 logit, con solo due attraversamenti dello zero.
+
+Nel blocco 15 l'effetto sul test Metal concorda in tutte le 32 coppie. In sviluppo accordava solo in 6/16. Questa osservazione successiva alla selezione non autorizza a riusare i dati per sostituire il sito scelto. La base nativa V134, sia CPU sia Metal, ha risolto 4/64 richieste di vicinanza, zero coppie, 0/16 richieste di lontananza e 15/16 controlli. La funzione di controllo fallita include una chiusura Markdown in più. Il criterio sintattico era stato fissato prima del test.
