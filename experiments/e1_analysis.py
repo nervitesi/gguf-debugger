@@ -369,4 +369,6 @@ def save_report(report, path):
         if isinstance(o, np.bool_):
             return bool(o)
         return o
-    Path(path).write_text(json.dumps(clean(report), indent=1) + '\n')
+    text = json.dumps(clean(report), indent=1, allow_nan=False)
+    with Path(path).open('x') as out:
+        out.write(text + '\n')

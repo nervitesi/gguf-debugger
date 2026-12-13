@@ -1,0 +1,60 @@
+{
+ "status": "prepared_not_frozen_no_model_forward_pass",
+ "variants_file_sha256": "4738fae998d4b3fb211a6b41ba9981bc6bf538a1b1d75678c4332ef580d18647",
+ "variant_counts": {
+  "D/trunc": 16,
+  "D/floor": 16,
+  "D/ceil": 16,
+  "T/tie_first": 16,
+  "T/tie_second": 16
+ },
+ "total_variants": 80,
+ "held_out_pairs_total": 32,
+ "base_model": "traces/eos-readout/research-v134/mcp-work/2fdbb3231c9149cd92bf7209aeae9895-f16-output-row.gguf",
+ "base_model_sha256": "28624c758aecf79f32ed6c796ca372440b9e93e606bb46788f96ea454f7c9c3d",
+ "tokenizer_binary_sha256": "90928218b72c7d097b0183f0877e41e8811964390ed4f2f9f5d456b6be780985",
+ "model_forward_passes": 0,
+ "oracle_checks": {
+  "references_pass_own_oracle": 80,
+  "pairs_discriminative": 32,
+  "pairs_total": 32,
+  "failures": []
+ },
+ "tokenization_problems": [],
+ "pair_fork_index_counts": {
+  "D:0": 32,
+  "T:5": 20,
+  "T:7": 4,
+  "T:6": 8
+ },
+ "feasibility": {
+  "fit_on_A": {
+   "training_variants": 32,
+   "training_states": 488,
+   "constraints_with_277_protected": 765,
+   "null_space_dimension_upper_bound": 131,
+   "within_preregistered_margin": true
+  },
+  "fit_on_B": {
+   "training_variants": 32,
+   "training_states": 478,
+   "constraints_with_277_protected": 755,
+   "null_space_dimension_upper_bound": 141,
+   "within_preregistered_margin": true
+  }
+ },
+ "history_collisions": {
+  "files_scanned": 1190,
+  "function_name_collisions": {},
+  "identical_prompt_occurrences": 0
+ },
+ "fresh24_collisions_counts_only": {
+  "sealed_file_sha256": "56ddcdb65a4bcf157076a7fb0153f0407ccc705dd762c2139edc72bef6f75337",
+  "function_name_collisions": 0,
+  "identical_prompts": 0,
+  "identical_references": 0,
+  "argument_pair_overlaps": 0,
+  "content_printed": false
+ },
+ "code_sha256": "edae0dbe9d26981f4f3e56db8e5ed6a76a12ba3ca3b956f4c5ecbe07cee9ea94"
+}

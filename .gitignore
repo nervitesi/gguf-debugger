@@ -9,6 +9,12 @@ models/
 traces/
 experiments/*
 !experiments/e1_analysis.py
+!experiments/e1_capture.py
+!experiments/e1_audit.py
+!experiments/e1_minimal_pairs.py
+!experiments/e1-minimal-pairs-variants.json
+!experiments/e1-minimal-pairs-preparation.json
+!experiments/e1-minimal-pairs-protocol-v2.json
 *.gguf
 !examples/demo_tensore.gguf
 !examples/synthetic_llama.gguf

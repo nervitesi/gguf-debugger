@@ -1,0 +1,132 @@
+{
+ "method": "E1_minimal_pairs_readout_transfer_preregistration_v2",
+ "question": "Does a readout edit fitted on some surface variants of a Python rule transfer to unseen variants while respecting the rule-contingent control of each minimal pair?",
+ "hypothesis": "edit_TC increases held-out pair consistency over both the base and a norm-matched null-space placebo within the registered control limits.",
+ "alternative_excluded": "Token boosting (targets fixed together with broken controls) and incidental side effects of perturbing the same rows.",
+ "variants_file": "experiments/e1-minimal-pairs-variants.json",
+ "variants_sha256": "4738fae998d4b3fb211a6b41ba9981bc6bf538a1b1d75678c4332ef580d18647",
+ "preparation_file": "experiments/e1-minimal-pairs-preparation.json",
+ "preparation_sha256": "de22eb2033498373cb089660361dc88a7a30e8773319ba2c80ea5765c3fcc8e4",
+ "folds": {
+  "A": [
+   1,
+   2,
+   5,
+   6
+  ],
+  "B": [
+   0,
+   3,
+   4,
+   7
+  ]
+ },
+ "fold_seed": 20261201,
+ "base_model": "traces/eos-readout/research-v134/mcp-work/2fdbb3231c9149cd92bf7209aeae9895-f16-output-row.gguf",
+ "base_model_sha256": "28624c758aecf79f32ed6c796ca372440b9e93e606bb46788f96ea454f7c9c3d",
+ "gguf_trace_sha256": "b80b62d4669f76259b00f15dd9a51a0c1985497bfd807164f520c06093147746",
+ "tokenizer_sha256": "90928218b72c7d097b0183f0877e41e8811964390ed4f2f9f5d456b6be780985",
+ "protected_source": "traces/multiprompt-source/research-v150-source/inputs.npz",
+ "protected_source_sha256": "f259288fd12acbbc09b33e25b4d2fc731efc9385729267ec127571088eba315b",
+ "protected_rows": 277,
+ "arms": {
+  "base": "unedited head",
+  "edit_TC": "one joint V150-style solve on targets and controls of the training half plus the 277 protected states",
+  "edit_T": "same solve on targets only (current practice)",
+  "placebo": "per-row random directions in the null space of the edit_TC constraints, norms matched, seeds 0..4",
+  "in_context": "base head on one-shot prompts whose worked example comes from the other half"
+ },
+ "constants": {
+  "margin": 1.1,
+  "rcond": 1e-06,
+  "residual": 1e-06,
+  "row_norm_cap": 10.0,
+  "placebo_seeds": [
+   0,
+   1,
+   2,
+   3,
+   4
+  ],
+  "alpha": 0.05,
+  "max_break_rate": 0.1,
+  "null_space_margin": 100
+ },
+ "primary_endpoint": "Held-out pair consistency under teacher forcing, computed exactly from captured final states and the base F16 head (F64 arithmetic): 32 pairs, 16 trunc/floor and 16 tie_first/tie_second.",
+ "decision": {
+  "infeasible_contrast_fit": "either edit_TC fit fails the V150 gates for this design",
+  "rule_evidence": "one-sided exact McNemar vs base AND placebo (any seed counts for placebo), plus one-sided sign tests of net changes grouped by family and name_set against each reference, all p < 0.05. Exclude ties. Require eligible controls and no control_regression. Exploratory, correlated groups.",
+  "control_regression": "break rate > 0.10 across ALL initially greedy paired controls or loss of ANY initially greedy ceil test-only control",
+  "inconclusive": "incomplete data, no at-risk paired controls or insufficient evidence against either comparator"
+ },
+ "secondary": [
+  "per-family results",
+  "fork-token accuracy",
+  "edit_T control-break rate across initially greedy controls",
+  "in_context pair consistency",
+  "free generations (CPU, budget 64) of held-out variants for base, edit_TC, edit_T and placebo seed 0 after guarded F16 rounding and COW export with the existing V151 tools; reported, not part of the decision"
+ ],
+ "capture": {
+  "backend": "CPU",
+  "flags": [
+   "--prompt",
+   "<prompt>",
+   "--output",
+   "<out>",
+   "--n-predict",
+   "0",
+   "--ctx-size",
+   "512",
+   "--threads",
+   "4",
+   "--gpu-layers",
+   "0",
+   "--save-logits",
+   "--no-replay-compare",
+   "--max-events",
+   "64",
+   "--max-tensor-bytes",
+   "4096",
+   "--max-total-bytes",
+   "262144",
+   "--filter",
+   "result_norm",
+   "--save-tensor-data"
+  ],
+  "native_captures": 160,
+  "expected_files": 800,
+  "frames": 2168,
+  "max_selected_logit_error": 0.001,
+  "audit": "SHA/stat for JSONL, logits, tensor data, log and NPZ. Rebuild F32 states and int64 labels, check selected logits against F16 weights, recheck all evidence before publishing.",
+  "teacher_forcing": "replay = desired tokens without the final EOS; frames = len(desired)",
+  "frame_state_rule": "each logits event takes the most recent result_norm tensor event"
+ },
+ "storage_estimate_bytes": {
+  "logits_plain_plus_in_context": 1317588992,
+  "reserve": 1140850688
+ },
+ "order": [
+  "commit and push this pre-registration",
+  "freeze",
+  "run once",
+  "audit",
+  "analyze",
+  "publish E1 verdict separately"
+ ],
+ "rules": [
+  "no retry after a native failure",
+  "no variant, fold, constant or arm change after freeze",
+  "E1 consumes no Fresh24 results and supplies no edits to the independent V134/V142/V151 comparison",
+  "no promotion"
+ ],
+ "model_forward_passes_so_far": 0,
+ "code_sha256": {
+  "experiments/e1_minimal_pairs.py": "397273424a3d1b65c082fbf3287ecb96cb4db93630cc61a6ebe42cd740c85c72",
+  "experiments/e1_analysis.py": "ff590173ac459740290e8c475c2ba99245a955019c2c255bddc87f7591bbdd1c",
+  "experiments/e1_capture.py": "8dd7450ab3604ca5cdb3870df59af6ec8c688b0c246098b5899783f5c475fe5b",
+  "experiments/e1_audit.py": "5c9c1a068aadecbc0d95581ef2f90299151c64543f7b949ede660c7a79bc242a",
+  "tests/test_e1_minimal_pairs.py": "6b6a64f15d137e1bcc4a23eac02aa862beb2c3222f3331a1a28c8a549597f93b",
+  "tests/test_e1_decision.py": "4839b0714dd23f5e5055b305c4064de52c442d2d967e18ce56f3f82d7726724c",
+  "tests/test_e1_capture.py": "3dae918ce4d843d8285c33edfccd3f0e635364e4077c58f0e577666fe8fb6f5c"
+ }
+}
