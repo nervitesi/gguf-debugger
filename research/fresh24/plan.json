@@ -1,0 +1,71 @@
+{
+  "experiment": "Fresh24",
+  "date": "2026-12-13",
+  "method": "sealed_fresh24_three_fixed_models_once_v157",
+  "versions": {
+    "base": "V134",
+    "incumbent": "V142",
+    "candidate": "V151"
+  },
+  "groups_order": [
+    "base",
+    "incumbent",
+    "candidate"
+  ],
+  "backends_order": [
+    "CPU",
+    "Metal"
+  ],
+  "planned": 96,
+  "budget": 64,
+  "generations_per_group": 32,
+  "strata": {
+    "full_return": 12,
+    "conditioned_stop": 2,
+    "conditioned_continue": 2
+  },
+  "per_task": {
+    "primary": 8,
+    "stress": 2
+  },
+  "use": "Permanently excluded from fitting, no retries or configuration selection.",
+  "quality_rule": "ForEACHbackendcandidate>=1NEWfull_returnALL10+EOGfunctionwithknownbaselineFAILversusBASEand>=1versusINCUMBENT;ZEROknownexamplePASS->FAILorintroducedUNKNOWNover160versusEITHER;NOlostoldALL10+EOGfullfunctionorprovidedcondition_primary_successversuseither. Reportall12full/2stop2continueandstrictstressseparately. Termination-onlygainsnotsemanticgains. PassingfinitegateisNOTgeneralpromotion.",
+  "efficiency_rule": "Separatequalityfromcost. Anyfiniteefficiencyclaimrequiresqualitygateplusnoincreaseintotalactualforward_input_tokens/decodecallsversusBOTHexistingmodelsineachbackendandatleastonestrictreduction;countallprompt/generation/hiddenwork. Sameweightdimensions/runtime/nohiddenstepsplanned. No deploymentlatency/energyclaimfrominstrumentedruns.",
+  "tests_before_freeze": {
+    "e1": 40,
+    "fresh24": 22,
+    "failed": 0,
+    "skipped": 0
+  },
+  "gates": {
+    "protected277": true,
+    "teacher116": true,
+    "source65": true
+  },
+  "reserve": 4874829824,
+  "prior_attempts": 0,
+  "v150_and_audits_verified": true,
+  "driver_sha256": "f3f7c79d54306345b51a8ca2608a4976a9f6ae13e4a1be68180833d992c09eae",
+  "auditor_sha256": "a775ebee1b577f5ebf37ec7bb2074188e4576b6cac315705a46acf25707565aa",
+  "model_sha256": {
+    "base": "28624c758aecf79f32ed6c796ca372440b9e93e606bb46788f96ea454f7c9c3d",
+    "incumbent": "b7ff6354afe495441de0c244897b54fc706194af998176a3da5b94310bb325fe",
+    "candidate": "6144689b9a3bbaf74ae99876cd920c896389cfa25a5d900049b31ad3ce73c26b"
+  },
+  "protocol_sha256": "154151fea83dc5456b911eeea189e6e60ecb1f50da537747d2870a3fffebbb9c",
+  "tasks_sha256": "56ddcdb65a4bcf157076a7fb0153f0407ccc705dd762c2139edc72bef6f75337",
+  "trace_executable_sha256": "b80b62d4669f76259b00f15dd9a51a0c1985497bfd807164f520c06093147746",
+  "code_sha256": {
+    "experiments/multiprompt_fresh24.py": "f3f7c79d54306345b51a8ca2608a4976a9f6ae13e4a1be68180833d992c09eae",
+    "experiments/audit_multiprompt_fresh24.py": "a775ebee1b577f5ebf37ec7bb2074188e4576b6cac315705a46acf25707565aa",
+    "tests/test_multiprompt_fresh24.py": "3f13089a98272d614d74627ecb283f68a393b8c8eeedd7ef20f14a153bb6088b",
+    "experiments/evaluate_fresh21.py": "2f8011f306be32db7c86141fc93d00932d04859cd5bf771202d37a6aa48d9c59",
+    "experiments/teacher_fresh23.py": "ff931197a28f3cf82cbd9ec1a18461dccd905929c91bd2fabf5e1b24fa2543cb",
+    "experiments/audit_teacher_fresh23.py": "818105fb4ad8367be4898dd0278daa46a9b769299924efb94f4a35e008fc1de6",
+    "experiments/validate_bounded_swiglu.py": "aae34d90523882456949ec72d7fe490f2e967b26d9443b52768e34ca08bfe399",
+    "experiments/audit_full_response.py": "d7bc6e1ff1ee0e09c3e34be20dcd13ce15cdda54c8445039e24e0143c8669326",
+    "experiments/nonzero_swiglu_continuation.py": "e160f8c27f2ee41a0e6b42e04c53bb54b59f753315bf2123c905bbcccf34c8f3"
+  },
+  "verified_input_bindings": 513,
+  "new_generations": 0
+}
