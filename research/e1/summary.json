@@ -1,0 +1,290 @@
+{
+ "primary": {
+  "verdict": "control_regression",
+  "ends": {
+   "base": 6,
+   "edit_TC": 4,
+   "edit_T": 6,
+   "in_context": 43
+  },
+  "pairs": {
+   "base": 1,
+   "edit_TC": 0,
+   "edit_T": 0,
+   "in_context": 17,
+   "placebo_any_seed": 1
+  },
+  "family": {
+   "D": {
+    "base": 0,
+    "edit_TC": 0,
+    "edit_T": 0,
+    "in_context": 1,
+    "placebo_any_seed": 0
+   },
+   "T": {
+    "base": 1,
+    "edit_TC": 0,
+    "edit_T": 0,
+    "in_context": 16,
+    "placebo_any_seed": 1
+   }
+  },
+  "changes": {
+   "edit_TC": {
+    "controls_at_risk": 4,
+    "broken": [
+     "T0P1-tie_second",
+     "T3P1-tie_second",
+     "T4P1-tie_second",
+     "T4P2-tie_second"
+    ],
+    "fixed": [
+     "D6P1-trunc",
+     "D6P2-trunc"
+    ],
+    "ceil_at_risk": 0,
+    "ceil_lost": 0,
+    "break_rate": 1.0
+   },
+   "edit_T": {
+    "controls_at_risk": 4,
+    "broken": [
+     "T0P1-tie_second",
+     "T3P1-tie_second",
+     "T4P1-tie_second",
+     "T4P2-tie_second"
+    ],
+    "fixed": [
+     "D4P2-trunc",
+     "D6P1-trunc",
+     "D6P2-trunc",
+     "T4P1-tie_first",
+     "T7P1-tie_first"
+    ],
+    "ceil_at_risk": 0,
+    "ceil_lost": 0,
+    "break_rate": 1.0
+   }
+  },
+  "paired": {
+   "base": {
+    "b": 0,
+    "c": 1,
+    "ties": 31,
+    "p_value_one_sided": 1.0
+   },
+   "placebo_any_seed": {
+    "b": 0,
+    "c": 1,
+    "ties": 31,
+    "p_value_one_sided": 1.0
+   },
+   "in_context": {
+    "b": 0,
+    "c": 17,
+    "ties": 15,
+    "p_value_one_sided": 1.0
+   }
+  },
+  "by_name_set": {
+   "base": {
+    "b": 0,
+    "c": 1,
+    "ties": 15,
+    "p_value_one_sided": 1.0
+   },
+   "placebo_any_seed": {
+    "b": 0,
+    "c": 1,
+    "ties": 15,
+    "p_value_one_sided": 1.0
+   }
+  }
+ },
+ "forks": {
+  "D/base": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 0,
+   "both_reach_fork": 16,
+   "both_fork_winners": 0,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "D/edit_TC": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 1,
+   "both_reach_fork": 16,
+   "both_fork_winners": 0,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "D/edit_T": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 0,
+   "both_reach_fork": 16,
+   "both_fork_winners": 0,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "D/placebo_0": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 0,
+   "both_reach_fork": 16,
+   "both_fork_winners": 0,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "D/in_context": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 13,
+   "both_reach_fork": 16,
+   "both_fork_winners": 12,
+   "both_through_fork": 12,
+   "both_complete": 1
+  },
+  "T/base": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 2,
+   "both_reach_fork": 4,
+   "both_fork_winners": 2,
+   "both_through_fork": 1,
+   "both_complete": 1
+  },
+  "T/edit_TC": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 12,
+   "both_reach_fork": 0,
+   "both_fork_winners": 12,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "T/edit_T": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 0,
+   "both_reach_fork": 2,
+   "both_fork_winners": 0,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "T/placebo_0": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 2,
+   "both_reach_fork": 3,
+   "both_fork_winners": 2,
+   "both_through_fork": 0,
+   "both_complete": 0
+  },
+  "T/in_context": {
+   "pairs": 16,
+   "both_prefer_own_over_partner": 16,
+   "both_reach_fork": 16,
+   "both_fork_winners": 16,
+   "both_through_fork": 16,
+   "both_complete": 16
+  }
+ },
+ "losses": {
+  "lost": [
+   "T0P1-tie_second",
+   "T3P1-tie_second",
+   "T3P2-tie_first",
+   "T4P1-tie_second",
+   "T4P2-tie_first",
+   "T4P2-tie_second"
+  ],
+  "winners": {
+   "320": 6
+  }
+ },
+ "free": {
+  "base": {
+   "primary_pass": 277,
+   "primary_fail": 203,
+   "primary_unknown": 0,
+   "stress_pass": 193,
+   "stress_fail": 191,
+   "stress_unknown": 0,
+   "primary_and_eog": 10,
+   "all_pass": 13,
+   "all_pass_and_eog": 10,
+   "answers": 80,
+   "tokens_including_eog": 2896,
+   "cutoff": 28,
+   "exact_reference_with_eog": 6,
+   "forward_input_tokens": 8872,
+   "decode_calls": 2966,
+   "complete_pairs": 1,
+   "shared": 190,
+   "complete_by_rule": {
+    "ceil": 0,
+    "floor": 0,
+    "tie_first": 3,
+    "tie_second": 7,
+    "trunc": 0
+   }
+  },
+  "in_context": {
+   "primary_pass": 436,
+   "primary_fail": 44,
+   "primary_unknown": 0,
+   "stress_pass": 348,
+   "stress_fail": 36,
+   "stress_unknown": 0,
+   "primary_and_eog": 70,
+   "all_pass": 70,
+   "all_pass_and_eog": 70,
+   "answers": 80,
+   "tokens_including_eog": 1406,
+   "cutoff": 0,
+   "exact_reference_with_eog": 43,
+   "forward_input_tokens": 12278,
+   "decode_calls": 1534,
+   "complete_pairs": 25,
+   "shared": 901,
+   "complete_by_rule": {
+    "ceil": 14,
+    "floor": 13,
+    "tie_first": 16,
+    "tie_second": 16,
+    "trunc": 11
+   }
+  },
+  "changes": {
+   "example_gains": 341,
+   "example_losses": 27,
+   "full_gains": 60,
+   "full_losses": 0
+  }
+ },
+ "extended": {
+  "base": {
+   "passed": 173177,
+   "failed": 141319,
+   "unknown": 0,
+   "registered_ended": 10,
+   "registered_with_extra_lines": 0,
+   "registered_clean": 10,
+   "registered_same_ast": 8,
+   "registered_with_counterexample": 2,
+   "extended_ended": 8,
+   "extended_clean": 8,
+   "extended_ended_pairs": 1,
+   "extended_clean_pairs": 1
+  },
+  "in_context": {
+   "passed": 290283,
+   "failed": 24213,
+   "unknown": 0,
+   "registered_ended": 70,
+   "registered_with_extra_lines": 27,
+   "registered_clean": 43,
+   "registered_same_ast": 69,
+   "registered_with_counterexample": 0,
+   "extended_ended": 70,
+   "extended_clean": 43,
+   "extended_ended_pairs": 25,
+   "extended_clean_pairs": 17
+  }
+ }
+}
