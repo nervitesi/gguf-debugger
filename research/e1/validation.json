@@ -1,0 +1,44 @@
+{
+  "verification": "E1-v2 local integrity check after generation, before final solver audit",
+  "archived_gitea_commit": "d42c69937590083b8a030c211e1c13d915c2550c",
+  "raw_files_rehashed": 2766,
+  "by_stage": {
+    "primary": 800,
+    "free_base": 240,
+    "free_in_context": 240,
+    "free_edit_T_on_A": 120,
+    "tracing_edit_T_on_A": 623,
+    "free_edit_T_on_B": 120,
+    "tracing_edit_T_on_B": 623
+  },
+  "total_verified_bytes": 7176736280,
+  "model_and_recipe_hashes": {
+    "edit_T_on_A": {
+      "bytes": 1275142752,
+      "sha256": "23b531ccad2cc4449509e3e7db257c4434c58120e98b1ca3d4faa7341cbe188b",
+      "gitea_recipe_sha256": "aa4ad2bc30725c2df0a92c7e9af4087f068aa27e37c6914a5de659bdd0cb8760",
+      "gitea_recipe_bytes": 80819
+    },
+    "edit_T_on_B": {
+      "bytes": 1275142752,
+      "sha256": "8a134e4593265c84e6cbe02ee9e4ef9d07a25a4c98e6f9b87e6cd222af5a43db",
+      "gitea_recipe_sha256": "b5f58b55baf7e501bad1d7ff28450766a740ec624cbce82f177cb45872d1c33f",
+      "gitea_recipe_bytes": 84653
+    }
+  },
+  "gitea_recipes_redownloaded_and_previewed": true,
+  "tests": {
+    "python": {
+      "run": 1288,
+      "skipped": 0,
+      "passed": 1288,
+      "log_sha256": "d90df6d7fbb01736b9065f39fbba95521d3dcf87ee25ce79ef36eb2da5adebce"
+    },
+    "native": {
+      "run": 5,
+      "passed": 5,
+      "log_sha256": "ffd701b0aa5242e4bd8f79bbd9f8ecff32fee806d82e0bf4b7a07af055d93a15"
+    }
+  },
+  "tests_receipt_scope": "Lab suite with closure unit tests. Tests use private fixtures when available."
+}
