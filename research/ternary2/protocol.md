@@ -1,0 +1,17 @@
+# Ricostruzione con correlazioni delle attivazioni
+
+14 dicembre 2026. Ipotesi fissata prima delle nuove inferenze. Base originale Qwen2.5-Coder 0,5B F16 SHA e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a. Nessun riaddestramento.
+
+La conversione della sola blk.14.attn_output.weight usa la stessa scala media per riga della prova precedente. Sei bracci senza selezione successiva. Originale, ternario locale, ripristino casuale seme 217031, ripristino diagonale, ripristino con covarianza completa, covarianza con metrica di uscita protetta. Esattamente 64 colonne originali ripristinate in ciascun ripristino. Restano da verificare la ricostruzione del file e gli altri tensori.
+
+Nuove richieste definite da design.py. Calibrazione 24, sviluppo 12, test 24. Tutte le risposte attese definite prima delle inferenze. Nomi disgiunti e nessuna selezione sui test precedenti. Il test è piccolo e scritto a mano, senza pretesa di qualità generale. CPU e Metal sono repliche tecniche. Il formato e l'interprete limitato di E2 restano invariati. Ogni funzione richiede fine della risposta entro 64 token e 169 ingressi corretti, ciascuna coppia entrambe le funzioni. Una sola configurazione per metodo, senza scelta sullo sviluppo.
+
+Calibrazione sull'originale a prefisso di risposta attesa imposto. Registrare gli ingressi alla proiezione su tutta la traiettoria. C = X.T X / n. E = W - T. La selezione diagonale massimizza energia di colonna per errore quadratico. Quella completa sceglie in 64 passi la colonna che riduce maggiormente tr(E C E.T), con rimozione dell'errore della colonna e parità risolta dall'indice minore.
+
+Per la metrica protetta usare le uscite originali W x agli ultimi stati comuni prima dell'operatore e prima di EOS sulle richieste di calibrazione. Normalizzare ciascuna direzione non nulla e impostare M = I + 10 media(u u.T). La stessa selezione minimizza tr(M E C E.T). Queste direzioni sono proxy osservabili di uscita. Non sono gradienti dei logits e il loro ruolo causale resta da verificare. Proteggerle è una ipotesi circoscritta sullo stato al bivio e all'arresto. Valori ripristinati sempre copiati dall'originale, senza ricavo di pesi sconosciuti.
+
+Valutare tutti i candidati su sviluppo e test CPU/Metal. Conservare generazioni libere e replay separati con tutti i logits a ciascun prefisso comune fino all'operatore. Confrontare CPU/Metal, primo token divergente, operatori, EOS e testo estraneo, funzioni/coppie, ingressi numerici, guadagni e perdite rispetto all'originale e ai controlli casuale e diagonale. Controllo indipendente tracing on/off su due richieste di sviluppo per ciascun braccio e backend.
+
+Successo rispetto al ternario e ai due ripristini di controllo richiede almeno una coppia aggiuntiva corretta sia CPU sia Metal, senza perdita di funzioni prima corrette o controlli, e nessuna perdita di funzione rispetto all'originale. Riportare tutti i confronti anche se il criterio fallisce. Errori di proiezione su sviluppo separati dalla semantica. Nessuna promozione generale. Nessuna pretesa di compressione o accelerazione, i valori restano F16.
+
+Riutilizzare solo file completati con hash e ricevuta coerenti. I retry non sostituiscono osservazioni esistenti. Pubblicare protocollo e codice prima della calibrazione, i candidati e le colonne prima delle risposte di sviluppo/test. Conservare i grezzi locali. Pubblicare audit, test, ricette di ricostruzione e rapporti sui due server.
