@@ -13,3 +13,9 @@ Verificati Gitea b99a048 e GitHub ddb7359. Le quattro copie ricostruite dall'ori
 Completate 480 richieste Metal. L'originale risolve 1/64 funzioni vicine e 16/16 controlli. La conversione locale conserva 1/64 e 15/16 controlli. Entrambe le ricostruzioni risolvono 0/64 e 15/16 controlli. Nessun braccio completa coppie vicine o lontane. La conversione globale non produce risposte terminate nei 96 casi entro 64 token e perde tutti i controlli. Questi esiti descrivono il benchmark E2, già noto.
 
 Nel campione indipendente di due richieste di sviluppo, per tutti e cinque i modelli su entrambi i dispositivi, le 280 righe confrontate con e senza callback coincidono sui logits e sui vincitori. La CPU sta completando le stesse richieste.
+
+## Verifiche di riproducibilità
+
+Verificati Gitea 8a3ac12 e GitHub 85783ab. Ripristinare tutte le colonne della proiezione ternaria produce nuovamente l'esatto SHA-256 del GGUF originale. L'[ambiente](environment.json) conserva le impronte dei due binari, del fit e delle due basi.
+
+Sui primi tre bracci CPU completati, i conteggi delle funzioni coincidono con Metal. Il ternario locale supera 2.609 ingressi vicini su CPU e 2.615 su Metal, con una sequenza libera diversa. L'originale ha la differenza di sequenza già osservata in E2. La ricostruzione selettiva coincide sui token fra dispositivi.
