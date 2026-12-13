@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Recheck the Fresh24 results offline
+
+All 96 responses from the three fixed GGUF models are available. On both CPU and Metal, V151 lost six examples against V134 and three against V142, gained none and used more decode calls. The [Italian report](research/fresh24/README.md) includes the paired comparison, first divergent logits and limitations. The [E1 protocol update](research/e1-v2.md) and [progress log](research/2026-12-13-e1-fresh24.md) describe the two separate E1 fixes.
+
+With Python 3.10+ and the standard library, reproduce the scores and decision from the published replies. Checking the original full logits also requires NumPy and the lab traces.
+
+```sh
+python3 -I -B research/fresh24/verify.py
+python3 -B -m unittest discover -s tests -p 'test_fresh24_public.py'
+```
+
 ## Scope
 
 The targeted checks cover 14 reader tests, 13 CLI/MCP tests and 4 native CPU tests. Metal has a separate test path. Some research tests require private traces or experimental data omitted from this distribution. Keep traces and model files private when they contain personal paths or inputs. See [NOTICE](NOTICE) for upstream credits.

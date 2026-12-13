@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Verifica i risultati Fresh24 senza scaricare il modello
+
+Sono disponibili le 96 risposte dei tre GGUF a pesi fissi. Su CPU e Metal V151 perde sei esempi rispetto a V134 e tre rispetto a V142, senza guadagnarne. Richiede anche più chiamate di decodifica. Il [rapporto](research/fresh24/README.md) riporta i confronti, i primi logits divergenti e i limiti della prova. Il [protocollo E1 aggiornato](research/e1-v2.md) e il [diario](research/2026-12-13-e1-fresh24.md) descrivono le due correzioni di E1.
+
+Con Python 3.10 o successivo e la libreria standard puoi ricalcolare punteggi e verdetto dalle risposte pubblicate. Il controllo dei vettori completi di logits richiede anche NumPy e le tracce del laboratorio.
+
+```sh
+python3 -I -B research/fresh24/verify.py
+python3 -B -m unittest discover -s tests -p 'test_fresh24_public.py'
+```
+
 ## Limiti della distribuzione
 
 Le verifiche mirate coprono 14 test del lettore, 13 della CLI e di MCP e 4 test nativi CPU. Metal richiede una prova separata. Alcuni test di ricerca richiedono tracce private o dati sperimentali esclusi dalla distribuzione. Evita di condividere tracce o modelli che contengono percorsi o dati personali. Le attribuzioni sono in [NOTICE](NOTICE).
