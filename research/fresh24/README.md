@@ -96,4 +96,4 @@ L'audit integrale su Gitea è in `experiments/multiprompt-fresh24-v157-audit.jso
 
 ## Decisione per la ricerca
 
-Fresh24 è chiuso e resta escluso da adattamenti, selezione di configurazioni e nuove conferme. Il successo sui dati sorgente non basta a dimostrare il trasferimento della regola. Per la prossima verifica è disponibile il [protocollo E1 corretto](../e1-v2.md) con varianti già fissate, controlli appaiati e un confronto con il placebo. La raccolta E1 è distinta da Fresh24 e rimane da eseguire.
+Fresh24 è chiuso e resta escluso da adattamenti, selezione di configurazioni e nuove conferme. Il successo sui dati sorgente non basta a dimostrare il trasferimento della regola. Il [protocollo E1 corretto](../e1-v2.md) usa varianti già fissate, controlli appaiati e un confronto con il placebo. Anche la [raccolta indipendente E1](../e1/README.md) è ora conclusa. I risultati di Fresh24 non sono entrati nel calcolo E1.

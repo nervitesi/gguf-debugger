@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Verifica la modifica dei pesi di Qwen
+
+Il [rapporto E1](research/e1/README.md) segue una correzione dalle attivazioni al GGUF. Le due copie sperimentali, ciascuna provata su 40 richieste escluse dal proprio calcolo, superano 411 esempi su 864 contro i 470 di V134. Sui 261 passi con lo stesso input, il ricalcolo dalle attivazioni prevede ogni token scelto dal GGUF. Nessuna copia viene promossa.
+
+Con Python 3.11 o successivo e la libreria standard puoi verificare i risultati pubblici senza scaricare il modello.
+
+```sh
+python3 -B -S -m research.e1.closure
+python3 -B -S -m research.e1.contrast
+```
+
 ## Verifica i risultati Fresh24 senza scaricare il modello
 
 Sono disponibili le 96 risposte dei tre GGUF a pesi fissi. Su CPU e Metal V151 perde sei esempi rispetto a V134 e tre rispetto a V142, senza guadagnarne. Richiede anche più chiamate di decodifica. Il [rapporto](research/fresh24/README.md) riporta i confronti, i primi logits divergenti e i limiti della prova. Il [protocollo E1 aggiornato](research/e1-v2.md) e il [diario](research/2026-12-13-e1-fresh24.md) descrivono le due correzioni di E1.

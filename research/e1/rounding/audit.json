@@ -1,0 +1,141 @@
+{
+ "plan_sha256": "a5a799b24e0a8c70fe51546f3093738266341dacaf738a6fbcf7fb3516a6ff88",
+ "rows": 145,
+ "feasible": 111,
+ "seconds": 3120.4792502112687,
+ "arms": [
+  {
+   "arm": "edit_TC_on_A",
+   "report_sha256": "be741409a286884b14c9e76df7f48c14f83edf056d722aef080cdff6bb40ff5b",
+   "rows": 25,
+   "feasible": 16,
+   "failed_ids": [
+    296,
+    308,
+    320,
+    353,
+    366,
+    2651,
+    2790,
+    45880,
+    151645
+   ],
+   "solver_status_counts": {
+    "0": 9,
+    "1": 16
+   },
+   "no_valid_solution_at_time_limit": 9,
+   "seconds": 613.4030867093243,
+   "eligible": false,
+   "stored_joint_matrix_checked": false
+  },
+  {
+   "arm": "edit_TC_on_B",
+   "report_sha256": "c462b3b0d998a6f90763f1cba62fe156b3ed9c8918d9a02122dcfc7e9c360fca",
+   "rows": 26,
+   "feasible": 18,
+   "failed_ids": [
+    320,
+    366,
+    575,
+    1629,
+    2651,
+    22505,
+    88496,
+    151645
+   ],
+   "solver_status_counts": {
+    "0": 7,
+    "1": 19
+   },
+   "no_valid_solution_at_time_limit": 8,
+   "seconds": 648.2207899563946,
+   "eligible": false,
+   "stored_joint_matrix_checked": false
+  },
+  {
+   "arm": "edit_T_on_A",
+   "report_sha256": "452ed969f6b42857d6e9bbea1af425c010bb4397dc7561ed241bbe27841bf642",
+   "rows": 21,
+   "feasible": 21,
+   "failed_ids": [],
+   "solver_status_counts": {
+    "0": 14,
+    "1": 7
+   },
+   "no_valid_solution_at_time_limit": 0,
+   "seconds": 309.63695016736165,
+   "eligible": true,
+   "stored_joint_matrix_checked": true
+  },
+  {
+   "arm": "edit_T_on_B",
+   "report_sha256": "d3bbe338f90f80f5bd147954b6f5bc8c632879f2e874a832c8ce35448376bbc7",
+   "rows": 22,
+   "feasible": 22,
+   "failed_ids": [],
+   "solver_status_counts": {
+    "0": 16,
+    "1": 6
+   },
+   "no_valid_solution_at_time_limit": 0,
+   "seconds": 275.0541586242616,
+   "eligible": true,
+   "stored_joint_matrix_checked": true
+  },
+  {
+   "arm": "placebo_on_A",
+   "report_sha256": "dd1121966b40c3e159ab41b301815809e689c83e426d1c066edb37eec452d706",
+   "rows": 25,
+   "feasible": 17,
+   "failed_ids": [
+    296,
+    308,
+    320,
+    366,
+    2651,
+    2790,
+    45880,
+    151645
+   ],
+   "solver_status_counts": {
+    "1": 18,
+    "0": 7
+   },
+   "no_valid_solution_at_time_limit": 8,
+   "seconds": 635.5624965024181,
+   "eligible": false,
+   "stored_joint_matrix_checked": false
+  },
+  {
+   "arm": "placebo_on_B",
+   "report_sha256": "b99a943c1b1251c0abf76bde39996baeb6e39b01c2083be7dfeb10313d814a33",
+   "rows": 26,
+   "feasible": 17,
+   "failed_ids": [
+    220,
+    320,
+    366,
+    575,
+    1629,
+    2651,
+    22505,
+    88496,
+    151645
+   ],
+   "solver_status_counts": {
+    "0": 8,
+    "1": 18
+   },
+   "no_valid_solution_at_time_limit": 9,
+   "seconds": 638.6017682515085,
+   "eligible": false,
+   "stored_joint_matrix_checked": false
+  }
+ ],
+ "independent_stored_checks": "eligible only",
+ "eligible": [
+  "edit_T_on_A",
+  "edit_T_on_B"
+ ]
+}

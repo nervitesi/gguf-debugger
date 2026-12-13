@@ -1,0 +1,94 @@
+{
+ "verdict": "control_regression",
+ "matrices": 6,
+ "rows": 145,
+ "feasible": 111,
+ "timeouts_without_solution": 34,
+ "excluded_before_export": [
+  "edit_TC_on_A",
+  "edit_TC_on_B",
+  "placebo_on_A",
+  "placebo_on_B"
+ ],
+ "exported": [
+  "edit_T_on_A",
+  "edit_T_on_B"
+ ],
+ "admitted": [
+  "edit_T_on_A",
+  "edit_T_on_B"
+ ],
+ "registered_free": 160,
+ "missing_by_design": 160,
+ "additional_exploratory": 80,
+ "cpu_forced_captures": 160,
+ "native_validation": {
+  "calls": 356,
+  "cpu": 216,
+  "metal": 140
+ },
+ "models": {
+  "edit_T_on_A": {
+   "validation": {
+    "calls": 178,
+    "cpu": 108,
+    "metal": 70,
+    "drift": 0.0009899139404296875,
+    "margin": 1.0988245010375977,
+    "rows": 21,
+    "cells": 18810,
+    "sha256": "23b531ccad2cc4449509e3e7db257c4434c58120e98b1ca3d4faa7341cbe188b"
+   },
+   "files_sha256": {
+    "native": "06fd05edd031dfee832b9561c6f56b047d382390f45aabc38bedd65f55b922d0",
+    "free": "bc67b2473752b2cc2a4250b81c4c206ff2c1a4a06a0522ff7e0d342574757662",
+    "predictions": "b10a8fb72f1dc9a379c8ee60dd43b80abfd59100c37524d6caa4704dacc437c5"
+   },
+   "predictions": {
+    "reference_states": 534,
+    "common_to_real_generation": 136,
+    "stored_native_top1_differences": 0,
+    "ideal_native_top1_differences": 0,
+    "rounding_top1_differences": 0,
+    "stored_predicts_exact": 4,
+    "ideal_predicts_exact": 4,
+    "observed_exact": 4
+   },
+   "prediction_error": 1.595107562479825e-06
+  },
+  "edit_T_on_B": {
+   "validation": {
+    "calls": 178,
+    "cpu": 108,
+    "metal": 70,
+    "drift": 0.0009899139404296875,
+    "margin": 1.0987873077392578,
+    "rows": 22,
+    "cells": 19699,
+    "sha256": "8a134e4593265c84e6cbe02ee9e4ef9d07a25a4c98e6f9b87e6cd222af5a43db"
+   },
+   "files_sha256": {
+    "native": "a092d917b5205ec55a52af5fd5f9eaa3bc2a5f895c7d42db0a5bae1946b9606e",
+    "free": "e0884d879053c3a2174ce68e87f4b3447abf23475d7d084a4e541901e09cf048",
+    "predictions": "2b0a6b4520de91a88d8881cc514f7fcf3cf041eddd2a4dbc1e7b238b5c4e3c3a"
+   },
+   "predictions": {
+    "reference_states": 550,
+    "common_to_real_generation": 125,
+    "stored_native_top1_differences": 0,
+    "ideal_native_top1_differences": 0,
+    "rounding_top1_differences": 0,
+    "stored_predicts_exact": 2,
+    "ideal_predicts_exact": 2,
+    "observed_exact": 2
+   },
+   "prediction_error": 1.7421875213585736e-06
+  }
+ },
+ "audit_sha256": "ce95f7a3a030f2fa9cb35eeb507bb1fadea1a361a646533182b5c08cfba90597",
+ "subject_to_lab_verification": [
+  "trace payloads",
+  "model bytes",
+  "individual solver witnesses"
+ ]
+}

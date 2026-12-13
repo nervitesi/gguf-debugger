@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Check a Qwen weight edit offline
+
+The [E1 report in Italian](research/e1/README.md) follows an edit from recorded activations to two working GGUF files. Each candidate faced 40 held-out prompts. Across both halves, the edits passed 411 of 864 examples, down from 470 for V134. The readout predicted every token selected by the exported models at the 261 steps with matching input histories. Neither candidate was promoted.
+
+Use Python 3.11+ and the standard library to verify the published results without downloading model weights.
+
+```sh
+python3 -B -S -m research.e1.closure
+python3 -B -S -m research.e1.contrast
+```
+
 ## Recheck the Fresh24 results offline
 
 All 96 responses from the three fixed GGUF models are available. On both CPU and Metal, V151 lost six examples against V134 and three against V142, gained none and used more decode calls. The [Italian report](research/fresh24/README.md) includes the paired comparison, first divergent logits and limitations. The [E1 protocol update](research/e1-v2.md) and [progress log](research/2026-12-13-e1-fresh24.md) describe the two separate E1 fixes.
