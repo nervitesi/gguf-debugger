@@ -2,7 +2,7 @@
 
 **Riusciamo a leggere un segnale utile nel blocco 14.** Una piccola LoRA addestrata aiuta Qwen a scrivere il codice. Nella prova principale risolve 7 coppie su 32. La LoRA ricavata direttamente dall'effetto di un esempio nel prompt ne risolve 0. Si può invece ricostruire con notevole precisione un adattatore già funzionante osservandolo dall'interno. La prova aggiuntiva con il debugger è raccontata [separatamente](lettura/README.md).
 
-[Apri la mappa interattiva](atlas.html) · [Due disegni del modello](illustrazione.md) · [Metodi di addestramento ed editing](metodi.md) · [Cosa succede con tutti i pesi a 1](uniforme.md) · [Diario](journal.md)
+[Apri la mappa interattiva](mappa/qwen.html) · [Due disegni del modello](illustrazione.md) · [Metodi di addestramento ed editing](metodi.md) · [Cosa succede con tutti i pesi a 1](uniforme.md) · [Diario](journal.md)
 
 ## Il problema in una riga di Python
 
@@ -72,18 +72,19 @@ La LoRA addestrata porta le coppie che producono da sole il prefisso previsto da
 
 ## Vedere, verificare e riutilizzare
 
-Scaricare [atlas.html](atlas.html) e aprirlo in Chrome. Funziona offline. In **Replay dei token** selezionare la versione e usare **Vai al confronto** o **Avvia**. La luce misura l'attività del residuo o il suo scarto da V134. In **Scambio delle attivazioni** si vedono gli interventi, le perturbazioni casuali e le 14 teste. Le [illustrazioni](illustrazione.md) sono schematiche. L'architettura con un blocco aggiuntivo è un'ipotesi.
+Scaricare [qwen.html](mappa/qwen.html) e aprirlo in Chrome. Funziona offline. In **Replay dei token** selezionare la versione e usare **Vai al confronto** o **Avvia**. La luce misura l'attività del residuo o il suo scarto da V134. In **Scambio delle attivazioni** si vedono gli interventi, le perturbazioni casuali e le 14 teste. Le [illustrazioni](illustrazione.md) sono schematiche. L'architettura con un blocco aggiuntivo è un'ipotesi.
 
 Dalla radice del progetto con Python 3.11 o successivo e la sola libreria standard, in due directory di uscita nuove per evitare sovrascritture.
 
 ```sh
 python3 -B -S -m research.e2.closure
 python3 -B -S -m research.e2.lettura.audit
+python3 -B -S -m research.e2.mappa.build --check
 python3 -B -S -m research.e2.adapter research/e2/weights.json e2-adapters
 python3 -B -S -m research.e2.adapter research/e2/inverse-weights.json e2-inverse
 ```
 
-La [ricevuta principale](closure.json) comprende 71 file. Il primo comando controlla impronte, ricostruzione dei pesi, mappa, attivazioni pubblicate in forma ridotta, token, valutazioni e confronti. Il secondo esamina la prova aggiuntiva. Gli ultimi due ricostruiscono i quattro adattatori e i due placebo con verifica SHA-256. Per annullare la LoRA caricare `trained.gguf` e `negative.gguf` insieme alla base. Per confrontare la ricostruzione usare `inverse.gguf` da solo sulla stessa base. Gli adattatori non contengono Qwen.
+La [ricevuta principale](closure.json) comprende 71 file. Il primo comando controlla impronte, ricostruzione dei pesi, mappa, attivazioni pubblicate in forma ridotta, token, valutazioni e confronti. Il secondo esamina la prova aggiuntiva. Il terzo verifica che la mappa ottimizzata per telefono differisca dalla [versione archiviata](atlas.html) soltanto per il foglio di stile. Gli ultimi due ricostruiscono i quattro adattatori e i due placebo con verifica SHA-256. Per annullare la LoRA caricare `trained.gguf` e `negative.gguf` insieme alla base. Per confrontare la ricostruzione usare `inverse.gguf` da solo sulla stessa base. Gli adattatori non contengono Qwen.
 
 L'audit portabile verifica i dati pubblicati. Per ripetere l'inferenza servono gli esatti [GGUF di ingresso](registration.json), NumPy e i binari `gguf-e2` e `gguf-trace` compilati con [llama.cpp alla revisione fissata](https://github.com/ggml-org/llama.cpp/tree/171527522610996f5f0acf12334e185156ca8f44). Il [driver](lab.py) accetta `GGUF_DEBUG_DATA_ROOT`, `E2_BASE` e `E2_ORIGINAL`. Per l'addestramento serve anche PyTorch. Gli script di laboratorio proteggono risultati esistenti e verificano l'impronta del binario originale. Una nuova build richiede una registrazione separata. Il confronto integrale di 779.431.680 valori su 5.130 posizioni si ricalcola con `python3 -m research.e2.backend --check` dove sono disponibili i file grezzi. Lo scarto massimo fra CPU e Metal è 0,035899, senza cambi di vincitore. In generazione libera le sequenze coincidono in 846 casi su 848. Le differenze riguardano il Qwen originale e il placebo diretto.
 

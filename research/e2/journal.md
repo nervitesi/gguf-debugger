@@ -85,3 +85,9 @@ Sulle 24 coppie standard nuove il risultato principale rimane a 2/24, con una co
 Confermati `92090fd` e `80eef93`. Verifiche da archivi Git distinti, con Python 3.12.9 e 3.14.2 senza pacchetti esterni. Sia il rapporto principale sia la prova aggiuntiva coincidono sui due server. Le sei esportazioni locali e quelle rigenerate dai due cataloghi pubblici coincidono byte per byte. L'esempio singolo del [rapporto aggiuntivo](lettura/README.md) su CPU cambia il token 861 in 2604, con testo finale `dawn if abs(dawn) >= abs(mist) else mist`.
 
 Passati 28 test E2 con i modelli, 1.316 test Python complessivi e 5 test nativi. Riesaminati tutti i logits a prefisso imposto. SHA-256 dell'[analisi fra dispositivi](backend.json) `34c7a2ee3f199d7141e5d412731a707e67711f1a0f29d09b30a0347af140b453`. Le impronte di Qwen originale e V134 corrispondono alla registrazione. Eliminati i file di collaudo grafico e le catture temporanee preliminari, conservando i dati grezzi necessari alle verifiche. La [panoramica dei metodi](metodi.md) include i risultati negativi e i prossimi controlli da considerare.
+
+## Controllo della mappa su telefono
+
+Confermati `39536ca` e `3efcaff`. Nel primo controllo Chrome poteva usare una finestra effettiva più grande della larghezza richiesta. Con un riquadro di 390 pixel esatti è emerso che il menu della metrica superava di circa 31 pixel il bordo. La [versione aggiornata](mappa/qwen.html) cambia solo la disposizione dei comandi e la spaziatura per telefono. La [copia originale](atlas.html) rimane vincolata alle impronte della ricerca.
+
+Verificati 18 valori di larghezza da 320 a 1.220 pixel. Nei riquadri da 320, 390, 491, 736 e 1.220 pixel controllati tutti i 560 passaggi e i 576 stati di scambio per larghezza, oltre a pausa e testa selezionata. Il controllo `python3 -B -S -m research.e2.mappa.build --check` verifica l'identità della sorgente e la sola aggiunta di CSS.

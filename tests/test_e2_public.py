@@ -63,8 +63,11 @@ class Public(unittest.TestCase):
         self.assertEqual(a['b'],[-v for v in b['b']])
 
     def test_view_matches_data(self):
+        from research.e2.mappa.build import CSS, OUTPUT, page
         src=(d.HERE/'atlas.html').read_text()
         self.assertEqual(src,view.html())
+        self.assertEqual(OUTPUT.read_text(),page())
+        self.assertEqual(page().replace(CSS,''),src)
         self.assertNotIn('@@E2@@',src)
         self.assertNotIn('fetch(',src)
         self.assertNotIn('<script src=',src)

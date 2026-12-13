@@ -1,6 +1,6 @@
 # Come si può migliorare Qwen
 
-Aggiornato il 13 dicembre 2026 · [Risultati di E2](README.md) · [Mappa del percorso](atlas.html)
+Aggiornato il 13 dicembre 2026 · [Risultati di E2](README.md) · [Mappa del percorso](mappa/qwen.html)
 
 **LoRA risponde alla domanda «quali numeri posso cambiare?».** Per progettare un esperimento dobbiamo risolvere anche altre tre questioni. Da dove viene la risposta giusta? Come calcoliamo la modifica? Come decidiamo se conservarla? Per esempio, una LoRA può imparare imitando una soluzione, confrontando due risposte o ricevendo il punteggio di test automatici. In E2 abbiamo anche scritto una LoRA direttamente da due registrazioni, senza un ciclo di ottimizzazione.
 
