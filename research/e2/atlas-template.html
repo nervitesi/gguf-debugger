@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:">
+<title>Qwen · Il percorso di una scelta</title>
+<style>
+:root{color-scheme:dark;--base:#07121d;--surface:#0e202e;--line:#294353;--text:#eaf4fb;--mute:#a9c5d5;--ice:#75e4f0;--gold:#ffce85;--purple:#c7afff;--red:#ff9e92}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 75% -35%,#15334c 0,transparent 58%),var(--base);color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(1160px,96%);margin:auto;padding:30px 12px 50px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4vw,47px);letter-spacing:-.04em;font-weight:600;line-height:1.16}
+h2{font-size:22px;letter-spacing:-.02em}h3{font-size:17px}
+small,.hint,summary{color:var(--mute);font-size:14px}
+.eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;font-weight:600;color:var(--ice)}
+header,.line,.controls,nav{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+header{margin-bottom:22px}header h1{margin-top:5px}
+.tabline{border-bottom:1px solid var(--line);margin:18px 0}
+nav{justify-content:start;gap:8px}button,select{font:inherit;color:var(--text);border:1px solid var(--line);background:#102637;border-radius:9px;padding:8px 13px;cursor:pointer}
+button:hover,select:hover{border-color:var(--ice)}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+nav button{background:none;border-style:none none solid;border-radius:0;border-bottom:3px solid transparent;color:var(--mute);padding:11px 15px}
+nav [aria-pressed=true]{color:var(--ice);border-color:var(--ice)}
+.controls{justify-content:flex-start;align-items:end;gap:12px;margin:12px 0}
+label{display:grid;gap:4px;font-size:13px;color:var(--mute);min-width:0}
+select{font-size:15px;max-width:100%}strong{font-weight:600}b{font-weight:600}code,.mono{font:15px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}
+code{overflow-wrap:anywhere}button:disabled{opacity:.5;cursor:default}
+.surface{background:linear-gradient(145deg,#102332,#0a1a29);border:1px solid var(--line);border-radius:16px;padding:18px;margin:15px 0}
+.stack{display:grid;gap:12px}.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:16px 21px;margin-top:12px}
+.metric{display:grid;gap:2px;min-width:0}.metric b{font-size:21px;font-variant-numeric:tabular-nums;line-height:1.35;overflow-wrap:anywhere}
+.ice{color:var(--ice)}.gold{color:var(--gold)}.purple{color:var(--purple)}.red{color:var(--red)}
+#tokens{display:flex;gap:4px;flex-wrap:wrap;margin:8px 0}
+#tokens button{white-space:pre;padding:6px 9px;border-radius:6px;font:15px ui-monospace,SFMono-Regular,monospace}
+#tokens button[data-seen=true]{color:var(--ice)}
+#tokens button[aria-pressed=true],#play{background:var(--ice);color:var(--base);border-color:var(--ice);font-weight:600}
+input[type=range]{accent-color:var(--ice);flex:1;min-width:100px;margin:0;height:30px;cursor:pointer}
+.platefield{position:relative;margin:20px 0 10px;padding:10px 0 0;background:radial-gradient(ellipse,#163c5144,transparent 68%)}
+.platefield svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plates,#effectbars,#heads,#subheads{display:grid;gap:3px;grid-template-columns:repeat(24,minmax(0,1fr));position:relative}
+#heads,#subheads{grid-template-columns:repeat(14,minmax(0,1fr));margin:12px 0}
+#plates button,#heads button,#effectbars button,#subheads button{padding:0;border:0;background:none;display:flex;align-items:center;flex-direction:column;justify-content:flex-end;gap:10px;min-width:0;min-height:44px;font:13px ui-monospace,monospace;color:var(--mute)}
+#plates button{height:184px;justify-content:center;position:relative}
+#plates button span{position:absolute;bottom:0}
+#plates button i{display:block;width:69%;height:132px;margin:0 0 24px;transform:skewY(-18deg);border-radius:4px;position:relative;
+background:linear-gradient(105deg,rgba(161,247,255,.13),rgba(22,87,117,.08)),repeating-linear-gradient(0deg,#a4e2ff15,#a4e2ff15 1px,transparent 1px,transparent 10px);
+border:1px solid var(--slab);box-shadow:inset 4px 0 0 var(--slab),0 0 14px var(--shine);transition:box-shadow .16s}
+#plates button i:before{content:"";position:absolute;inset:6px 17%;background:var(--shine);border-radius:2px}
+#plates button[aria-pressed=true] i{border:2px solid var(--gold)}
+#plates [aria-pressed=true] span,#effectbars [aria-pressed=true] span,#heads [aria-pressed=true] span,#subheads [aria-pressed=true] span{font-weight:bold;color:var(--gold);text-decoration:underline;text-underline-offset:3px}
+#heads i{width:75%;border-radius:4px;background:var(--ice);display:block}
+#heads [aria-pressed=true] i{background:var(--gold)}
+.legend{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--mute);font-size:13px}
+.grad{width:82px;height:7px;background:linear-gradient(to right,#1a3e4c,var(--ice));border-radius:5px}
+#flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:var(--mute);margin:13px 0 4px}
+#flow span{border:1px solid var(--line);padding:7px 10px;border-radius:8px}
+#flow span:nth-of-type(3){border-color:#9c81cb;color:var(--purple)}
+.highlight{background:#0b1c28;border-left:3px solid var(--ice);padding:12px 15px;margin-top:12px}
+.centered{position:relative;width:85%;height:154px;background:linear-gradient(to bottom,transparent 49.5%,var(--line) 49.5%,var(--line) 50.5%,transparent 50.5%)}
+.centered i{position:absolute;width:72%;left:14%;background:var(--ice);border-radius:2px}
+#subheads .centered{height:102px}
+details{border-top:1px solid var(--line);padding:11px 0;margin-top:12px}
+details p{max-width:90ch;margin:9px 0;color:var(--mute)}
+summary{cursor:pointer;color:var(--ice)}
+[hidden]{display:none!important}
+footer{font-size:13px;color:var(--mute);padding-top:12px}
+@media(max-width:720px){
+main{padding:17px 5px 25px}.surface{padding:13px}header{margin-bottom:12px}
+#plates,#effectbars{grid-template-columns:repeat(12,minmax(0,1fr));gap:10px 1px}
+#heads,#subheads{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px 2px}
+#plates button{height:115px}#plates button i{height:73px}#plates button i:before{inset:5px 23%}
+.platefield svg{display:none}.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+.metric b{font-size:18px}button{padding:8px 10px}.controls label{flex:1 1 144px}
+nav{gap:0}nav button{padding:10px 8px;font-size:14px}.centered{height:103px}
+#transport input{order:6;flex-basis:100%}#tokens button{min-height:39px}
+}
+</style>
+<main>
+<header>
+<div><div class="eyebrow">GGUF Debugger &nbsp; / &nbsp; E2 &nbsp; / &nbsp; Qwen 2.5 Coder · V134</div>
+<h1>Il percorso di una scelta</h1></div>
+<div class="hint">24 blocchi · 14 teste · 896 coordinate<br>Indici da zero, inferenza registrata</div>
+</header>
+<nav class="tabline" aria-label="Analisi"><button id="pathTab" aria-pressed="true">Replay dei token</button><button id="swapTab" aria-pressed="false">Scambio delle attivazioni</button></nav>
+<section id="path">
+<div class="controls">
+<label>Regola di parità<select id="side"><option value="second">Preferisci il secondo</option><option value="first">Preferisci il primo</option></select></label>
+<label>Versione<select id="arm"><option value="trained">LoRA addestrata</option><option value="direct">LoRA diretta</option><option value="v134">V134 senza LoRA</option><option value="inverse">LoRA ricostruita</option><option value="undo">Addestrata + opposta</option></select></label>
+<label>Dispositivo<select id="backend"><option value="cpu">CPU</option><option value="metal">Metal</option></select></label>
+<label>Luce dei blocchi<select id="metric"><option value="change_rms">Variazione rispetto a V134</option><option value="layer_rms">Attività del residuo</option></select></label>
+</div>
+<p class="hint">Coppia di sviluppo · Restituisci il numero più vicino a zero tra <code>east</code> e <code>west</code>.</p>
+<div class="surface">
+<div class="line"><strong>Token di riferimento</strong><small id="stepLabel"></small></div>
+<div id="tokens" aria-label="Selezione del passo"></div>
+<div class="row" id="transport">
+<button id="play">Avvia</button><button id="prev" aria-label="Token precedente">←</button><button id="next" aria-label="Token successivo">→</button>
+<input type="range" min="0" max="13" value="6" id="pos" aria-label="Passo di replay">
+<button id="fork">Vai al confronto</button></div>
+<div class="metrics" id="choice" aria-live="polite"></div><p id="replayNote" class="hint highlight"></p>
+</div>
+<div class="surface">
+<div class="line"><h2>Dal token ai logits</h2><div class="legend">0 <span class="grad"></span><span id="maxLabel"></span> · scala logaritmica</div></div>
+<div class="platefield">
+<svg viewBox="0 0 1000 200" preserveAspectRatio="none" aria-hidden="true">
+<defs><linearGradient id="track"><stop stop-color="#348894"/><stop offset=".61" stop-color="#dfa769"/><stop offset="1" stop-color="#348894"/></linearGradient></defs>
+<g fill="none" stroke="url(#track)" stroke-width="1.1" opacity=".7">
+<path d="M0 85 C100 85 120 27 315 42 S470 125 608 87 S820 40 1000 85"/>
+<path d="M0 85 C110 85 230 133 360 112 S495 45 608 87 S800 143 1000 85"/>
+<path d="M0 85 C180 85 375 117 608 87 S800 48 1000 85"/>
+<path d="M0 85 L1000 85" stroke-width="2"/></g></svg>
+<div id="plates" aria-label="Seleziona un blocco"></div>
+</div>
+<div class="line"><span class="hint">Ogni lastra è un blocco. L’ambra marca il numero 14. Il contorno segue la selezione.</span><span class="gold" id="slabname"></span></div>
+<div class="metrics" id="slabdata"></div>
+<details><summary>Come leggere le luci e il margine</summary>
+<p>RMS è la radice della media dei quadrati delle coordinate. La variazione è la RMS della differenza fra due vettori sullo stesso input. Zero indica che la versione coincide con V134 in quel punto. Tutti i blocchi della rete densa sono comunque eseguiti.</p>
+<p>Il margine è il logit di <code>&lt;=</code> meno il logit di <code>&lt;</code>. Il segno indica la preferenza fra questi due simboli. Solo all’ultimo blocco la proiezione del residuo normalizzato corrisponde alla lettura finale. Prima è una stima diagnostica. Al di fuori del bivio spesso vince un altro token.</p></details>
+</div>
+<div class="surface">
+<h2>Dentro il blocco 14</h2>
+<p class="hint">RMS delle 64 coordinate di ciascuna testa, prima della proiezione. Barre da 0 a 1.</p>
+<div id="heads" aria-label="Attività delle teste al passo selezionato"></div>
+<div class="line"><strong id="headname"></strong><span class="hint">Una testa intensa può avere poco effetto sulla scelta.</span></div>
+<div id="flow"><span>14 × 64</span> → <span>A · 896 → 2</span> → <span id="factors"></span> → <span>B · 2 → 896</span> → <span>Somma al residuo</span></div>
+<p class="hint" id="factorNote"></p>
+</div>
+</section>
+<section id="swap" hidden>
+<div class="controls">
+<label>Campione<select id="partition"><option value="test-cpu">Test · CPU</option><option value="test-metal">Test · Metal</option><option value="dev-cpu">Sviluppo · CPU</option></select></label>
+<label>Punto di intervento<select id="site"><option value="0">Ingresso della proiezione</option><option value="24">Residuo in uscita</option></select></label>
+<label>Misura<select id="measure"><option value="raw">Spostamento verso il donatore</option><option value="effect">Al netto del controllo casuale</option><option value="both">Coppie concordi nei due versi</option><option value="accuracy">Regole lette dalla sonda</option></select></label>
+</div>
+<p class="hint">V134 senza adattatore · Prefisso corretto imposto. In una sola posizione si sostituisce un vettore con quello della richiesta opposta e si misura la nuova scelta.</p>
+<div class="surface"><div class="line"><h2 id="measureTitle"></h2><small id="scale"></small></div>
+<div id="effectbars" aria-label="Effetto per blocco"></div>
+<div class="line" style="margin-top:15px"><strong id="selblock" class="gold"></strong><span class="hint" id="sample"></span></div>
+<div id="effects" class="metrics" aria-live="polite"></div><p id="bywords" class="highlight"></p>
+<details><summary>Perché distinguere lettura e intervento</summary>
+<p>La sonda è un lettore lineare calibrato su altri nomi. Leggere la risposta in un’attivazione non dimostra che la rete la usi. La sostituzione con il vettore della regola opposta misura una conseguenza a parità di contesto. Un valore positivo avvicina la preferenza al simbolo del donatore. Il controllo cambia il vettore in una direzione casuale di pari norma.</p>
+<p>Le coppie concordi misurano il verso dello spostamento in entrambe le richieste, anche se il simbolo vincente non cambia. Per stabilire la correttezza della funzione servono generazione libera, fine e test Python.</p></details>
+</div>
+<div class="surface"><h2>Scambio di una testa nel blocco 14</h2>
+<p class="hint">Analisi secondaria tramite ricostruzione differenziabile MPS, indipendente dal dispositivo selezionato sopra. Il campione segue la scelta di sviluppo o test.</p>
+<div id="subheads" aria-label="Spostamenti per testa"></div>
+<p id="headResult"></p><small>La testa 1 è stata scelta sullo sviluppo. Le interazioni fra teste possono modificare l’effetto complessivo.</small>
+</div>
+</section>
+<footer>GGUF Debugger · Studio E2 · 13 dicembre 2026 · Dati incorporati, nessuna connessione richiesta</footer>
+</main>
+<script type="application/json" id="evidence">@@E2@@</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('evidence').textContent)
+let layer=14,head=1,selected=14,swhead=1,timer=null
+const num=(n,k=3)=>n.toLocaleString('it-IT',{minimumFractionDigits:k,maximumFractionDigits:k})
+const signed=(n,k=3)=>(n>0?'+':'')+num(n,k)
+const pct=n=>num(n*100,1)+'%'
+const token=id=>data.pieces[id]
+function status(id) { return token(id).replace(/^ /,'␣') }
+function set(id,text){$(id).textContent=text}
+function stats(id,rows){
+ const box=$(id);box.replaceChildren()
+ for(const [label,val,c] of rows){
+  const g=document.createElement('div'), t=document.createElement('small'), b=document.createElement('b')
+  g.className='metric';t.textContent=label;b.textContent=val;b.className=c||''
+  g.append(t,b);box.append(g)
+ }
+}
+function controls(id,n,prefix,onClick){
+ const nodes=[]
+ for(let i=0;i<n;++i){
+  const b=document.createElement('button'),lamp=document.createElement('i'),text=document.createElement('span')
+  text.textContent=i;b.type='button';b.setAttribute('aria-label',prefix+' '+i)
+  if(id==='effectbars'||id==='subheads'){
+    const wrap=document.createElement('div');wrap.className='centered';wrap.append(lamp);b.append(wrap)
+  }else b.append(lamp)
+  b.append(text);b.addEventListener('click',()=>onClick(i))
+  $(id).append(b);nodes.push({b,lamp,text})
+ }
+ return nodes
+}
+const plates=controls('plates',24,'Blocco',i=>{layer=i;draw()})
+const heads=controls('heads',14,'Testa',i=>{head=i;draw()})
+const bars=controls('effectbars',24,'Blocco',i=>{selected=i;swaps()})
+const single=controls('subheads',14,'Testa',i=>{swhead=i;swaps()})
+function choice(n,i,k,val){
+ n.b.setAttribute('aria-pressed',String(i===k));n.b.title=val
+}
+const chips=[]
+for(let i=0;i<14;i++){
+ const c=document.createElement('button')
+ c.addEventListener('click',()=>jump(i))
+ $('tokens').append(c);chips.push(c)
+}
+function draw(){
+ const cur=data.pairs[$('side').value][$('backend').value],ref=cur.ref
+ const i=+$('pos').value,key=$('arm').value,r=cur.arms[key],base=cur.arms.v134
+ const forced=ref.slice(0,i).some((n,j)=>n!==r.winner[j])
+ set('stepLabel','Passo '+(i+1)+' di '+ref.length+ (i===6?' · scelta della parità':''))
+ chips.forEach((c,j)=>{
+   c.textContent=status(ref[j]);c.dataset.seen=String(j<i);c.setAttribute('aria-pressed',String(i===j))
+   c.setAttribute('aria-label','Passo '+(j+1)+' · '+status(ref[j]))
+ })
+ $('prev').disabled=!i;$('next').disabled=i===ref.length-1
+ stats('choice',[['Richiesto',status(ref[i])],['Scelto',status(r.winner[i]),ref[i]===r.winner[i]?'ice':'red'],
+                 ['Margine ≤ rispetto a <',signed(r.gap[i])],['Spostamento da V134',signed(r.gap[i]-base.gap[i]),'purple']])
+ set('replayNote',(forced?'Il modello avrebbe già deviato. Il resto usa il prefisso corretto imposto.':'Fin qui il prefisso coincide con le scelte del modello.')+
+   (i===6?' In questo punto ≤ privilegia il primo argomento e < il secondo.':' I token visibili seguono il codice di riferimento.'))
+ const mode=$('metric').value,limit=mode==='layer_rms'?4.5:1
+ set('maxLabel',num(limit,1)+' RMS')
+ plates.forEach((item,j)=>{
+   const v=r[mode][i][j], light=Math.min(1,Math.log1p(v*32)/Math.log1p(limit*32))
+   const rgb=j===14?'255,186,96':'77,215,243'
+   item.lamp.style.setProperty('--slab','rgba('+rgb+','+(.18+.82*light)+')')
+   item.lamp.style.setProperty('--shine','rgba('+rgb+','+(light*.75)+')')
+   item.text.style.color=j===14?'var(--gold)':''
+   choice(item,j,layer,'Blocco '+j+' · RMS '+num(v,5))
+ })
+ set('slabname','Blocco '+layer+' / 23')
+ stats('slabdata',[['Attività RMS',num(r.layer_rms[i][layer],5),'ice'],['Differenza RMS',num(r.change_rms[i][layer],6),'purple'],
+                  [layer===23?'Margine di uscita':'Margine proiettato',signed(r.lens[i][layer])],
+                  ['Posizione',layer<14?'Prima della LoRA':layer===14?'Sito LoRA':'A valle']])
+ heads.forEach((item,j)=>{
+   let v=r.head_rms[i][j]
+   item.lamp.style.height=(84*Math.min(1,v))+'px'
+   choice(item,j,head,'Testa '+j+' · RMS '+num(v,5))
+ })
+ set('headname','Testa '+head+' · '+num(r.head_rms[i][head],5)+' RMS')
+ const zero=key==='v134',anti=key==='undo'
+ set('factors',zero?'Nessuna LoRA':anti?'Due contributi opposti':r.coeff[i].map(x=>signed(x,4)).join('  ·  '))
+ set('factorNote','Variazione misurata dopo la proiezione  '+num(r.projection_rms[i],7)+' RMS. '+
+ (zero?'La base non riceve alcuna correzione.':anti?'Gli arrotondamenti lasciano una piccola differenza.':'I due numeri sono le uscite di A. Una diversa fattorizzazione può dare la stessa correzione.'))
+}
+function pause(){clearInterval(timer);timer=null;set('play','Avvia')}
+function jump(i){pause();$('pos').value=String(i);draw()}
+$('prev').onclick=()=>jump(+$('pos').value-1)
+$('next').onclick=()=>jump(+$('pos').value+1)
+$('fork').onclick=()=>jump(6)
+$('pos').oninput=()=>jump(+$('pos').value)
+$('play').onclick=()=>{
+ if(timer!==null){pause();return}
+ if(+$('pos').value===13){$('pos').value='0';draw()}
+ set('play','Pausa')
+ timer=setInterval(()=>{$('pos').value=String(+$('pos').value+1);draw();if(+$('pos').value>=13)pause()},950)
+}
+for(const k of ['side','backend','arm','metric'])$(k).onchange=()=>{pause();draw()}
+function columns(nodes,values,sel,ratio){
+ const peak=ratio?1:Math.max(...values.map(Math.abs),.00001)
+ nodes.forEach((item,j)=>{
+  const v=values[j],mark=item.lamp
+  mark.style.height=Math.abs(v)/peak*(ratio?100:50)+'%'
+  mark.style.bottom=ratio?'0':(v>=0?'50%':'auto');mark.style.top=ratio||v>=0?'auto':'50%'
+  mark.style.backgroundColor=v<0?'var(--red)':'var(--ice)'
+  choice(item,j,sel,(ratio?pct(v):signed(v,5)+' logit'))
+ })
+ return peak
+}
+function swaps(){
+ const key=$('partition').value, block=data.atlas[key],offset=+$('site').value,measure=$('measure').value
+ const list=block.nodes.slice(offset,offset+24),n=block.n/2
+ const ratio=measure==='accuracy'||measure==='both'
+ const peak=columns(bars,list.map(v=>measure==='both'?v.both/n:v[measure]),selected,ratio)
+ set('measureTitle',$('measure').selectedOptions[0].textContent)
+ set('scale',ratio?'Da 0 a 100%':'Da −'+num(peak,4)+' a +'+num(peak,4)+' logit')
+ set('selblock','Blocco '+selected)
+ set('sample',block.n+' richieste · '+n+' coppie')
+ const d=list[selected]
+ stats('effects',[['Lettura della sonda',pct(d.accuracy)],['Coppie concordi',d.both+' / '+n,'ice'],
+   ['Verso il donatore',signed(d.raw,5),d.raw<0?'red':'ice'],['Controllo casuale',signed(d.null,5)],
+   ['Da primo a secondo',signed(d.first,5)],['Da secondo a primo',signed(d.second,5)],
+   ['Effetto netto',signed(d.effect,5)],['Cambi di segno',d.cross+' / '+block.n]])
+ const [named,ordinal]=d.by_words
+ set('bywords','Coppie concordi quando si nomina la variabile  '+named.both+' / '+(n/2)+' ('+signed(named.mean,4)+' logit). Con «primo» o «secondo»  '+ordinal.both+' / '+(n/2)+' ('+signed(ordinal.mean,4)+' logit).')
+ const heads=data.heads[key.startsWith('dev')?'dev':'test']
+ const max=columns(single,heads.map(h=>h.effect),swhead,false)
+ const h=heads[swhead]
+ set('headResult','Testa '+swhead+' · '+signed(h.effect,5)+' logit · '+h.both+' / '+n+' coppie concordi · Scala ±'+num(max,4))
+}
+function tab(s){
+ pause();$('path').hidden=s;$('swap').hidden=!s
+ $('pathTab').setAttribute('aria-pressed',String(!s));$('swapTab').setAttribute('aria-pressed',String(s))
+ if(s)swaps();else draw()
+}
+$('pathTab').onclick=()=>tab(false);$('swapTab').onclick=()=>tab(true)
+for(const k of ['partition','site','measure'])$(k).onchange=swaps
+document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()})
+draw();swaps()
+</script>
+</html>
