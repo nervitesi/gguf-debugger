@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Segui una decisione di Qwen nel modello
+
+Il [rapporto E2](research/e2/README.md) segue la scelta fra `<` e `<=` nei 24 blocchi di Qwen. Una LoRA addestrata risolve 7 coppie su 32, quella calcolata dall'effetto di un esempio ne risolve 0. Su [120 nuove richieste](research/e2/lettura/README.md), il debugger con la LoRA addestrata rimane a 2 coppie su 24 per il numero più vicino a zero e passa da 0 a 10 su 12 per il più lontano. Nessuna promozione.
+
+Scarica la [mappa interattiva](research/e2/atlas.html) e aprila in Chrome. Sono disponibili anche i [metodi di addestramento ed editing](research/e2/metodi.md) e il [controllo con tutti i pesi a 1](research/e2/uniforme.md). Per le verifiche offline bastano Python 3.11 o successivo e la libreria standard.
+
+```sh
+python3 -B -S -m research.e2.closure
+python3 -B -S -m research.e2.lettura.audit
+```
+
 ## Verifica la modifica dei pesi di Qwen
 
 Il [rapporto E1](research/e1/README.md) segue una correzione dalle attivazioni al GGUF. Le due copie sperimentali, ciascuna provata su 40 richieste escluse dal proprio calcolo, superano 411 esempi su 864 contro i 470 di V134. Sui 261 passi con lo stesso input, il ricalcolo dalle attivazioni prevede ogni token scelto dal GGUF. Nessuna copia viene promossa.

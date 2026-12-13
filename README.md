@@ -35,6 +35,17 @@ cmake --build build --parallel 4 --target gguf-trace gguf-deferred-route-test gg
 ctest --test-dir build --output-on-failure
 ```
 
+## Follow a Qwen decision through the model
+
+The [E2 report in Italian](research/e2/README.md) follows the choice between `<` and `<=` through Qwen's 24 blocks. A trained LoRA solved 7 of 32 pairs. A direct fit to the effect of an example solved none. On [120 fresh requests](research/e2/lettura/README.md), adding the live readout to the trained LoRA left the nearest-to-zero score at 2 of 24 pairs and raised the farthest-from-zero score from 0 to 10 of 12. Neither model was promoted.
+
+Download the [interactive map](research/e2/atlas.html) to open it offline in Chrome. See the [training and editing overview](research/e2/metodi.md) and [all-ones control](research/e2/uniforme.md). Both checks run with Python 3.11+ and the standard library.
+
+```sh
+python3 -B -S -m research.e2.closure
+python3 -B -S -m research.e2.lettura.audit
+```
+
 ## Check a Qwen weight edit offline
 
 The [E1 report in Italian](research/e1/README.md) follows an edit from recorded activations to two working GGUF files. Each candidate faced 40 held-out prompts. Across both halves, the edits passed 411 of 864 examples, down from 470 for V134. The readout predicted every token selected by the exported models at the 261 steps with matching input histories. Neither candidate was promoted.
