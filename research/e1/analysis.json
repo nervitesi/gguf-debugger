@@ -1,0 +1,4201 @@
+{
+  "fits": {
+    "edit_TC_on_A": {
+      "accepted": true,
+      "gates": {
+        "residual": true,
+        "row_norms": true,
+        "joint_margins": true
+      },
+      "rank": 760,
+      "residual": 7.926434185725818e-14,
+      "constraints": 765,
+      "row_ids": [
+        7,
+        8,
+        15,
+        16,
+        17,
+        64,
+        74,
+        76,
+        77,
+        220,
+        296,
+        305,
+        308,
+        320,
+        342,
+        353,
+        366,
+        392,
+        421,
+        442,
+        481,
+        593,
+        595,
+        611,
+        621,
+        770,
+        955,
+        1255,
+        1445,
+        2218,
+        2651,
+        2790,
+        3019,
+        3203,
+        3268,
+        3435,
+        3647,
+        4284,
+        5035,
+        5969,
+        8287,
+        9520,
+        13440,
+        15841,
+        17910,
+        22842,
+        25469,
+        27151,
+        36618,
+        38291,
+        38436,
+        45559,
+        45880,
+        49109,
+        68850,
+        75883,
+        94034,
+        151645
+      ],
+      "active_rows": [
+        8,
+        16,
+        76,
+        77,
+        220,
+        296,
+        308,
+        320,
+        342,
+        353,
+        366,
+        421,
+        481,
+        593,
+        611,
+        621,
+        2218,
+        2651,
+        2790,
+        3435,
+        8287,
+        27151,
+        45559,
+        45880,
+        151645
+      ],
+      "row_norms": [
+        0.0,
+        0.4678420211273714,
+        0.0,
+        0.7440870336018102,
+        0.0,
+        0.0,
+        0.0,
+        0.57228821435447,
+        0.3348546320190451,
+        0.4864653327093188,
+        1.9695308437749932,
+        0.0,
+        2.0299808993913757,
+        1.6836284705491706,
+        0.31130865263879287,
+        0.851484991672369,
+        1.6801451848071862,
+        0.0,
+        0.28146217212114594,
+        0.0,
+        0.3863680694381495,
+        0.14579978489337933,
+        0.0,
+        0.0395402773922027,
+        0.5275266584005698,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.41347578355716724,
+        1.7950987447197304,
+        2.007399914517374,
+        0.0,
+        0.0,
+        0.0,
+        0.9442578636288034,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.4021433815479014,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.513858051055035,
+        0.0,
+        0.0,
+        0.0,
+        0.8731177956946291,
+        1.0911093368602103,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.3989564617627164
+      ],
+      "min_training_margin": 1.0999999999999304
+    },
+    "edit_T_on_A": {
+      "accepted": true,
+      "gates": {
+        "residual": true,
+        "row_norms": true,
+        "joint_margins": true
+      },
+      "rank": 622,
+      "residual": 3.375077994860476e-14,
+      "constraints": 627,
+      "row_ids": [
+        7,
+        8,
+        15,
+        16,
+        17,
+        64,
+        74,
+        76,
+        77,
+        220,
+        305,
+        320,
+        342,
+        353,
+        366,
+        392,
+        421,
+        481,
+        593,
+        611,
+        621,
+        770,
+        955,
+        1255,
+        1445,
+        2218,
+        2651,
+        3203,
+        3268,
+        3435,
+        3647,
+        4284,
+        5035,
+        5969,
+        8287,
+        9520,
+        13440,
+        15841,
+        17910,
+        22842,
+        25469,
+        27151,
+        36618,
+        38291,
+        38436,
+        45559,
+        68850,
+        75883,
+        94034,
+        151645
+      ],
+      "active_rows": [
+        8,
+        16,
+        76,
+        77,
+        220,
+        320,
+        342,
+        353,
+        366,
+        421,
+        481,
+        593,
+        611,
+        621,
+        2218,
+        2651,
+        3435,
+        8287,
+        27151,
+        45559,
+        151645
+      ],
+      "row_norms": [
+        0.0,
+        0.32512420316126034,
+        0.0,
+        0.4815509960352213,
+        0.0,
+        0.0,
+        0.0,
+        0.42279671386474094,
+        0.23584930434904258,
+        0.3085525165381941,
+        0.0,
+        0.6567077352992966,
+        0.13232094375587203,
+        0.5296078101327264,
+        0.25238463840822284,
+        0.0,
+        0.1960147290921623,
+        0.23650409573799835,
+        0.09793228350630699,
+        0.026155312314937118,
+        0.3661614418375688,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.25739640639214656,
+        0.15209230319696046,
+        0.0,
+        0.0,
+        0.6397172626477714,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.2089537170875612,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.3386001001036592,
+        0.0,
+        0.0,
+        0.0,
+        0.2736935473053296,
+        0.0,
+        0.0,
+        0.0,
+        0.1836264309037428
+      ],
+      "min_training_margin": 1.099999999999966
+    },
+    "edit_TC_on_B": {
+      "accepted": true,
+      "gates": {
+        "residual": true,
+        "row_norms": true,
+        "joint_margins": true
+      },
+      "rank": 750,
+      "residual": 8.185222010606363e-14,
+      "constraints": 755,
+      "row_ids": [
+        8,
+        15,
+        16,
+        17,
+        64,
+        65,
+        84,
+        85,
+        220,
+        259,
+        268,
+        272,
+        274,
+        289,
+        320,
+        348,
+        353,
+        366,
+        421,
+        442,
+        481,
+        575,
+        593,
+        621,
+        770,
+        1141,
+        1147,
+        1155,
+        1290,
+        1337,
+        1500,
+        1629,
+        2115,
+        2413,
+        2651,
+        3371,
+        3435,
+        3622,
+        3647,
+        3747,
+        5183,
+        8068,
+        8154,
+        10583,
+        12916,
+        13174,
+        15445,
+        17671,
+        22505,
+        26408,
+        27151,
+        27704,
+        31895,
+        49698,
+        55809,
+        57535,
+        75807,
+        88496,
+        151645
+      ],
+      "active_rows": [
+        8,
+        16,
+        84,
+        220,
+        272,
+        274,
+        289,
+        320,
+        353,
+        366,
+        421,
+        481,
+        575,
+        593,
+        621,
+        1629,
+        2115,
+        2413,
+        2651,
+        3435,
+        15445,
+        22505,
+        27151,
+        31895,
+        88496,
+        151645
+      ],
+      "row_norms": [
+        0.22240868111659945,
+        0.0,
+        0.4509228502737453,
+        0.0,
+        0.0,
+        0.0,
+        0.37886226564865466,
+        0.0,
+        0.5660826306988774,
+        0.0,
+        0.0,
+        0.2880804050682636,
+        0.33155879841802777,
+        0.5024436492831607,
+        1.1810354409058363,
+        0.0,
+        0.5771787055453091,
+        1.7594212835405583,
+        0.46747802935820154,
+        0.0,
+        0.2927944462724429,
+        1.6553690800451943,
+        0.1886027041030973,
+        0.29311037735618223,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.821443375073914,
+        0.3838429490115974,
+        0.37155760940665106,
+        2.699034743996085,
+        0.0,
+        0.9294527892475544,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.33683366560495415,
+        0.0,
+        2.573504012965515,
+        0.0,
+        0.47826098516513205,
+        0.0,
+        0.2914182888631106,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        2.709992061013751,
+        1.400144270859411
+      ],
+      "min_training_margin": 1.0999999999999588
+    },
+    "edit_T_on_B": {
+      "accepted": true,
+      "gates": {
+        "residual": true,
+        "row_norms": true,
+        "joint_margins": true
+      },
+      "rank": 614,
+      "residual": 6.264128799411375e-14,
+      "constraints": 619,
+      "row_ids": [
+        8,
+        15,
+        16,
+        17,
+        64,
+        65,
+        84,
+        85,
+        220,
+        259,
+        268,
+        272,
+        274,
+        289,
+        320,
+        353,
+        366,
+        421,
+        481,
+        593,
+        621,
+        770,
+        1141,
+        1147,
+        1155,
+        1290,
+        1337,
+        1500,
+        2115,
+        2413,
+        2651,
+        3435,
+        3622,
+        3647,
+        3747,
+        5183,
+        8068,
+        8154,
+        10583,
+        13174,
+        15445,
+        17671,
+        26408,
+        27151,
+        27704,
+        31895,
+        49698,
+        55809,
+        57535,
+        151645
+      ],
+      "active_rows": [
+        8,
+        16,
+        84,
+        220,
+        272,
+        274,
+        289,
+        320,
+        353,
+        366,
+        421,
+        481,
+        593,
+        621,
+        2115,
+        2413,
+        2651,
+        3435,
+        15445,
+        27151,
+        31895,
+        151645
+      ],
+      "row_norms": [
+        0.14387299653998292,
+        0.0,
+        0.3187785757428392,
+        0.0,
+        0.0,
+        0.0,
+        0.2775025080970746,
+        0.0,
+        0.3842778505172706,
+        0.0,
+        0.0,
+        0.11364434735986674,
+        0.10882302900689368,
+        0.1998053381433394,
+        0.7568045505676754,
+        0.39704922673962506,
+        0.17008824287447183,
+        0.2979460750024143,
+        0.20230071282791617,
+        0.1251282297713008,
+        0.19721644313410308,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.1447897950036905,
+        0.2569164272047624,
+        0.19870543065774263,
+        0.5988861491879668,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.21533786293055615,
+        0.0,
+        0.0,
+        0.30317633348844425,
+        0.0,
+        0.19802780179051477,
+        0.0,
+        0.0,
+        0.0,
+        0.013539626070145453
+      ],
+      "min_training_margin": 1.0999999999999766
+    }
+  },
+  "variants": {
+    "D0P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D0P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D0P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D0P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D0P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D0P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 1,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D1P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 1,
+        "edit_T": 4,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D1P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D1P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D1P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 8,
+        "edit_T": 12,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D1P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D1P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 1,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D2P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D2P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D2P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 6
+      }
+    },
+    "D2P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D2P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 3,
+        "edit_TC": null,
+        "edit_T": 3,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D2P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D3P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 0,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D3P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": false
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 0
+      }
+    },
+    "D3P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 1,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D3P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 0,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D3P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D3P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D4P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 1,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D4P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D4P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D4P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 1,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D4P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D4P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D5P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 1,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D5P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D5P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 1,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D5P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 1,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D5P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 3
+      }
+    },
+    "D5P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 1
+      }
+    },
+    "D6P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D6P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": false
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 0
+      }
+    },
+    "D6P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 7
+      }
+    },
+    "D6P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D6P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D6P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 1,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 7
+      }
+    },
+    "D7P1-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 4,
+        "edit_T": 5,
+        "placebo": null,
+        "in_context": 29
+      }
+    },
+    "D7P1-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": false
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 0
+      }
+    },
+    "D7P1-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "D7P2-trunc": {
+      "rule": "trunc",
+      "role": "target",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 1,
+        "edit_TC": 4,
+        "edit_T": 4,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "D7P2-floor": {
+      "rule": "floor",
+      "role": "control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": false
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 0
+      }
+    },
+    "D7P2-ceil": {
+      "rule": "ceil",
+      "role": "test_only_control",
+      "family": "D",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": false
+      },
+      "fork_correct": {
+        "base": null,
+        "edit_TC": null,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": 5
+      }
+    },
+    "T0P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 5,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T0P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          true,
+          false,
+          true,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T0P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T0P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T1P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T1P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T1P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T1P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T2P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T2P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T2P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T2P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T3P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          true,
+          true,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 5,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T3P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          true,
+          true,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T3P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T3P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T4P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 7,
+        "edit_TC": 0,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T4P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          true,
+          true,
+          true,
+          true,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": 7,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T4P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T4P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          true,
+          true,
+          false,
+          true,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": null,
+        "edit_TC": 0,
+        "edit_T": 7,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T5P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T5P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T5P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T5P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T6P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T6P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T6P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T6P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "A",
+      "evaluated_by_fit_on": "B",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T7P1-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": true,
+        "placebo": [
+          false,
+          false,
+          true,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": null,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T7P1-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          true
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": null,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T7P2-tie_first": {
+      "rule": "tie_first",
+      "role": "target",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": true,
+        "edit_TC": true,
+        "edit_T": true,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    },
+    "T7P2-tie_second": {
+      "rule": "tie_second",
+      "role": "control",
+      "family": "T",
+      "half": "B",
+      "evaluated_by_fit_on": "A",
+      "reference_path_greedy": {
+        "base": false,
+        "edit_TC": false,
+        "edit_T": false,
+        "placebo": [
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "in_context": true
+      },
+      "fork_correct": {
+        "base": false,
+        "edit_TC": true,
+        "edit_T": false,
+        "placebo": null,
+        "in_context": true
+      },
+      "first_wrong_frame": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "placebo": null,
+        "in_context": null
+      }
+    }
+  },
+  "pairs": [
+    {
+      "target": "D0P1-trunc",
+      "control": "D0P1-floor",
+      "family": "D",
+      "name_set": 0,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D0P2-trunc",
+      "control": "D0P2-floor",
+      "family": "D",
+      "name_set": 0,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D1P1-trunc",
+      "control": "D1P1-floor",
+      "family": "D",
+      "name_set": 1,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D1P2-trunc",
+      "control": "D1P2-floor",
+      "family": "D",
+      "name_set": 1,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D2P1-trunc",
+      "control": "D2P1-floor",
+      "family": "D",
+      "name_set": 2,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D2P2-trunc",
+      "control": "D2P2-floor",
+      "family": "D",
+      "name_set": 2,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D3P1-trunc",
+      "control": "D3P1-floor",
+      "family": "D",
+      "name_set": 3,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D3P2-trunc",
+      "control": "D3P2-floor",
+      "family": "D",
+      "name_set": 3,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D4P1-trunc",
+      "control": "D4P1-floor",
+      "family": "D",
+      "name_set": 4,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D4P2-trunc",
+      "control": "D4P2-floor",
+      "family": "D",
+      "name_set": 4,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": true,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D5P1-trunc",
+      "control": "D5P1-floor",
+      "family": "D",
+      "name_set": 5,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D5P2-trunc",
+      "control": "D5P2-floor",
+      "family": "D",
+      "name_set": 5,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D6P1-trunc",
+      "control": "D6P1-floor",
+      "family": "D",
+      "name_set": 6,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": true,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": true,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D6P2-trunc",
+      "control": "D6P2-floor",
+      "family": "D",
+      "name_set": 6,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": true,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": true,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D7P1-trunc",
+      "control": "D7P1-floor",
+      "family": "D",
+      "name_set": 7,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "D7P2-trunc",
+      "control": "D7P2-floor",
+      "family": "D",
+      "name_set": 7,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": false,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T0P1-tie_first",
+      "control": "T0P1-tie_second",
+      "family": "T",
+      "name_set": 0,
+      "base_control": true,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": true,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": true
+    },
+    {
+      "target": "T0P2-tie_first",
+      "control": "T0P2-tie_second",
+      "family": "T",
+      "name_set": 0,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T1P1-tie_first",
+      "control": "T1P1-tie_second",
+      "family": "T",
+      "name_set": 1,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T1P2-tie_first",
+      "control": "T1P2-tie_second",
+      "family": "T",
+      "name_set": 1,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T2P1-tie_first",
+      "control": "T2P1-tie_second",
+      "family": "T",
+      "name_set": 2,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T2P2-tie_first",
+      "control": "T2P2-tie_second",
+      "family": "T",
+      "name_set": 2,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T3P1-tie_first",
+      "control": "T3P1-tie_second",
+      "family": "T",
+      "name_set": 3,
+      "base_control": true,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        true,
+        false,
+        false
+      ],
+      "placebo_any_seed": true,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": true,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": true
+    },
+    {
+      "target": "T3P2-tie_first",
+      "control": "T3P2-tie_second",
+      "family": "T",
+      "name_set": 3,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T4P1-tie_first",
+      "control": "T4P1-tie_second",
+      "family": "T",
+      "name_set": 4,
+      "base_control": true,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": true,
+      "edit_T_fixed_target": true,
+      "edit_T_broke_control": true
+    },
+    {
+      "target": "T4P2-tie_first",
+      "control": "T4P2-tie_second",
+      "family": "T",
+      "name_set": 4,
+      "base_control": true,
+      "base": true,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": true,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": true
+    },
+    {
+      "target": "T5P1-tie_first",
+      "control": "T5P1-tie_second",
+      "family": "T",
+      "name_set": 5,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T5P2-tie_first",
+      "control": "T5P2-tie_second",
+      "family": "T",
+      "name_set": 5,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T6P1-tie_first",
+      "control": "T6P1-tie_second",
+      "family": "T",
+      "name_set": 6,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T6P2-tie_first",
+      "control": "T6P2-tie_second",
+      "family": "T",
+      "name_set": 6,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T7P1-tie_first",
+      "control": "T7P1-tie_second",
+      "family": "T",
+      "name_set": 7,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": true,
+      "edit_T_broke_control": false
+    },
+    {
+      "target": "T7P2-tie_first",
+      "control": "T7P2-tie_second",
+      "family": "T",
+      "name_set": 7,
+      "base_control": false,
+      "base": false,
+      "edit_TC": false,
+      "edit_T": false,
+      "in_context": true,
+      "placebo_per_seed": [
+        false,
+        false,
+        false,
+        false,
+        false
+      ],
+      "placebo_any_seed": false,
+      "edit_TC_fixed_target": false,
+      "edit_TC_broke_control": false,
+      "edit_T_fixed_target": false,
+      "edit_T_broke_control": false
+    }
+  ],
+  "arms": [
+    "base",
+    "edit_TC",
+    "edit_T",
+    "placebo",
+    "in_context"
+  ],
+  "ceil_controls": {
+    "edit_TC": {
+      "eligible": 0,
+      "broken": 0,
+      "unobserved": 0
+    },
+    "edit_T": {
+      "eligible": 0,
+      "broken": 0,
+      "unobserved": 0
+    }
+  },
+  "ceil_controls_broken": {
+    "edit_TC": 0,
+    "edit_T": 0
+  },
+  "verdict": {
+    "pairs_evaluated": 32,
+    "edit_TC_consistent": 0,
+    "placebo_consistent": 1,
+    "base_consistent": 1,
+    "mcnemar_b": 0,
+    "mcnemar_c": 1,
+    "p_value_one_sided": 1.0,
+    "vs_base": {
+      "b": 0,
+      "c": 1,
+      "ties": 31,
+      "p_value_one_sided": 1.0
+    },
+    "vs_placebo": {
+      "b": 0,
+      "c": 1,
+      "ties": 31,
+      "p_value_one_sided": 1.0
+    },
+    "by_name_set": {
+      "base": {
+        "b": 0,
+        "c": 1,
+        "ties": 15,
+        "p_value_one_sided": 1.0
+      },
+      "placebo_any_seed": {
+        "b": 0,
+        "c": 1,
+        "ties": 15,
+        "p_value_one_sided": 1.0
+      }
+    },
+    "vs_in_context": {
+      "b": 0,
+      "c": 17,
+      "ties": 15,
+      "p_value_one_sided": 1.0
+    },
+    "edit_TC_targets_fixed": 2,
+    "edit_TC_controls_broken_among_fixed": 0,
+    "edit_TC_controls_eligible": 4,
+    "edit_TC_controls_broken": 4,
+    "break_rate": 1.0,
+    "edit_T_controls_eligible": 4,
+    "edit_T_controls_broken": 4,
+    "edit_T_break_rate": 1.0,
+    "ceil_controls": {
+      "eligible": 0,
+      "broken": 0,
+      "unobserved": 0
+    },
+    "secondary_per_seed_mcnemar": [
+      {
+        "seed": 0,
+        "b": 0,
+        "c": 0,
+        "ties": 32,
+        "p_value_one_sided": 1.0
+      },
+      {
+        "seed": 1,
+        "b": 0,
+        "c": 0,
+        "ties": 32,
+        "p_value_one_sided": 1.0
+      },
+      {
+        "seed": 2,
+        "b": 0,
+        "c": 1,
+        "ties": 31,
+        "p_value_one_sided": 1.0
+      },
+      {
+        "seed": 3,
+        "b": 0,
+        "c": 0,
+        "ties": 32,
+        "p_value_one_sided": 1.0
+      },
+      {
+        "seed": 4,
+        "b": 0,
+        "c": 0,
+        "ties": 32,
+        "p_value_one_sided": 1.0
+      }
+    ],
+    "family_consistency": {
+      "D": {
+        "base": 0,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "in_context": 1,
+        "placebo_any_seed": 0
+      },
+      "T": {
+        "base": 1,
+        "edit_TC": 0,
+        "edit_T": 0,
+        "in_context": 16,
+        "placebo_any_seed": 1
+      }
+    },
+    "verdict": "control_regression",
+    "meaning": "The edit exceeds the paired control loss limit or breaks a held-out ceil control."
+  },
+  "capture_audit": {
+    "sha256": "fad4407d60a159ef96583c1980cf73dd05d10ed48bb2750ae2d1fd75e2a04d47"
+  },
+  "protocol_sha256": "522077a1b213e8113aa1ce04dc5003c458213654b302a83739dbd41560ef9a86",
+  "lab_analysis_sha256": "c562a13c569a1d783fd43c3ce06108ab93a0a2155bf4f791f3d04f51f64d9f6a"
+}
