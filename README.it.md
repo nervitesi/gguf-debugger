@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Segui una decisione di Qwen nel modello
 
+La [prova dei pesi ternari](research/ternary/README.md) ha completato 960 risposte CPU/Metal senza riaddestramento. Ripristinare 64 colonne selezionate dalle attivazioni riduce lo scarto locale ma perde risposte rispetto all’originale. La conversione di 168 matrici perde tutti i controlli. Nessun candidato promosso.
+
 Il [rapporto E2](research/e2/README.md) segue la scelta fra `<` e `<=` nei 24 blocchi di Qwen. Una LoRA addestrata risolve 7 coppie su 32, quella calcolata dall'effetto di un esempio ne risolve 0. Su [120 nuove richieste](research/e2/lettura/README.md), il debugger con la LoRA addestrata rimane a 2 coppie su 24 per il numero più vicino a zero e passa da 0 a 10 su 12 per il più lontano. Nessuna promozione.
 
 Scarica la [mappa interattiva](research/e2/mappa/qwen.html) e aprila in Chrome. Sono disponibili anche i [metodi di addestramento ed editing](research/e2/metodi.md) e il [controllo con tutti i pesi a 1](research/e2/uniforme.md). Per le verifiche offline bastano Python 3.11 o successivo e la libreria standard.
