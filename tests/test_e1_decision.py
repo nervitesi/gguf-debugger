@@ -2,6 +2,7 @@
 import unittest
 
 from experiments import e1_analysis as A
+from experiments import e1_minimal_pairs as P
 
 
 def study(gained=16, preserved=0, lost=0, eligible=32, placebo=False):
@@ -24,6 +25,61 @@ def study(gained=16, preserved=0, lost=0, eligible=32, placebo=False):
 
 
 class DecisionRegression(unittest.TestCase):
+    def test_registered_schedule_permits_evidence_independent_of_order(self):
+        variants, _ = P.build_variants()
+        targets = [v for v in variants if v['role'] == 'target']
+        data = study()
+        for pair, target in zip(data['pairs'], targets, strict=True):
+            pair.update(family=target['family'], name_set=target['name_set'],
+                        target=target['id'], control=target['pair_id'])
+        data['pairs'].reverse()
+        self.assertEqual(A.decide(data)['verdict'], 'rule_evidence')
+        # All 32 entries remain, but the wrong group has three paraphrases.
+        pair, other = data['pairs'][0], data['pairs'][-1]
+        pair.update(family=other['family'], name_set=other['name_set'])
+        self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
+    def test_removing_an_entire_paraphrase_group_is_inconclusive(self):
+        data = study()
+        del data['pairs'][-2:]
+        self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
+    def test_exact_families_names_and_disjoint_roles_are_required(self):
+        for field, value in (('family', 'other'), ('name_set', 8), ('name_set', False)):
+            with self.subTest(field=field, value=value):
+                data = study()
+                for p in data['pairs'][:2]:
+                    p[field] = value
+                self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+        data = study()
+        data['pairs'][0]['control'] = data['pairs'][-1]['target']
+        self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
+    def test_missing_or_non_boolean_fit_is_not_a_pass(self):
+        for value in (None, 1, 'no'):
+            data = study()
+            data['fits']['edit_TC_on_B']['accepted'] = value
+            self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+        data = study()
+        data['fits']['edit_TC_on_A']['accepted'] = False
+        self.assertEqual(A.decide(data)['verdict'], 'infeasible_contrast_fit')
+        del data['fits']['edit_TC_on_A']
+        self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
+    def test_more_than_sixteen_ceil_controls_is_inconclusive(self):
+        data = study()
+        data['ceil_controls']['edit_TC']['eligible'] = 17
+        self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
+    def test_incomplete_or_impossible_pair_is_inconclusive(self):
+        for changes in ({'target': ''}, {'name_set': None}, {'placebo_per_seed': 1},
+                        {'base': True, 'edit_TC_fixed_target': True},
+                        {'edit_TC': False, 'edit_TC_fixed_target': True}):
+            with self.subTest(changes=changes):
+                data = study()
+                data['pairs'][0].update(changes)
+                self.assertEqual(A.decide(data)['verdict'], 'inconclusive')
+
     def test_december_first_counterexample_not_accepted(self):
         verdict = A.decide(study(gained=5, lost=27))
         self.assertNotEqual(verdict['verdict'], 'rule_evidence')

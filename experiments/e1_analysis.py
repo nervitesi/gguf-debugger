@@ -14,6 +14,7 @@ with a minimal GGUF parser, nothing imported from gguf_debugger.
 import json
 import math
 import struct
+from collections import Counter
 from pathlib import Path
 
 import numpy as np
@@ -263,7 +264,11 @@ def run_analysis(head, variants, captures, protected_H, in_context_captures=None
               'unobserved': sum(c.get(arm) is None for c in ceil)}
         for arm in ('edit_TC', 'edit_T')}
     report['ceil_controls_broken'] = {a: c['broken'] for a, c in report['ceil_controls'].items()}
-    report['verdict'] = decide(report)
+    # Bind the design to the input variants before examining pair outcomes.
+    # The native path verifies all 80 registered variants. Synthetic studies
+    # can instead exercise the same calculation with a single family.
+    families = {v['family'] for v in variants if v['role'] == 'target'}
+    report['verdict'] = decide(report, families=families)
     return report
 
 
@@ -289,32 +294,47 @@ def control_losses(pairs, arm):
     return len(at_risk), sum(flags), sum(flags) / len(flags) if flags else None
 
 
-def decide(report):
-    if not all(report['fits'][f'edit_TC_on_{h}']['accepted'] for h in ('A', 'B')):
+def decide(report, *, families=('D', 'T')):
+    inconclusive = {'verdict': 'inconclusive', 'meaning': 'Incomplete paired or control evidence.'}
+    if not isinstance(report, dict) or not isinstance(report.get('fits'), dict):
+        return inconclusive
+    fits = [report['fits'].get(f'edit_TC_on_{h}') for h in ('A', 'B')]
+    if any(not isinstance(fit, dict) or type(fit.get('accepted')) is not bool for fit in fits):
+        return inconclusive
+    if not all(fit['accepted'] for fit in fits):
         return {'verdict': 'infeasible_contrast_fit',
                 'meaning': 'At least one fit failed a gate on these constraints.'}
-    pairs = report['pairs']
-    inconclusive = {'verdict': 'inconclusive', 'meaning': 'Incomplete paired or control evidence.'}
-    if not pairs:
+    # Check the scheduled design, not just groups that survived into a report.
+    expected = {(family, i): 2 for family in families for i in range(8)}
+    pairs = report.get('pairs')
+    if not expected or not isinstance(pairs, list) or len(pairs) != sum(expected.values()):
         return inconclusive
     for p in pairs:
+        if not isinstance(p, dict):
+            return inconclusive
         seeds = p.get('placebo_per_seed')
         if (any(type(p.get(k)) is not bool for k in ('base', 'base_control', 'edit_TC',
                 'edit_TC_fixed_target', 'edit_TC_broke_control', 'placebo_any_seed'))
-                or not seeds or len(seeds) != len(PLACEBO_SEEDS)
+                or not isinstance(seeds, list) or len(seeds) != len(PLACEBO_SEEDS)
                 or any(type(x) is not bool for x in seeds) or any(seeds) != p['placebo_any_seed']
-                or 'name_set' not in p or 'family' not in p
-                or (p['base'] and not p['base_control'])
+                or type(p.get('name_set')) is not int or type(p.get('family')) is not str
+                or any(not isinstance(p.get(k), str) or not p[k] for k in ('target', 'control'))
+                or (p['base'] and (not p['base_control'] or p['edit_TC_fixed_target']))
                 or (p['edit_TC_broke_control'] and (not p['base_control'] or p['edit_TC']))):
             return inconclusive
-    # The registered design uses exactly two phrasings per family and name set.
-    groups = {(p['family'], p['name_set']) for p in pairs}
-    if (any(sum((p['family'], p['name_set']) == g for p in pairs) != 2 for g in groups)
-            or any(len({p.get(key) for p in pairs}) != len(pairs) for key in ('target', 'control'))):
+        # A previously correct control and a previously incorrect pair imply
+        # the target was wrong. Its repair succeeds iff the control survives.
+        if p['base_control'] and not p['base']:
+            if p['edit_TC'] != (p['edit_TC_fixed_target'] and not p['edit_TC_broke_control']):
+                return inconclusive
+    groups = Counter((p['family'], p['name_set']) for p in pairs)
+    if (groups != expected or len({p[k] for p in pairs for k in ('target', 'control')}) != 2 * len(pairs)
+            or not isinstance(report.get('ceil_controls'), dict)):
         return inconclusive
-    ceil = report.get('ceil_controls', {}).get('edit_TC', {})
-    if (any(type(ceil.get(k)) is not int for k in ('broken', 'eligible', 'unobserved'))
-            or ceil['unobserved'] != 0 or not 0 <= ceil['broken'] <= ceil['eligible']):
+    ceil = report['ceil_controls'].get('edit_TC')
+    if (not isinstance(ceil, dict)
+            or any(type(ceil.get(k)) is not int for k in ('broken', 'eligible', 'unobserved'))
+            or ceil['unobserved'] != 0 or not 0 <= ceil['broken'] <= ceil['eligible'] <= 16):
         return inconclusive
     against_placebo = paired_test(pairs, 'placebo_any_seed')
     against_base = paired_test(pairs, 'base')

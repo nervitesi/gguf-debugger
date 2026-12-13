@@ -122,11 +122,11 @@
  "model_forward_passes_so_far": 0,
  "code_sha256": {
   "experiments/e1_minimal_pairs.py": "397273424a3d1b65c082fbf3287ecb96cb4db93630cc61a6ebe42cd740c85c72",
-  "experiments/e1_analysis.py": "ff590173ac459740290e8c475c2ba99245a955019c2c255bddc87f7591bbdd1c",
+  "experiments/e1_analysis.py": "2396a9b47ca2078b2e2b1fce983d2577516cab79093926fe23c5ab31e2e8465e",
   "experiments/e1_capture.py": "8dd7450ab3604ca5cdb3870df59af6ec8c688b0c246098b5899783f5c475fe5b",
   "experiments/e1_audit.py": "5c9c1a068aadecbc0d95581ef2f90299151c64543f7b949ede660c7a79bc242a",
   "tests/test_e1_minimal_pairs.py": "6b6a64f15d137e1bcc4a23eac02aa862beb2c3222f3331a1a28c8a549597f93b",
-  "tests/test_e1_decision.py": "4839b0714dd23f5e5055b305c4064de52c442d2d967e18ce56f3f82d7726724c",
+  "tests/test_e1_decision.py": "b2898753dd08ded87d7b58fb6c8a372f3e2db09d08681abc857d0f54e53db62f",
   "tests/test_e1_capture.py": "3dae918ce4d843d8285c33edfccd3f0e635364e4077c58f0e577666fe8fb6f5c"
  }
 }
