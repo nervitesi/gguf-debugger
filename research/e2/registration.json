@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "base_sha256": "28624c758aecf79f32ed6c796ca372440b9e93e606bb46788f96ea454f7c9c3d",
+  "original_sha256": "e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a",
+  "seed": 217031,
+  "arms": [
+    "v134",
+    "original",
+    "direct",
+    "trained",
+    "direct_placebo",
+    "trained_placebo",
+    "direct_gate",
+    "trained_gate",
+    "example"
+  ],
+  "backends": [
+    "cpu",
+    "metal"
+  ],
+  "design_sha256": "2e857c6f277a6b632df7c45c3443c440604e3fce1118589c2460fc0e938b9cc2",
+  "plan_sha256": "f9cc9e55e7c899d2c20dc701b84d8485257f00699db72acdbe60483593d9d774",
+  "partitions": {
+    "fit": {
+      "count": 112,
+      "tasks": "6af767ca9d7e41a6a225b43991ad6a02caaf75584db637baa6cf95d288d755b5",
+      "examples": "96896e9cb469a76d3032e0dd7ea9bf9f0e4ab5771118c27d7483b9ca2e594e7b"
+    },
+    "dev": {
+      "count": 40,
+      "tasks": "6ea51d586894e82017c372ff00480f6baf8f0e1c31efada93222fd906dc7e809",
+      "examples": "abefac026da6c5d214700f28d697b71e562bf319974b6beb45964948f471514f"
+    },
+    "test": {
+      "count": 96,
+      "tasks": "f1b500ff072de673a649fd1b7b721fcfe4ec4bdc7fadaf678ed5108be43e42c9",
+      "examples": "abe233619ec7c9ee793e228a665f34427f8a9373d42d31540478a31bf8df3c84"
+    }
+  }
+}

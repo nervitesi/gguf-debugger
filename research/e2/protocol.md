@@ -1,0 +1,35 @@
+# E2 · Dove Qwen separa le regole di parità
+
+Registrazione del 13 dicembre 2026, prima di eseguire le nuove richieste. Il generatore, le partizioni e i due GGUF sono vincolati in [registration.json](registration.json). E1 e Fresh24 rimangono esclusi dalla calibrazione e dal test.
+
+## Ipotesi
+
+Su V134 una parte del segnale «a parità scegli il primo o il secondo» si può leggere prima della proiezione finale. Se scambiare la sua attivazione sposta la decisione verso l'altra regola, quel sito è un candidato per la scrittura dei pesi. Un segnale decodificabile da una sonda da solo non prova che il modello lo usi. La sostituzione di un intero vettore non identifica un neurone necessario o sufficiente.
+
+## Campione
+
+Su numeri interi, restituire l'argomento più vicino a zero, con due diverse precedenze a parità. Ogni gruppo incrocia due frasi (nome esplicito o ordinale), due nomi di funzione (con e senza suffisso) e le due precedenze. La coppia condivide il codice fino al bivio. Fit, sviluppo e test hanno rispettivamente 12, 4 e 8 gruppi di nomi e testi disgiunti, per 48, 16 e 32 coppie. Si aggiungono 16, 8 e 16 funzioni di controllo aritmetiche. Solo al test si aggiungono otto coppie sul più **lontano** da zero, con operatori diversi. Il test conta 96 richieste. Conservare casi difficili, errori di sintassi e mancate terminazioni. Nessun esempio viene rimosso per l'esito ottenuto.
+
+## Localizzazione
+
+- Con il prefisso Python corretto imposto, raccogliere lo stato alla posizione che predice l'operatore, su tutti i 24 blocchi da 0 a 23. Considerare il residuo in uscita dal blocco e l'ingresso della proiezione di uscita dell'attenzione. Misurare separatamente il primo passo. I token successivi al bivio sono esclusi dalle sonde.
+- Stimare su fit una sonda lineare ridge con intercetta, penalità 0,01 volte la media della diagonale della matrice di Gram centrata. Valutare su sviluppo e quindi su test. Controlli con segno scambiato a caso per coppia (99 repliche con seme fissato), caratteristiche di superficie e sola identità del nome. Riportare la quota di coppie ordinate nel verso corretto e l'accuratezza a soglia zero. Le sonde per strato sono esplorative.
+- In sviluppo su CPU, scambiare in entrambe le direzioni un solo vettore all'ultimo passo comune tra le due richieste. Ripetere per strato sulle due sedi, con uno spostamento casuale della stessa norma e una ripetizione neutra. Il margine è il logit dell'operatore inclusivo meno quello dello stretto. Per ogni lato il guadagno verso il donatore è la riduzione del margine se la richiesta originale preferiva il primo e l'aumento se preferiva il secondo (regola prescritta). Usare la media del guadagno meno la media del placebo. Bloccare la proiezione di attenzione con il maggior guadagno corretto tra quelle la cui sonda ordina almeno il 75% delle coppie di sviluppo. Se nessuna supera il criterio, usare il massimo fra tutte e dichiarare l'esito esplorativo. Risolvere le parità a favore dello strato più basso. Misurare indipendentemente sul test, anche su Metal. Nessuna selezione sul test.
+- Distinguere il controllo di superficie, la stabilità fra nomi e frasi e l'effetto causale. Il protocollo indaga una regola Python circoscritta. Due testi nuovi non misurano la comprensione linguistica generale.
+
+## Due adattatori a parità di capacità
+
+Su V134 congelato, una sola matrice di attenzione 896 × 896, rango 2, alpha 2, 3.584 coefficienti F32 per metodo. Nessuna modifica persistente della base. Stesse risposte di fit, stessa proiezione, niente dati di sviluppo o test per il calcolo dei coefficienti.
+
+1. Diretto. Misurare la variazione della proiezione con un esempio risolto della stessa regola su altri nomi di fit, allineando per posizione nella risposta di riferimento. Al bivio togliere la media dei due spostamenti di coppia. Imporre variazione nulla sulle funzioni di controllo. Minimi quadrati regolarizzati e approssimazione di rango 2. Peso 4 al bivio, 1 altrove. Scala globale scelta fra 0,5, 1 e 2 sullo sviluppo.
+2. Addestrato. Inizializzare A casuale, B nulla. Usare AdamW su entropia incrociata dei token della risposta compresa la fine, con peso 4 al bivio e 1 altrove. Nessuna perdita sul prompt. Tre candidati alle iterazioni 32, 64 e 96, lotti di 8, tasso 0,001, clipping a norma 1, seme 217031. Verificare che il modello differenziabile riproduca la preferenza di V134 sui dati di fit, documentando la deriva numerica.
+3. Per entrambi selezionare sullo sviluppo CPU, in ordine lessicografico, coppie complete, controlli superati, coppie col bivio corretto, poi primo candidato. Registrare hash, coefficienti ed esiti dello sviluppo prima della verifica finale. I metodi differiscono sia per obiettivo sia per procedura. Il metodo diretto usa un esempio aggiuntivo ricavato dal fit.
+4. Controlli con permutazione e cambi di segno delle righe di B, preservando la norma. Esperimento secondario con attivazione condizionata da una sonda di posizione ridge su fit che vede lo stato corrente, senza conoscere la regola richiesta. La sonda apre solo in decode con punteggio almeno 0,5 per il bivio. Tenere separati i risultati del motore modificato. Un esempio risolto della regola corretta nel prompt è un controllo positivo informato sulla risposta, solo sulle coppie. Misurare anche il GGUF originale.
+
+## Verifica finale
+
+Su CPU e Metal nativi llama.cpp fissato nel progetto, quattro thread, contesto 512, greedy, massimo 64 token inclusa la fine. Confrontare i due operatori anche contro tutto il vocabolario. Misurare il margine al bivio su prefisso fisso e generare a parte le risposte libere senza fornire token attesi. Verificare la parità dei percorsi con e senza osservazione su campioni di sviluppo, che il dispositivo richiesto sia realmente usato e che gli adattatori cambino i logits. In caso di errore tecnico arrestare, conservare l'evidenza e registrare il motivo di ogni ripresa. Nessun retry per migliorare una risposta.
+
+La metrica principale è la coppia vicina riuscita su entrambe le funzioni generate liberamente, con terminazione, una sola espressione di ritorno, tipo corretto e tutti i 169 ingressi del prodotto cartesiano della griglia di design.py superati. Interpretare solo AST limitati, senza eseguire testo generato. Riportare anche gli esiti per singola funzione, le regressioni dei controlli, i bivi a prefisso imposto, il trasferimento lontano, le differenze di token e il lavoro in token. Un indice numerico corretto al bivio non equivale alla soluzione della funzione.
+
+Confronto primario diretto contro addestrato su CPU, test esatto bilaterale dei segni sulle differenze per gli **otto gruppi di nomi** esclusi i pareggi. Riportare anche i confronti descrittivi con la base e i placebo. Metal è una replica tecnica appaiata. Non sommare dispositivi, frasi o casi numerici come repliche indipendenti. Nessuna promozione senza vantaggio su entrambi i dispositivi contro base e placebo, assenza di perdite sui controlli prima corretti e prova su una seconda famiglia. Anche un esito positivo richiede conferma su altri compiti.
