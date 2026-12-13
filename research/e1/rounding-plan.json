@@ -1,0 +1,36 @@
+{
+ "method": "E1 bounded 896-column V151 rounding extension",
+ "primary_sha256": "522077a1b213e8113aa1ce04dc5003c458213654b302a83739dbd41560ef9a86",
+ "solutions_sha256": "1249dbef42aa3dddb00da3cb2e05d62c107eac1cb334a6cb1f684895d40e67d2",
+ "order": [
+  "edit_TC_on_A",
+  "edit_TC_on_B",
+  "edit_T_on_A",
+  "edit_T_on_B",
+  "placebo_on_A",
+  "placebo_on_B"
+ ],
+ "rows": 145,
+ "options": {
+  "time_limit": 30.0,
+  "node_limit": 2000,
+  "mip_rel_gap": 0.0,
+  "presolve": true,
+  "disp": false
+ },
+ "native_limit": 0.001,
+ "stored_limit": 0.00099,
+ "python": "3.12.9",
+ "scipy": "1.18.0",
+ "numpy": "2.5.5",
+ "code_sha256": {
+  "research/e1/common.py": "edf2b12ef733e788324fb7310ca6846f38197e7c1797f040ced8b0895fd11b80",
+  "research/e1/recover.py": "75ff9230658c33e3af7ec03f53c7c2312b0fb48d98d3cb66ad9a615cfcf1de7c",
+  "research/e1/rounding.py": "ce408f6737f63e10e036acb5c74078bfcb264c4dc8f1323e350a5af4a9bff950",
+  "research/e1/secondary.md": "d17dbd0bbc3c67c52e7dffd26db921681f7f67ee50f110ece5a845e658586e19",
+  "gguf_debugger/constrained_f16_rounding.py": "f05b92750477bc2379299ef3aef45c607d31042826a9c93e1cdbd0e23eb15928",
+  "gguf_debugger/constrained_f16_rounding_guarded.py": "cce2c753cc34a91fa233b4eef931e1d0cd206017f92b8771b2c56ae8dbbbf4ce",
+  "gguf_debugger/constrained_f16_rounding_receipt.py": "a8ebc7065cf47573c05050da99283e33941464cdd750932acc64a20c27af358b",
+  "tests/test_e1_rounding.py": "7dd0e64bdb1b5c539fb2b8a1708f672f6f9df6d3f879be9ffe9bc9850c987061"
+ }
+}
