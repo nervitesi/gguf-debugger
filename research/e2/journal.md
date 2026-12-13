@@ -1,0 +1,13 @@
+# Diario E2
+
+## Registrazione, 13 dicembre 2026
+
+Il [protocollo](protocol.md) e le impronte del generatore sono su Gitea `67e07a4` e GitHub `1f297af`. Entrambi i riferimenti sono stati riletti dal server. Nuovo insieme di 248 richieste. V134 è la base comune. Nel confronto con l'originale cambiano i byte di `blk.23.ffn_down.weight` e la presenza di `output.weight` separato. Gli altri tensori corrispondono.
+
+## Localizzazione di sviluppo
+
+Catturate su CPU 96 richieste di fit e 32 di sviluppo con le due precedenze. Due istanti per 48 sedi. Per ciascuna richiesta di sviluppo, 48 sostituzioni con il vettore della regola opposta, 48 perturbazioni casuali di pari norma e una ripetizione neutra dopo il ripristino della cache. L'ultimo residuo scambiato riproduce il vincitore del donatore in tutti i casi. Nessun errore nelle 32 ripetizioni neutre. Il collaudo con un secondo processo e con callback spenta conferma i risultati di un esempio su CPU e Metal. Passati 6 test, incluso quello nativo.
+
+Selezionata la proiezione `blk.14.attn_output.weight`, ingresso `kqv_out-14`, quindicesimo blocco contando da uno. In [sviluppo](dev-cpu.json) la sonda ordina 16 coppie su 16 e classifica 22 singole richieste su 32 a soglia zero. Il controllo sulle parole ordina il 75%, quello sui nomi il 50% includendo mezzo punto per parità. Cercando il massimo su 48 sedi si osserva anche il 100% al 95° percentile con etichette scambiate. Per questo la sola classifica delle sonde darebbe una falsa sicurezza.
+
+Su tutte le 16 coppie lo scambio di questo ingresso muove il margine verso la regola del donatore in entrambe le direzioni. Spostamento medio +0,06153 logit, controllo casuale −0,00364, differenza +0,06516. Cambia il segno del margine solo 3 volte su 32. Nello strato 13 lo spostamento medio è −0,03402. Gli effetti di interventi separati non sono additivi. Nessun dato del test ha orientato la scelta. Le due LoRA useranno lo stesso sito.
