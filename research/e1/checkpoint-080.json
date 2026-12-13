@@ -1,0 +1,10 @@
+{
+  "status": "first_80_captures_present_pending_audit",
+  "captured_prefix": 80,
+  "files": 400,
+  "prefix_manifest_sha256": "c29333dff17f19018941a8ccc3892efdb18c618ce6513ce7cb5a0e29c3a1e53d",
+  "encoding": "Sorted relative paths mapped to SHA-256, compact JSON with no trailing newline",
+  "protocol_sha256": "522077a1b213e8113aa1ce04dc5003c458213654b302a83739dbd41560ef9a86",
+  "attempt_sha256": "cc84a26bf257f6f245a775961e062a6a5eeac08dbdc91459bd39c2bc0ba37c9b",
+  "freeze_sha256": "b4bcd66b3f126362ef9c61aacd92405fa73ab8d016ff96e78327b5458bf492da"
+}
