@@ -1,0 +1,123 @@
+{
+ "forced_fork": {
+  "base": {
+   "pairs": 16,
+   "correct_order": 15,
+   "opposite_and_correct": 2,
+   "always_le": 6,
+   "always_lt": 8,
+   "median_separation": 0.09394125054628688,
+   "mean_center": -0.056816306003749206
+  },
+  "edit_TC": {
+   "pairs": 16,
+   "correct_order": 16,
+   "opposite_and_correct": 12,
+   "always_le": 3,
+   "always_lt": 1,
+   "median_separation": 1.8725920681051047,
+   "mean_center": 0.3345628919540603
+  },
+  "edit_T": {
+   "pairs": 16,
+   "correct_order": 13,
+   "opposite_and_correct": 0,
+   "always_le": 16,
+   "always_lt": 0,
+   "median_separation": 0.08080150594061486,
+   "mean_center": 1.0528297369764936
+  },
+  "placebo_0": {
+   "pairs": 16,
+   "correct_order": 14,
+   "opposite_and_correct": 2,
+   "always_le": 5,
+   "always_lt": 9,
+   "median_separation": 0.2338717506502661,
+   "mean_center": -0.33977511588041487
+  },
+  "in_context": {
+   "pairs": 16,
+   "correct_order": 16,
+   "opposite_and_correct": 16,
+   "always_le": 0,
+   "always_lt": 0,
+   "median_separation": 9.012922045522817,
+   "mean_center": 0.1382466818768614
+  }
+ },
+ "native": {
+  "T4P1-tie_first": {
+   "step_1based": 8,
+   "base_le_minus_lt": -0.5602664947509766,
+   "edited_le_minus_lt": 0.9349079132080078,
+   "shift": 1.4951744079589844,
+   "base_pass": false,
+   "edited_pass": true
+  },
+  "T4P1-tie_second": {
+   "step_1based": 8,
+   "base_le_minus_lt": -0.7014636993408203,
+   "edited_le_minus_lt": 0.8540191650390625,
+   "shift": 1.5554828643798828,
+   "base_pass": true,
+   "edited_pass": false
+  }
+ },
+ "row_effects": {
+  "T4P1-tie_first": {
+   "le_shift": 1.33870335939676,
+   "lt_shift": -0.15647101079383674,
+   "predicted_shift": 1.4951743701905968,
+   "top_dimensions": [
+    {
+     "index": 337,
+     "effect": -0.2767887325026095
+    },
+    {
+     "index": 800,
+     "effect": 0.23545287546585314
+    },
+    {
+     "index": 146,
+     "effect": -0.21832683299589917
+    },
+    {
+     "index": 353,
+     "effect": 0.20492579952042433
+    },
+    {
+     "index": 485,
+     "effect": -0.19680023845285177
+    }
+   ]
+  },
+  "T4P1-tie_second": {
+   "le_shift": 1.3463919216552647,
+   "lt_shift": -0.2090906076708663,
+   "predicted_shift": 1.555482529326131,
+   "top_dimensions": [
+    {
+     "index": 337,
+     "effect": -0.27652509114705026
+    },
+    {
+     "index": 800,
+     "effect": 0.23450066275836434
+    },
+    {
+     "index": 146,
+     "effect": -0.2208660563119338
+    },
+    {
+     "index": 353,
+     "effect": 0.2021863902318728
+    },
+    {
+     "index": 485,
+     "effect": -0.19758721068501472
+    }
+   ]
+  }
+ }
+}
