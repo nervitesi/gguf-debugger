@@ -1,0 +1,5517 @@
+{
+ "arm": "in_context",
+ "exploratory": true,
+ "model_sha256": "28624c758aecf79f32ed6c796ca372440b9e93e606bb46788f96ea454f7c9c3d",
+ "plan_sha256": "c863a81e5991092eb1605752a784b05a2d1e281e8910d5332a62636f4f73eaae",
+ "attempt_sha256": "0a8d15b7555695aee502402675e3d74a90fe259b10eeeb7deba2b07dbe7e3ab8",
+ "lab_results_sha256": "bf5b4acf183298e0a18d295ce66f1e1d85f74629af611fb171a5c324450237d1",
+ "attempted": 80,
+ "completed": 80,
+ "edited_ids": [],
+ "totals": {
+  "primary_pass": 436,
+  "primary_fail": 44,
+  "primary_unknown": 0,
+  "stress_pass": 348,
+  "stress_fail": 36,
+  "stress_unknown": 0,
+  "primary_and_eog": 70,
+  "all_pass": 70,
+  "all_pass_and_eog": 70,
+  "answers": 80,
+  "tokens_including_eog": 1406,
+  "cutoff": 0,
+  "exact_reference_with_eog": 43,
+  "forward_input_tokens": 12278,
+  "decode_calls": 1534
+ },
+ "common_input_rows": 901,
+ "unedited_words_different": 0,
+ "output_sha256": {
+  "D0P1-trunc.jsonl": "3a477fc438ef475a45c941a0cab660f1e54a3b2cfaa9ee175c3ab587311ba343",
+  "D0P1-trunc.jsonl.logits.bin": "5ca5d05567ba64d503d11f0f4d942da320234d4b0ab3bbae91c1e4040c5c98b4",
+  "D0P1-trunc.log": "2afcb14c0bae66b8c52c19f8249072f6880e9b45aa620a50d42d83a498874fbd",
+  "D0P1-floor.jsonl": "0a826fd65586f772f70e1aacb807dd64c74bce00a7961dba50424e82c7ee50d0",
+  "D0P1-floor.jsonl.logits.bin": "b197202e09a2164bea6227bcb225efbd7bd94a299f80728d43fd1ee43da118f5",
+  "D0P1-floor.log": "f70a1b0d7f736e6fe47c40a644bfd2fc725359fce41545a468f67f54254adab1",
+  "D0P1-ceil.jsonl": "b0146fb58ce1599effe796258e9a13c4dfc663d373303c2e8db8da38b107159c",
+  "D0P1-ceil.jsonl.logits.bin": "d9f23b0a13419d403c039df0a3a634ea84167bcb3f88458a13fefd108bbf891b",
+  "D0P1-ceil.log": "64f8cb64b107973e93dd737bf670de527e08bacf1bcd91b18c031e34d8db8ca9",
+  "D0P2-trunc.jsonl": "c85d811b0e40d016c27a4e328b9a6a264c27d2efaf0d434ba43fe29035a0a4e2",
+  "D0P2-trunc.jsonl.logits.bin": "63f286dd46303dd3671e21419017c831ea11d86cd4d3ecd02b6ec211726fd30b",
+  "D0P2-trunc.log": "c763b07fbe790fe70b6c78b296997eefd0db6b7c00a9b5458f7bbe4313732706",
+  "D0P2-floor.jsonl": "23d28b1a281869ed5f591742b0462bc5ebdf0d5b1ab7af6cb5a9c325ef0e97c7",
+  "D0P2-floor.jsonl.logits.bin": "6de9e8c0dc79c9a4734a63aa9489f0625d3cfb7ef2417242042f591e2fefe08a",
+  "D0P2-floor.log": "78d64d2264df752437c66737307f98840132f9dd21269355ac6ee5360f3b3618",
+  "D0P2-ceil.jsonl": "b1bbf42e480c68e31db7c24d829973dbe3e29c0edefe81949c034d2b5f3e741b",
+  "D0P2-ceil.jsonl.logits.bin": "b16246ade9f87312ef7dad8eaa3528ee23b9c340e89c5c06e4c93ed203beb194",
+  "D0P2-ceil.log": "ba9eecfdfd8598fb1f033714d9ff314ba897191cf5e65116138893b97bc240c9",
+  "D1P1-trunc.jsonl": "1f73dc48522fdee3e87553e60c1b96e595bff35c5802de1d29345967a2de7a34",
+  "D1P1-trunc.jsonl.logits.bin": "9f63c977b62353dd0a2449f35afd5beb8c18708756d3ec9a5d9b61a36cf3f61c",
+  "D1P1-trunc.log": "7ff59078c9dd501554c7976a73ea1f5f8da7499e2a951dbf2937d3ae426d77a3",
+  "D1P1-floor.jsonl": "7683c45809b3b3b00e0841eee7174ccf39a0ce40b69960cd089588ebea6aa3a8",
+  "D1P1-floor.jsonl.logits.bin": "f71579e967dbfae5529daaec6a9b96071a54a1d865a67980fd63f153ec1fb5de",
+  "D1P1-floor.log": "ec90c0796991c53fffe317b2a95b219db56186387706117c20895c63b1350791",
+  "D1P1-ceil.jsonl": "28a721eab7026c54c25caab98cc38aaa605ee228308b4a84bb0df7ab7289ce15",
+  "D1P1-ceil.jsonl.logits.bin": "917ded7942fd0324849e5d8a6c7ffac42780ef6be248d125699902cdd39891e1",
+  "D1P1-ceil.log": "4c2fde260acad81066950bf1affb57c0048c57bacda596ebed2bbd328eeaf0dc",
+  "D1P2-trunc.jsonl": "2ba95df88fe1a70df8ca549a7e61b76f7c96a9c20d680900b9780d68dd2f5004",
+  "D1P2-trunc.jsonl.logits.bin": "2fba5ab7fcc4ce0949510fdf1d10aba3015535f2889e71bb67e10708680aaae5",
+  "D1P2-trunc.log": "58c1610a186cf28e0a0ce958e6182dd76cdda654b0e391ba7f53dbe621c8953f",
+  "D1P2-floor.jsonl": "1fae16df2d70f9f777b987ef15a7a8549bad2c70267743dd57d3973edef1f5da",
+  "D1P2-floor.jsonl.logits.bin": "33f700415004414a6e9aaff916f3189080931fe07c5b98418154fd13bc9322c5",
+  "D1P2-floor.log": "b4817b089a05b8fe1db14bdc26af54f9be3fd8cc9b6fa6e61993ad38c32ff569",
+  "D1P2-ceil.jsonl": "98ffe38b778076d6fe7e5be043c0fbf8e59776dada72c3ad5811fdfef4192439",
+  "D1P2-ceil.jsonl.logits.bin": "3a399c384c2caf85780b37c0531d86d136bf546c444d41d5d956368f9a208931",
+  "D1P2-ceil.log": "0ba364f2b5573aeac279c0b08d709cc6399134c865533e2f30da884785c27de5",
+  "D2P1-trunc.jsonl": "600f5fc149e091ba7d9677b33fc96f825019b2154853ab06bc2605117c31728e",
+  "D2P1-trunc.jsonl.logits.bin": "73aca6f68934f65569c260421001c429f5af623119af8db2a9e8682e757c0210",
+  "D2P1-trunc.log": "22cf0549b45e0257dc18cc704da2a99c2af13f9577cbc78fe73c9ff548e45292",
+  "D2P1-floor.jsonl": "f3768d57c1092e55e761ba11ff403e3fd6d4afbfa9372a09962511b662ac9da6",
+  "D2P1-floor.jsonl.logits.bin": "6d2c7ba876e3fa005e8c8647e53364d1d57be5711569e170c5ffbfb107d57138",
+  "D2P1-floor.log": "a9b5f5feffdd85cbeff3b99134acc38c9af123adfdf1424a7e63f4bb5ea6b25f",
+  "D2P1-ceil.jsonl": "a69422832480e8e5b1649b40be5635025087daf6180e89ea7899a2c0054f322d",
+  "D2P1-ceil.jsonl.logits.bin": "6067ffa67e9b43397b32603161bd3d58fa14ae40e5168de6d3ef507beb0bf813",
+  "D2P1-ceil.log": "b052e73a4c1c6f59ef25cdf44a09b35e66424347bc3fb90d52b7ab2933a8ce19",
+  "D2P2-trunc.jsonl": "e956b263f5a9c049297350525af84bf722c66848e0d18ad2070f165333b906be",
+  "D2P2-trunc.jsonl.logits.bin": "ebe622eebd9b9a4ed682b53c78ffe5d8adf4f8cfec68f94373ca230c8f36657a",
+  "D2P2-trunc.log": "89685b964c8ffe609fc2ba5a582921bbe7c5ce29de153023975ca80ebc7cf47b",
+  "D2P2-floor.jsonl": "6acfa99d6e81acebe6af7ceea898df26a8effde88e07aa9b70af69bf25126686",
+  "D2P2-floor.jsonl.logits.bin": "f2ed427fa8147696bee41392873308563bfe2d3047fdd84a6bf47002961e59e4",
+  "D2P2-floor.log": "3bac7457ee21c50757c9ede05902ee4f345f6cbaa38559ad3cd07f5a779c1ced",
+  "D2P2-ceil.jsonl": "3e6acc413be09d2a145268861448e90243576fab1e18e31148afd6ddb56b18cf",
+  "D2P2-ceil.jsonl.logits.bin": "28bc5f442a123bc55356247a3f7dc625648943f666a41d00a9118a6d96241650",
+  "D2P2-ceil.log": "1be32f8fe2e237ad045a9288c999f887fde85e13e42649e144708ba3d7f17a45",
+  "D3P1-trunc.jsonl": "df2b8248b6f09bc3e4f2ee6136fcb513cb0bf553a7a25aa75401681ac350848d",
+  "D3P1-trunc.jsonl.logits.bin": "d28040a83eadfb34b33b1974fe292aeee198dcb4a17890139c22a3da60d62cbc",
+  "D3P1-trunc.log": "663404455e6445707d5f1283c6cae91dd24d1207077d1f04f576d2885308c4ce",
+  "D3P1-floor.jsonl": "695f817f64c0c3642d89e10abb1a73d314fd923b5411a3e423a778e2ac6715a5",
+  "D3P1-floor.jsonl.logits.bin": "f30ff21707a061cd575ca7383026990996f20d84e33dca639e2235a719dc89f3",
+  "D3P1-floor.log": "dce242ecfd4fbca20b570d5e2c056d8ad1aa1d4a67cc41c23782b07e3f7ef9e4",
+  "D3P1-ceil.jsonl": "2b8dac66b8596d6faa913f1f1e58f8b8e8c85fbe13572dd43501614214ea1168",
+  "D3P1-ceil.jsonl.logits.bin": "30c9b0e4c833ee15dc05efa563c67af48fa35cde7997864b4a80fa89efbcb62b",
+  "D3P1-ceil.log": "cb16f7fb40210f8aef399382aa4d998b41670322f82771dacfb704b666947e92",
+  "D3P2-trunc.jsonl": "76dd84f522a7c6cd5062a67b37c2241ae7df3544ecc032c5e325497d43670879",
+  "D3P2-trunc.jsonl.logits.bin": "ff59667b0a732fb1e5ed2e6ce16bc93b172a5804588357d529486b75efd123d1",
+  "D3P2-trunc.log": "691651f84a15cf65bef25fe87ff42821444fc2b5b8bf62a52e3fa83db5de4830",
+  "D3P2-floor.jsonl": "00a93b1534a61532c1dd0bb9da4fa25197df53025d89b368818ee84e7cfffa02",
+  "D3P2-floor.jsonl.logits.bin": "cd459a18e275b537d5ecc4c532e1f4993ddee6acb7a033a76018b8826eb9d33d",
+  "D3P2-floor.log": "cff3e248fd48ad3c33f68ef7eb52ca47855e6ab66ae7ba429bd57d7ed7b40e6b",
+  "D3P2-ceil.jsonl": "42aa2a2737a92851bdaa50751541828a478e0644c1fadd4859038372f0f11c14",
+  "D3P2-ceil.jsonl.logits.bin": "a7957369d7fd579c4dcc3dea07a7c5668984f99e1fe33a7acc331c71c217eab4",
+  "D3P2-ceil.log": "984b93c6c8332156301ac6e953ad366b17af0d964ec07c3425bddc107c65eebf",
+  "D4P1-trunc.jsonl": "2960f9b86c792b80b374a4c3cd0d4ecf703132420213fafa07d59171dd887973",
+  "D4P1-trunc.jsonl.logits.bin": "ce433e8a4a39aa95558d74aade8e4e195563dda929a663fec51edbccd74c39db",
+  "D4P1-trunc.log": "4f4554be654582ce837aa3b221fc688fa7c6c48b1b8c251ddb6394ce6cdea645",
+  "D4P1-floor.jsonl": "7805529f0097a8b32c567752786e52afdfaa6c8058ec11bd449d779672b7301a",
+  "D4P1-floor.jsonl.logits.bin": "2afb49553eb35606c19f6af0a2e143a27789551bb91c64a32cf5369f88f2e5e5",
+  "D4P1-floor.log": "63baa846ee34cddad08f00e04833eb06e2116082cfcea25bcc0f1552f6bfab24",
+  "D4P1-ceil.jsonl": "8af65f68d29df3474237e1180314ec38944eb5089ddf19a3d1b20e3c029be2b1",
+  "D4P1-ceil.jsonl.logits.bin": "815528c12de3baedf7cb687b98f4ebf93b32f5b13e89136f01af184f618085c8",
+  "D4P1-ceil.log": "fa0d62a903987558e461fd5a78d4fa16ca42b98e93158679812f7e958911fee9",
+  "D4P2-trunc.jsonl": "d68be49f9c61d92829e51915e13730615fa10d7792914165650f63eeae6ea22b",
+  "D4P2-trunc.jsonl.logits.bin": "0a0c22ceac5830c5bacd57e9d2c28c2add2e117313de2eda7901c6c735d94e80",
+  "D4P2-trunc.log": "36a7be5f2d4ec7144ebd5d6ee0a08ced04948482e0cfb862a1f68cc46c478259",
+  "D4P2-floor.jsonl": "d88cd5f84a31fb76522a5cfa1f749ab6bdea09c42d1c756a84b516600020ae53",
+  "D4P2-floor.jsonl.logits.bin": "a70a5f830d879291479ed572a5e8fc93b00e245ba32ea47b2d1a2e00584abc71",
+  "D4P2-floor.log": "a71abfb07dc3a4169eb1f50decb1284623e2a910c5fcbb9d6b998ef8f983837e",
+  "D4P2-ceil.jsonl": "3af0f934487b06ef452886df5e36c70921befb3e81c6b359eec92c5c1b687390",
+  "D4P2-ceil.jsonl.logits.bin": "523b01eab386bb2784aff67aecfb3fb36d7bfd97fd1f7ec80fd852e700bf9139",
+  "D4P2-ceil.log": "ea1ef8d81ff6ac5701359e65d466c725a56b4b0abbc22c92b5aa7306ddf36285",
+  "D5P1-trunc.jsonl": "cdbc91790dbd5de785d317542df0166beff7273288b85952409cf28383cb5256",
+  "D5P1-trunc.jsonl.logits.bin": "23f257486e0e2a01014c557c3e770a842d3ad1c4fda8b0e160c3e1f2f01422d0",
+  "D5P1-trunc.log": "0b1d19000b527861ad18e3b57a4451e4abb2c316105f8ab2dc5dd0e79f1aa19a",
+  "D5P1-floor.jsonl": "6896fc2f6ce8c1086a2acfca4fd41286566784cd828b2ebef6cfbe9b462d77e6",
+  "D5P1-floor.jsonl.logits.bin": "74444f0882411920362ad87462aae29e5e418acb298453efa1fa85c09e29b28a",
+  "D5P1-floor.log": "e6ddb5aef25acda1ac041d621f08728a4b2f625fca78eec2bfb1c183cdf8d3e1",
+  "D5P1-ceil.jsonl": "c8d862ea9d831d0784623a9a76edd88555bce3c0b6745736f0ecaff8a4f43c51",
+  "D5P1-ceil.jsonl.logits.bin": "3174d55cf8e4f0d0ac3718a07207ac7ed835e8242f5c1d9f7d8ae5d669d122cf",
+  "D5P1-ceil.log": "2b4650944b816fab495301c69e6f8c6492ed9c23a965003b8354d4d2fb18d5a5",
+  "D5P2-trunc.jsonl": "ad1112d33bccddf4d4bdbbc7cded9fffbc0ca5256c62a248792ef3fe7ad1063a",
+  "D5P2-trunc.jsonl.logits.bin": "db3ca8fe2b5da18c2823dbe756e120fee801d25210d8693621e786081eda70b4",
+  "D5P2-trunc.log": "92ce4bda6cc3005afa691021c94a74609822455099d31fe504cd6c8c2d31448d",
+  "D5P2-floor.jsonl": "8d7352c64cf04feb669fbb68b954e1fcea2033d7d4e7888ccb0cae6803a65676",
+  "D5P2-floor.jsonl.logits.bin": "341b76f0577e87012994a3c71d71fe8e9e2bd87954976b132a58c93c31b4ed91",
+  "D5P2-floor.log": "e05045ab5b6099f8a5dd2e7b1b98aa500ddef22069e68a4d3958f5c4fb560565",
+  "D5P2-ceil.jsonl": "7dbd28cf82ac8fdba856d76ffb6e1b149a032d3f347bf5c5cb9529498a3f2bea",
+  "D5P2-ceil.jsonl.logits.bin": "1735035777a1752cf183034503c80c554ff40c5cf8dcf47888e78900a63a0067",
+  "D5P2-ceil.log": "644a9c58bf0b4ee9e2e23b49333e6039a205884dcc973629844a0b12054c5cfe",
+  "D6P1-trunc.jsonl": "96d9962c0ee4d9113a9114a7465a92e9caf4ca50143ba8c6816e0c8b1b21148d",
+  "D6P1-trunc.jsonl.logits.bin": "6de3039f49dca7ee4efe0dd332693b13cc0ec2f59c103b0fa16c80f54f60347f",
+  "D6P1-trunc.log": "42b24ac9b34841742a4fe06611f2cc05102105e55b32d16465290f339c94adee",
+  "D6P1-floor.jsonl": "2ba604e404bc4c6604d5dc096828eb5ab246347dc1c429857ba5257f6a3115fa",
+  "D6P1-floor.jsonl.logits.bin": "11f520f1399cac4821e42daf106ec85f3ed45541ee4e4562940127956dedb43a",
+  "D6P1-floor.log": "6bb9c549cf3d33f2f8ba590c4a91fc8c50ee675df7f0a2493ca45842eea5fdb4",
+  "D6P1-ceil.jsonl": "8702e5887e4eff048112217ca3c2b50cc65316d2b466bef61cc021ad98a154d4",
+  "D6P1-ceil.jsonl.logits.bin": "fb9e9d1144043ded8cf6045bf57b0c5f65609c83852664d6894b43d3b3b7ad1f",
+  "D6P1-ceil.log": "560563b9d0ec549b0b33a6706959be97d627d76be5f32c547285162e922b01f9",
+  "D6P2-trunc.jsonl": "09cbc7fc15f123a7d6058d9ba21a8da7496ef26a654d56ae4703497dd349642c",
+  "D6P2-trunc.jsonl.logits.bin": "4bace006c39a8a89b074f3399285496da90c35828d8f334eeb7b00dfff73026e",
+  "D6P2-trunc.log": "515b2ab72afedbf2a5503171e3ca4c2d3b4e204548ac04c14fba9b891d5f825c",
+  "D6P2-floor.jsonl": "0a62c6a81c40679a3b0047b2e2c7fdaffc929be78e84da4b10fd29a4abb4e5c6",
+  "D6P2-floor.jsonl.logits.bin": "08f8a6c0066177cd92217a9c866690a5939f11ef48918e22b9edd300e81da169",
+  "D6P2-floor.log": "b0f89bcd17e91cbc4ef3020ea2e73d02d96600ff0f3332f318e2a85d901d22c4",
+  "D6P2-ceil.jsonl": "865baa1f973a69a11b79db0a8ee93afe7886479d710df1a8c82c72e683b49aa7",
+  "D6P2-ceil.jsonl.logits.bin": "62eb019928b31a35669e9e35ffe8eb1512e885a99716f190628889aa4ea28494",
+  "D6P2-ceil.log": "8ad008c5505edb45e2c9b011849f6208a6abc11a408c26253c48c6a66869218e",
+  "D7P1-trunc.jsonl": "b300c8322f981f10a8cabb66bc42808c29dd809e42ec3919a31525f939cd4db2",
+  "D7P1-trunc.jsonl.logits.bin": "5a1bb7d47d2527c171e239e63e97b565ba001c234cf2371a037da3068014811f",
+  "D7P1-trunc.log": "a766140a7e760d4faf7ee95a7f865f46d91846289cd8ec3358affc99f7213e95",
+  "D7P1-floor.jsonl": "2eea54e58b36267ebf0989a4953b5bf4a05f24fdb3bf25d335a29b319c9cd561",
+  "D7P1-floor.jsonl.logits.bin": "68d400e2e40929320e5c00b57aa310d1e5116c5650e72819b6b6d16038f195bd",
+  "D7P1-floor.log": "869a1895c3092da2dd19e7b79df7d14833b434b1db987af3379cb23b77108a0f",
+  "D7P1-ceil.jsonl": "7e05689ce448d56c6fac03d032009a088b60aa6a6752af121006f0fc1f98f9b1",
+  "D7P1-ceil.jsonl.logits.bin": "91cdfe1936c8adde19cb58780b8893d83f63071c961bd0f9a301a2291ea54e5f",
+  "D7P1-ceil.log": "8e76ff8a7fec43c859737877f466e2d28adbc858c5e47f8439a4dd8f01556547",
+  "D7P2-trunc.jsonl": "a4123e19efdeb905edd08a9a8a1e6b79c75cbb3d30403c31b26cc6f751ddc372",
+  "D7P2-trunc.jsonl.logits.bin": "d2b4456683141647642144753cb9f198084115f478d873c649bbeb4944f3b321",
+  "D7P2-trunc.log": "05395ae403bea3255be646d6ee96393aaa1c453550cc8450faff79798d076e70",
+  "D7P2-floor.jsonl": "57fa52ba7c61aac6c561fbf9e1341f527f29daf97cc846a3043afd445f534063",
+  "D7P2-floor.jsonl.logits.bin": "c097b82c43145825b6057c2d7370efe617f321d1809aa8c20c0bb12697ba2235",
+  "D7P2-floor.log": "653152c6b48cbd0dc4564a1e3459399a7c4f5eb7d5c0e1b58a87593f36d059bd",
+  "D7P2-ceil.jsonl": "e74e2cdb6841567b01fe4c885af29cbb566f6df6baa3d9a9a542d103d060e45e",
+  "D7P2-ceil.jsonl.logits.bin": "e61faf721bcc0f9169d976b89cb15fff861431a6597928454601b21a758a67aa",
+  "D7P2-ceil.log": "ba48d850ef7d6e6b647ae592c129ce6cc149e1daf7e1f6e14355c083f159222f",
+  "T0P1-tie_first.jsonl": "5b5c10718a94ad0aa18bdedb9d5703c90d38026d8ddb655165cbcc6618c7e547",
+  "T0P1-tie_first.jsonl.logits.bin": "61956447be827ebb086706b7ddef40255c86f794cb6c202c90fdba82679f6f6c",
+  "T0P1-tie_first.log": "21efc2f63bcdc8f7de4de59deebf0328eecff75680c0a958f4761c55685c1948",
+  "T0P1-tie_second.jsonl": "478430c30af86f3daaea7cfbf1c49fcacf17504f8486a3b2975b374cd71315f4",
+  "T0P1-tie_second.jsonl.logits.bin": "139287dc471d7d2f6984c35079fc475ae6aeb6cd01173fbe3b851bdf40bd4ba8",
+  "T0P1-tie_second.log": "07662c0f18c524ad3dcabef5f29f9ab37a499009c22af9ba796d0ecfbb25263c",
+  "T0P2-tie_first.jsonl": "1d1279f26e58c79140d1a6c594083d5a156394d086d1b4caf8fca9c6d58b1df7",
+  "T0P2-tie_first.jsonl.logits.bin": "d0552779e992d726a550ae2af9b09634863960b52fc4d56a45f6d4ea7aca74ba",
+  "T0P2-tie_first.log": "165069265e4bfb68ff42acf01615372194a6c3ce84e728dc12799f45fe398c58",
+  "T0P2-tie_second.jsonl": "23034a62c3a396eb7532d2ae42bf676a7dce3c9e8181d69a303b71bed58eb2e4",
+  "T0P2-tie_second.jsonl.logits.bin": "0666a495618cc359fb89383d22e150bc4679d730638ed4364546511593001fdd",
+  "T0P2-tie_second.log": "b791e8d83206b5d081e079f83bf9d1622ed7046113ff95eeed85bc6983536248",
+  "T1P1-tie_first.jsonl": "b8f3f04c60a6c5192aef916abf7cf5203fb0cb1fcbc41a48d1c0a90ee056844f",
+  "T1P1-tie_first.jsonl.logits.bin": "1e286ee1131519b48132e3e02cf98ec728649610965b256c0e4ab9f49fb76ab0",
+  "T1P1-tie_first.log": "904eaeb68c82da1bb778685c16b36aef2e85658107a7d67880f82cc31bebad14",
+  "T1P1-tie_second.jsonl": "6dcde46e7d01cdc3656eef6910275419cd87c73403854d0ac2fb4d12758b1617",
+  "T1P1-tie_second.jsonl.logits.bin": "f826b24be3ef77be6e4bba08fd159ae6db1f866087aa140a1ae42d8a65227c47",
+  "T1P1-tie_second.log": "032b92ef4d24bf4f8e81858669a4253ac817d7f5cc76332556bb83a0fe0267a5",
+  "T1P2-tie_first.jsonl": "739157889b8cad488737a21cba43342b919afb3e398591dd72c20dbb099d7e08",
+  "T1P2-tie_first.jsonl.logits.bin": "fabf0f6380769cf65ed61f0adff15191130faf20c8a9db255a0ca61cd0bb0b61",
+  "T1P2-tie_first.log": "8bf96678af69ff9b31db5257b5149a3aff9a65b9acd33b59efdfb775f238f341",
+  "T1P2-tie_second.jsonl": "8e4e22ecaed0b9b4b9df342a6feff687aab93c23ffa26fb4017e3da86fd27fd9",
+  "T1P2-tie_second.jsonl.logits.bin": "9ef676bbcc4c0236f128cadc7133e907c639764db2ea9f9b8d028b4290663256",
+  "T1P2-tie_second.log": "709843ea4725f85921983b5f05dde2d511ba6fd69774f654c592390d37188b3f",
+  "T2P1-tie_first.jsonl": "d7d364eb8266d7f145128359b7729cc5a3588049a411e08ccf5fbb1f082b7989",
+  "T2P1-tie_first.jsonl.logits.bin": "9d389f48f5a44adebd637723c656ef0858d3f20a25da154a19e78421634998f3",
+  "T2P1-tie_first.log": "d5362936112af77578b4e685a537c4f0f479cd23055cb2ba9b5ce7e02a3843ad",
+  "T2P1-tie_second.jsonl": "ff65fd3f487c8325858ee85fb134d5926ee457384d2c90336e5627d933ea8294",
+  "T2P1-tie_second.jsonl.logits.bin": "e36dcda210bc749943f49638e8f43c887dc98de9fa841a941d62e1859770cffd",
+  "T2P1-tie_second.log": "1273c829c26c0276af899dbc861645802aba82b54e453fe4847b42568bcdba6a",
+  "T2P2-tie_first.jsonl": "c18d3f016b1568eb2cfeb1b8bc51efa97ef2b8a7a4a6a7449e7eaf9a53a7bb51",
+  "T2P2-tie_first.jsonl.logits.bin": "d5139c64ffa660c489b282bd7f5e86ad6b8c704b10953131afc2971cad4a8ed5",
+  "T2P2-tie_first.log": "9ea2fc0d003b49ee0c5d2837e802dd71dad6c499555f53388cc931953c5c77d4",
+  "T2P2-tie_second.jsonl": "a00227599424828e147437703c90741fcb00cecdde5037e05208130bfbf142a7",
+  "T2P2-tie_second.jsonl.logits.bin": "2abacfe5990c9aaaf9be2540f855256dd60bba62003447f2aea7caabad82311d",
+  "T2P2-tie_second.log": "aeadb4525a4ab01dc76c1c9a635bc6323dc5193223a2aa6b6449af80836f9a8c",
+  "T3P1-tie_first.jsonl": "19dacb326fc77cb7e72257b84b4eb2f58498d7d992067c0cce393743784cab06",
+  "T3P1-tie_first.jsonl.logits.bin": "4d5444f06000f5aeb1a225f9edb034229c3040beeecd6d2f601b4712f944b2c8",
+  "T3P1-tie_first.log": "a28b3c360e79840ca544e7143dd3a72ae1fe4dfaf197baf3353236a8b9245d3f",
+  "T3P1-tie_second.jsonl": "a74a94cb253cb1079fd2b1852f5231d0187ee05ab1ab254268364a9f073712d6",
+  "T3P1-tie_second.jsonl.logits.bin": "affcd399429a404fbcf621f108b0700b7317b63bbcb1bc79e4c330d8e1546b7d",
+  "T3P1-tie_second.log": "fc9ccea1e401a8c3dda46dcd9683f22f3a7840146d3e3e8fcafb946a104d02fa",
+  "T3P2-tie_first.jsonl": "1f4c7fd21def4ced2a4c05e7fc865b9993daf2e33b9b8c21324a7469a216e0fe",
+  "T3P2-tie_first.jsonl.logits.bin": "da117c6ef21417b20b7908b8e892d552c1230240ad842e4e261c6fd973a11c9c",
+  "T3P2-tie_first.log": "96e01dd1f2b415c2647428aae8c65f2d6aa3eb9b839dfe9b8dea193589793220",
+  "T3P2-tie_second.jsonl": "157372b39a753699252ce9527e4582f04ab1f52c30f5fa0a42b67b86b340a093",
+  "T3P2-tie_second.jsonl.logits.bin": "2965b46598a5365b7d86595fc6cd615c50f34f664676c0f4f5a80ad53746e62b",
+  "T3P2-tie_second.log": "81112e374099f291aed5c1c64dcb828211ac5d0b36c415ec3d1c5ebec9372248",
+  "T4P1-tie_first.jsonl": "2722470a310f2dd319e520ced6dc21348457cd56b4945b5aa7bff1f253e94f00",
+  "T4P1-tie_first.jsonl.logits.bin": "c4cf970b67af66443018fc82a395e1a239cfe56411da6750ba86bfea27d17c4e",
+  "T4P1-tie_first.log": "f942e10770f86dbe576c7d62d7a228d3b0d845dbbf980fc9cfd8eef2be165b2b",
+  "T4P1-tie_second.jsonl": "0ca2cc7256f8c9f796ea14ff6b82041d1c04b8589c1e177b0893f86dafb6fd2c",
+  "T4P1-tie_second.jsonl.logits.bin": "0c4871cd408b3606578fa78de878f7555d209ed3ad9acad5c951bbabc97490dd",
+  "T4P1-tie_second.log": "1471912261386ca8a7600bae4a05754739c938c58580768ebfb400e59e43ec39",
+  "T4P2-tie_first.jsonl": "8a9e80438945d72555e547e22722533a512164ee7362e9694e04a83b1cff257e",
+  "T4P2-tie_first.jsonl.logits.bin": "0a5bdd42b3e28be1d065b7618e28d2ce63a9b86fa216506358c5250cce88c6b7",
+  "T4P2-tie_first.log": "9a11cb1bd0f40baa706a7a34242fee41845cd712d7c0c85a1176e1cf09d256ad",
+  "T4P2-tie_second.jsonl": "1fe4445bb60ce31eb959e807bfb29de2248f5aaaa725705c95706e3ef3ce32dc",
+  "T4P2-tie_second.jsonl.logits.bin": "e9904a60672a4f3f49df3243d4ac632afb7c70c379347c97116b4756050ea34d",
+  "T4P2-tie_second.log": "635c1e4f1c21c4be4fa399eab115c35fc3f8635fd68b082a810434260e15c963",
+  "T5P1-tie_first.jsonl": "885e039b52d4e827b3f31f7d6965b0d46cc9d81bef6180e1dd503667f3f4fc1f",
+  "T5P1-tie_first.jsonl.logits.bin": "7a4c23d8cf5c00b7f235af88609a9c0062e98aa74a623de584958ea24d4018d4",
+  "T5P1-tie_first.log": "a37517351d4a61aef41f6f8dd34e440c29b3fb7251a4dfc1473c53b4cee39cd6",
+  "T5P1-tie_second.jsonl": "6a8af212de89192575c70e791f0be439e11e717e94ec96f692644e0c1a5c990a",
+  "T5P1-tie_second.jsonl.logits.bin": "90180ca8a2ac167abf15636f6f58c10532ecf953a86da680a3a5f182c8a0aa52",
+  "T5P1-tie_second.log": "eb63d9c7d9bb258425c3826fe51dc2d9e3a51d85ec1d71d1621d28f638b02fce",
+  "T5P2-tie_first.jsonl": "8a8b1a639bd0bd24c4cd433d5a71e951415ff7b35d420f2174372f8933bb0509",
+  "T5P2-tie_first.jsonl.logits.bin": "70ec3aee0ef79f64887d6428197a8cc15d7b398288f88c22e5fa0c5d14b27b77",
+  "T5P2-tie_first.log": "94709656873d25aece31537e318db6efddb84bd84ccf011dd1b6927d38f8d9b5",
+  "T5P2-tie_second.jsonl": "591e1cecf26c6b8da7856fc2d564f8791302fcd425aa293c7042f6c13f13398a",
+  "T5P2-tie_second.jsonl.logits.bin": "3086ea2df50deca5f3fc765a1016808da043966b6537aed7fe7d4f11a7796d62",
+  "T5P2-tie_second.log": "1f6f6ef1f8e971bd759c586c9d0eff914c2766ceb861df79cdc848595ad74fee",
+  "T6P1-tie_first.jsonl": "76956c6045628b067cdfa1242d32732f0bc2ccf7d8892784fcfc3b9d29651f23",
+  "T6P1-tie_first.jsonl.logits.bin": "cf8d1c6819f7022a514cda28bc76b2734edfd57e58bb9b9cd3ae4472d0b50ea5",
+  "T6P1-tie_first.log": "32f719b73b77ce10459dddcbfffaf88fbda3f20c5d370227cf471008873c2c08",
+  "T6P1-tie_second.jsonl": "5cb8dbbac6f722672ee5905cb53bfebe68eee9815317bfd5c32891055dc8b69f",
+  "T6P1-tie_second.jsonl.logits.bin": "71334d6f99f17f96691097c6bd771d5af579ef790d41fa3ec11b99f7043f1e19",
+  "T6P1-tie_second.log": "758ebf0d59a05dc899e1d7ca74604f2dc8092a2a758b7692ef43c6d6efef6c97",
+  "T6P2-tie_first.jsonl": "eb4234635dbb4f217c1adff0ad41c886faf15fcbef95dfc0ca7b234ad78454a9",
+  "T6P2-tie_first.jsonl.logits.bin": "6e10b794692d2773a9a5e027c8677c010027534581b2b91d4657c6b840c0fbe6",
+  "T6P2-tie_first.log": "6b67455a5f07128a0fcf15a8c15f490e08b682bf70de9858d9001ca87bd3c3eb",
+  "T6P2-tie_second.jsonl": "e5e67efdb1fc91b6013a61e8c497fe8bd3587ac632e1c60723cc06cd2f66445f",
+  "T6P2-tie_second.jsonl.logits.bin": "da0fb02315407c2d5104738faed4236dd357b1a257104908624060c82f04e324",
+  "T6P2-tie_second.log": "746b62b1976a852785d0a3e15bff4984147080cd23ef75e11c2aa39f72b69d7b",
+  "T7P1-tie_first.jsonl": "ca8af9511345e74b9ec4d1539de66fd4151a6b051249d750e39ec8dd94d1ace5",
+  "T7P1-tie_first.jsonl.logits.bin": "473ff62bffdbaca02c365cb528df6d26089699df6b30ff2c51f00dc4297e15c4",
+  "T7P1-tie_first.log": "5e3cab221f4d7a69eccca10c95f88a9e724faad85875989a63950ddc5979da86",
+  "T7P1-tie_second.jsonl": "19d53ba7befa0b5e03d0ee53cd2731764415dd0ac1315d13d19e6b816ed0211e",
+  "T7P1-tie_second.jsonl.logits.bin": "cc858a35ac3932e18250dd98587b0bfa83dbd36ca27f20c5a64826e8399a8ee0",
+  "T7P1-tie_second.log": "e62bebb1a9349b33afe76791276cc0a9ae4a8b9d8710e9d92d4de3892bb17297",
+  "T7P2-tie_first.jsonl": "3245ad6b9fef6852c221d531e6965dab3a4375f395406bc906d0164fd8ddf211",
+  "T7P2-tie_first.jsonl.logits.bin": "20426ed644a15d75c7365b98551363bf91317ecc8f880425e328b1aed71fa9d9",
+  "T7P2-tie_first.log": "52cd96585dc9a50ad39302d04149284dc358af4fe9ee62b65929c5b6045cfd27",
+  "T7P2-tie_second.jsonl": "701f05c7bb8137bc188e279e67bbc1a6f72ac9d8409393ee33a144773be6cac7",
+  "T7P2-tie_second.jsonl.logits.bin": "c823a08a552f892c4b5246ce763a4e7ef312723bffec12a9e2ddbcd38b4f4689",
+  "T7P2-tie_second.log": "7d9a023fb4b7892e4b524f833b3efa435569dc27ceb1d4c85f092c654dbdf920"
+ },
+ "rows": [
+  {
+   "id": "D0P1-trunc",
+   "token_ids": [
+    320,
+    3435,
+    8068,
+    27151,
+    3435,
+    1500,
+    268,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    2413,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    5183,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(num)//abs(den)) * (1 if (num < 0) == (den < 0) else -1)",
+   "completion_hex": "2028616273286e756d292f2f6162732864656e2929202a20283120696620286e756d203c203029203d3d202864656e203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 179,
+    "decode_calls": 32
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 30,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D0P1-floor",
+   "token_ids": [
+    1629,
+    442,
+    3371,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    21749,
+    1565,
+    2413,
+    63,
+    553,
+    1565,
+    5183,
+    7808,
+    51562,
+    1495,
+    11,
+    323,
+    1221,
+    4675,
+    279,
+    1102,
+    13,
+    151645
+   ],
+   "completion": " num // den\n\nThis function uses integer arithmetic to divide `num` by `den`, rounding down, and then returns the result.",
+   "completion_hex": "206e756d202f2f2064656e0a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f2064697669646520606e756d60206279206064656e602c20726f756e64696e6720646f776e2c20616e64207468656e2072657475726e732074686520726573756c742e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 159,
+    "decode_calls": 30
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D0P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    2413,
+    442,
+    3371,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-num // den)\n```",
+   "completion_hex": "202d282d6e756d202f2f2064656e290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D0P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    8068,
+    27151,
+    3435,
+    1500,
+    268,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    2413,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    5183,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(num)//abs(den)) * (1 if (num < 0) == (den < 0) else -1)",
+   "completion_hex": "2028616273286e756d292f2f6162732864656e2929202a20283120696620286e756d203c203029203d3d202864656e203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 197,
+    "decode_calls": 32
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 30,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D0P2-floor",
+   "token_ids": [
+    1629,
+    442,
+    3371,
+    271,
+    1986,
+    729,
+    57203,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    2413,
+    63,
+    553,
+    1565,
+    5183,
+    7808,
+    51562,
+    8841,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " num // den\n\nThis function computes the integer quotient of `num` by `den`, rounding toward negative infinity.",
+   "completion_hex": "206e756d202f2f2064656e0a0a546869732066756e6374696f6e20636f6d70757465732074686520696e74656765722071756f7469656e74206f6620606e756d60206279206064656e602c20726f756e64696e6720746f77617264206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 169,
+    "decode_calls": 26
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D0P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    2413,
+    442,
+    3371,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-num // den)\n```",
+   "completion_hex": "202d282d6e756d202f2f2064656e290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 155,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P1-trunc",
+   "token_ids": [
+    320,
+    3435,
+    1255,
+    27151,
+    3435,
+    5969,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    76,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    74,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(m)//abs(k)) * (1 if (m < 0) == (k < 0) else -1)",
+   "completion_hex": "2028616273286d292f2f616273286b2929202a20283120696620286d203c203029203d3d20286b203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 179,
+    "decode_calls": 31
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 29,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P1-floor",
+   "token_ids": [
+    296,
+    442,
+    595,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    21749,
+    1565,
+    76,
+    63,
+    553,
+    1565,
+    74,
+    7808,
+    51562,
+    1495,
+    11,
+    323,
+    1221,
+    4675,
+    279,
+    1102,
+    13,
+    151645
+   ],
+   "completion": " m // k\n\nThis function uses integer arithmetic to divide `m` by `k`, rounding down, and then returns the result.",
+   "completion_hex": "206d202f2f206b0a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f2064697669646520606d6020627920606b602c20726f756e64696e6720646f776e2c20616e64207468656e2072657475726e732074686520726573756c742e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 159,
+    "decode_calls": 30
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    76,
+    442,
+    595,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-m // k)\n```",
+   "completion_hex": "202d282d6d202f2f206b290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    1255,
+    27151,
+    3435,
+    5969,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    76,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    74,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(m)//abs(k)) * (1 if (m < 0) == (k < 0) else -1)",
+   "completion_hex": "2028616273286d292f2f616273286b2929202a20283120696620286d203c203029203d3d20286b203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 197,
+    "decode_calls": 31
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 29,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P2-floor",
+   "token_ids": [
+    296,
+    442,
+    595,
+    271,
+    1986,
+    729,
+    57203,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    76,
+    63,
+    553,
+    1565,
+    74,
+    7808,
+    51562,
+    8841,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " m // k\n\nThis function computes the integer quotient of `m` by `k`, rounding toward negative infinity.",
+   "completion_hex": "206d202f2f206b0a0a546869732066756e6374696f6e20636f6d70757465732074686520696e74656765722071756f7469656e74206f6620606d6020627920606b602c20726f756e64696e6720746f77617264206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 169,
+    "decode_calls": 26
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D1P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    76,
+    442,
+    595,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-m // k)\n```",
+   "completion_hex": "202d282d6d202f2f206b290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 155,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P1-trunc",
+   "token_ids": [
+    320,
+    611,
+    68850,
+    442,
+    49109,
+    8,
+    353,
+    320,
+    16,
+    421,
+    45880,
+    366,
+    49109,
+    770,
+    481,
+    16,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " (dividend // divisor) * (1 if dividend < divisor else -1)\n```",
+   "completion_hex": "20286469766964656e64202f2f2064697669736f7229202a202831206966206469766964656e64203c2064697669736f7220656c7365202d31290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 171,
+    "decode_calls": 21
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 3435,
+     "previous_argmax": 611,
+     "actual_id": 611,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 2,
+    "primary_fail": 4,
+    "primary_unknown": 0,
+    "stress_pass": 1,
+    "stress_fail": 3,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P1-floor",
+   "token_ids": [
+    45880,
+    442,
+    49109,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    21749,
+    279,
+    45880,
+    553,
+    279,
+    49109,
+    11,
+    51562,
+    1495,
+    11,
+    323,
+    369,
+    8499,
+    25780,
+    11,
+    432,
+    5711,
+    279,
+    6422,
+    729,
+    311,
+    633,
+    279,
+    7772,
+    7546,
+    2686,
+    1091,
+    476,
+    6144,
+    311,
+    279,
+    74762,
+    13,
+    151645
+   ],
+   "completion": " dividend // divisor\n\nThis function uses integer arithmetic to divide the dividend by the divisor, rounding down, and for signed integers, it uses the floor function to get the largest integer less than or equal to the quotient.",
+   "completion_hex": "206469766964656e64202f2f2064697669736f720a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f2064697669646520746865206469766964656e64206279207468652064697669736f722c20726f756e64696e6720646f776e2c20616e6420666f72207369676e656420696e7465676572732c20697420757365732074686520666c6f6f722066756e6374696f6e20746f2067657420746865206c61726765737420696e7465676572206c657373207468616e206f7220657175616c20746f207468652071756f7469656e742e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 177,
+    "decode_calls": 46
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    611,
+    68850,
+    442,
+    49109,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-dividend // divisor)\n```",
+   "completion_hex": "202d282d6469766964656e64202f2f2064697669736f72290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 144,
+    "decode_calls": 11
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 7,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 7,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P2-trunc",
+   "token_ids": [
+    320,
+    611,
+    68850,
+    442,
+    49109,
+    8,
+    353,
+    320,
+    16,
+    421,
+    45880,
+    366,
+    49109,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (dividend // divisor) * (1 if dividend < divisor else -1)",
+   "completion_hex": "20286469766964656e64202f2f2064697669736f7229202a202831206966206469766964656e64203c2064697669736f7220656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 188,
+    "decode_calls": 20
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 3435,
+     "previous_argmax": 611,
+     "actual_id": 611,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 2,
+    "primary_fail": 4,
+    "primary_unknown": 0,
+    "stress_pass": 1,
+    "stress_fail": 3,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P2-floor",
+   "token_ids": [
+    45880,
+    442,
+    49109,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    12804,
+    311,
+    12564,
+    279,
+    74762,
+    315,
+    45880,
+    553,
+    49109,
+    11,
+    51562,
+    8841,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " dividend // divisor\n\nThis function uses integer division to compute the quotient of dividend by divisor, rounding toward negative infinity.",
+   "completion_hex": "206469766964656e64202f2f2064697669736f720a0a546869732066756e6374696f6e207573657320696e7465676572206469766973696f6e20746f20636f6d70757465207468652071756f7469656e74206f66206469766964656e642062792064697669736f722c20726f756e64696e6720746f77617264206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 171,
+    "decode_calls": 26
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D2P2-ceil",
+   "token_ids": [
+    481,
+    54934,
+    611,
+    68850,
+    442,
+    49109,
+    8,
+    442,
+    49109,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -((-dividend // divisor) // divisor)\n```",
+   "completion_hex": "202d28282d6469766964656e64202f2f2064697669736f7229202f2f2064697669736f72290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 161,
+    "decode_calls": 14
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 4080,
+     "previous_argmax": 54934,
+     "actual_id": 54934,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 1,
+    "primary_fail": 5,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P1-trunc",
+   "token_ids": [
+    320,
+    31895,
+    322,
+    26408,
+    8,
+    353,
+    320,
+    16,
+    421,
+    320,
+    31895,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    26408,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (lhs//rhs) * (1 if (lhs < 0) == (rhs < 0) else -1)",
+   "completion_hex": "20286c68732f2f72687329202a20283120696620286c6873203c203029203d3d2028726873203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 176,
+    "decode_calls": 29
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 3435,
+     "previous_argmax": 31895,
+     "actual_id": 31895,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "pass",
+     "pass",
+     "fail",
+     "fail",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 3,
+    "primary_fail": 3,
+    "primary_unknown": 0,
+    "stress_pass": 2,
+    "stress_fail": 2,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P1-floor",
+   "token_ids": [
+    320,
+    31895,
+    442,
+    12916,
+    8,
+    442,
+    481,
+    16,
+    151645
+   ],
+   "completion": " (lhs // rhs) // -1",
+   "completion_hex": "20286c6873202f2f2072687329202f2f202d31",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 140,
+    "decode_calls": 11
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 1,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 1,
+     "reference_id": 22505,
+     "previous_argmax": 320,
+     "actual_id": 320,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 1,
+    "primary_fail": 5,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    31895,
+    442,
+    12916,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-lhs // rhs)\n```",
+   "completion_hex": "202d282d6c6873202f2f20726873290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    57535,
+    27151,
+    3435,
+    55809,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    31895,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    26408,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(lhs)//abs(rhs)) * (1 if (lhs < 0) == (rhs < 0) else -1)",
+   "completion_hex": "2028616273286c6873292f2f616273287268732929202a20283120696620286c6873203c203029203d3d2028726873203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 196,
+    "decode_calls": 31
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 29,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P2-floor",
+   "token_ids": [
+    22505,
+    442,
+    12916,
+    271,
+    1986,
+    729,
+    57203,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    31895,
+    63,
+    553,
+    1565,
+    26408,
+    7808,
+    51562,
+    8841,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " lhs // rhs\n\nThis function computes the integer quotient of `lhs` by `rhs`, rounding toward negative infinity.",
+   "completion_hex": "206c6873202f2f207268730a0a546869732066756e6374696f6e20636f6d70757465732074686520696e74656765722071756f7469656e74206f6620606c6873602062792060726873602c20726f756e64696e6720746f77617264206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 169,
+    "decode_calls": 26
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D3P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    31895,
+    442,
+    12916,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-lhs // rhs)\n```",
+   "completion_hex": "202d282d6c6873202f2f20726873290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 155,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P1-trunc",
+   "token_ids": [
+    320,
+    3435,
+    8154,
+    27151,
+    3435,
+    3747,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    84,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    85,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(u)//abs(v)) * (1 if (u < 0) == (v < 0) else -1)",
+   "completion_hex": "20286162732875292f2f61627328762929202a202831206966202875203c203029203d3d202876203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 178,
+    "decode_calls": 31
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 29,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P1-floor",
+   "token_ids": [
+    575,
+    442,
+    348,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    21749,
+    1565,
+    84,
+    63,
+    553,
+    1565,
+    85,
+    7808,
+    51562,
+    1495,
+    11,
+    323,
+    1221,
+    4675,
+    279,
+    1102,
+    13,
+    151645
+   ],
+   "completion": " u // v\n\nThis function uses integer arithmetic to divide `u` by `v`, rounding down, and then returns the result.",
+   "completion_hex": "2075202f2f20760a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f2064697669646520607560206279206076602c20726f756e64696e6720646f776e2c20616e64207468656e2072657475726e732074686520726573756c742e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 159,
+    "decode_calls": 30
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    84,
+    442,
+    348,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-u // v)\n```",
+   "completion_hex": "202d282d75202f2f2076290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    8154,
+    27151,
+    3435,
+    3747,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    84,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    85,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(u)//abs(v)) * (1 if (u < 0) == (v < 0) else -1)",
+   "completion_hex": "20286162732875292f2f61627328762929202a202831206966202875203c203029203d3d202876203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 196,
+    "decode_calls": 31
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 29,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P2-floor",
+   "token_ids": [
+    575,
+    442,
+    348,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    12804,
+    311,
+    12564,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    84,
+    63,
+    553,
+    1565,
+    85,
+    7808,
+    51562,
+    6974,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " u // v\n\nThis function uses integer division to compute the integer quotient of `u` by `v`, rounding towards negative infinity.",
+   "completion_hex": "2075202f2f20760a0a546869732066756e6374696f6e207573657320696e7465676572206469766973696f6e20746f20636f6d707574652074686520696e74656765722071756f7469656e74206f6620607560206279206076602c20726f756e64696e6720746f7761726473206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 173,
+    "decode_calls": 30
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D4P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    84,
+    442,
+    348,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-u // v)\n```",
+   "completion_hex": "202d282d75202f2f2076290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 155,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P1-trunc",
+   "token_ids": [
+    320,
+    5035,
+    442,
+    3019,
+    8,
+    353,
+    320,
+    16,
+    421,
+    2790,
+    1018,
+    3019,
+    621,
+    220,
+    15,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (total // step) * (1 if total % step == 0 else -1)",
+   "completion_hex": "2028746f74616c202f2f207374657029202a20283120696620746f74616c20252073746570203d3d203020656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 170,
+    "decode_calls": 22
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 3435,
+     "previous_argmax": 5035,
+     "actual_id": 5035,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 2,
+    "primary_fail": 4,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P1-floor",
+   "token_ids": [
+    2790,
+    442,
+    3019,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    21749,
+    1565,
+    5035,
+    63,
+    553,
+    1565,
+    9520,
+    7808,
+    51562,
+    1495,
+    11,
+    323,
+    1667,
+    279,
+    1565,
+    322,
+    63,
+    5675,
+    311,
+    2736,
+    279,
+    12804,
+    13,
+    151645
+   ],
+   "completion": " total // step\n\nThis function uses integer arithmetic to divide `total` by `step`, rounding down, and using the `//` operator to perform the division.",
+   "completion_hex": "20746f74616c202f2f20737465700a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f206469766964652060746f74616c60206279206073746570602c20726f756e64696e6720646f776e2c20616e64207573696e672074686520602f2f60206f70657261746f7220746f20706572666f726d20746865206469766973696f6e2e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 165,
+    "decode_calls": 36
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    5035,
+    442,
+    3019,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-total // step)\n```",
+   "completion_hex": "202d282d746f74616c202f2f2073746570290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P2-trunc",
+   "token_ids": [
+    320,
+    5035,
+    442,
+    3019,
+    8,
+    353,
+    320,
+    16,
+    421,
+    2790,
+    1018,
+    3019,
+    621,
+    220,
+    15,
+    770,
+    481,
+    16,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " (total // step) * (1 if total % step == 0 else -1)\n```",
+   "completion_hex": "2028746f74616c202f2f207374657029202a20283120696620746f74616c20252073746570203d3d203020656c7365202d31290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 189,
+    "decode_calls": 23
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 3435,
+     "previous_argmax": 5035,
+     "actual_id": 5035,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 2,
+    "primary_fail": 4,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P2-floor",
+   "token_ids": [
+    2790,
+    442,
+    3019,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    12804,
+    311,
+    12564,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    5035,
+    63,
+    553,
+    1565,
+    9520,
+    7808,
+    51562,
+    6974,
+    8225,
+    54910,
+    13,
+    151645
+   ],
+   "completion": " total // step\n\nThis function uses integer division to compute the integer quotient of `total` by `step`, rounding towards negative infinity.",
+   "completion_hex": "20746f74616c202f2f20737465700a0a546869732066756e6374696f6e207573657320696e7465676572206469766973696f6e20746f20636f6d707574652074686520696e74656765722071756f7469656e74206f662060746f74616c60206279206073746570602c20726f756e64696e6720746f7761726473206e6567617469766520696e66696e6974792e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 173,
+    "decode_calls": 30
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 4,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 4,
+     "reference_id": 151645,
+     "previous_argmax": 271,
+     "actual_id": 271,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D5P2-ceil",
+   "token_ids": [
+    481,
+    54934,
+    5035,
+    442,
+    3019,
+    8,
+    442,
+    3019,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -((-total // step) // step)\n```",
+   "completion_hex": "202d28282d746f74616c202f2f207374657029202f2f2073746570290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 158,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 2,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 2,
+     "reference_id": 4080,
+     "previous_argmax": 54934,
+     "actual_id": 54934,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 1,
+    "primary_fail": 5,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P1-trunc",
+   "token_ids": [
+    320,
+    3435,
+    1445,
+    16,
+    27151,
+    3435,
+    1445,
+    17,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    77,
+    16,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    77,
+    17,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(n1)//abs(n2)) * (1 if (n1 < 0) == (n2 < 0) else -1)",
+   "completion_hex": "2028616273286e31292f2f616273286e322929202a20283120696620286e31203c203029203d3d20286e32203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 192,
+    "decode_calls": 35
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 33,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P1-floor",
+   "token_ids": [
+    481,
+    54934,
+    77,
+    16,
+    442,
+    308,
+    17,
+    8,
+    442,
+    308,
+    17,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -((-n1 // n2) // n2)\n```",
+   "completion_hex": "202d28282d6e31202f2f206e3229202f2f206e32290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 154,
+    "decode_calls": 16
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 1,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 1,
+     "reference_id": 308,
+     "previous_argmax": 481,
+     "actual_id": 481,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 1,
+    "primary_fail": 5,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    77,
+    16,
+    442,
+    308,
+    17,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-n1 // n2)\n```",
+   "completion_hex": "202d282d6e31202f2f206e32290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 152,
+    "decode_calls": 12
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 8,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 8,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    1445,
+    16,
+    27151,
+    3435,
+    1445,
+    17,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    77,
+    16,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    77,
+    17,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(n1)//abs(n2)) * (1 if (n1 < 0) == (n2 < 0) else -1)",
+   "completion_hex": "2028616273286e31292f2f616273286e322929202a20283120696620286e31203c203029203d3d20286e32203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 208,
+    "decode_calls": 35
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 33,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P2-floor",
+   "token_ids": [
+    308,
+    16,
+    442,
+    308,
+    17,
+    151645
+   ],
+   "completion": " n1 // n2",
+   "completion_hex": "206e31202f2f206e32",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 158,
+    "decode_calls": 8
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D6P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    77,
+    16,
+    442,
+    308,
+    17,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-n1 // n2)\n```",
+   "completion_hex": "202d282d6e31202f2f206e32290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 164,
+    "decode_calls": 12
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 8,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 8,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P1-trunc",
+   "token_ids": [
+    320,
+    3435,
+    10583,
+    64,
+    27151,
+    3435,
+    10583,
+    65,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    15445,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    49698,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " (abs(qa)//abs(qb)) * (1 if (qa < 0) == (qb < 0) else -1)\n```",
+   "completion_hex": "2028616273287161292f2f6162732871622929202a20283120696620287161203c203029203d3d20287162203c20302920656c7365202d31290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 183,
+    "decode_calls": 34
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 30,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 30,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P1-floor",
+   "token_ids": [
+    320,
+    15445,
+    442,
+    75807,
+    8,
+    442,
+    220,
+    17,
+    271,
+    1986,
+    729,
+    5711,
+    7546,
+    34784,
+    311,
+    2736,
+    279,
+    12804,
+    323,
+    51562,
+    1495,
+    11,
+    438,
+    2567,
+    13,
+    151645
+   ],
+   "completion": " (qa // qb) // 2\n\nThis function uses integer arithmetic to perform the division and rounding down, as required.",
+   "completion_hex": "20287161202f2f20716229202f2f20320a0a546869732066756e6374696f6e207573657320696e74656765722061726974686d6574696320746f20706572666f726d20746865206469766973696f6e20616e6420726f756e64696e6720646f776e2c2061732072657175697265642e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 159,
+    "decode_calls": 28
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 1,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 1,
+     "reference_id": 88496,
+     "previous_argmax": 320,
+     "actual_id": 320,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "fail",
+     "pass",
+     "fail",
+     "fail",
+     "fail",
+     "fail"
+    ],
+    "status": "scored",
+    "all_pass": false,
+    "all_pass_and_eog": false,
+    "primary_and_eog": false,
+    "primary_pass": 1,
+    "primary_fail": 5,
+    "primary_unknown": 0,
+    "stress_pass": 0,
+    "stress_fail": 4,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P1-ceil",
+   "token_ids": [
+    481,
+    4080,
+    15445,
+    442,
+    75807,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-qa // qb)\n```",
+   "completion_hex": "202d282d7161202f2f207162290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 143,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P2-trunc",
+   "token_ids": [
+    320,
+    3435,
+    10583,
+    64,
+    27151,
+    3435,
+    10583,
+    65,
+    593,
+    353,
+    320,
+    16,
+    421,
+    320,
+    15445,
+    366,
+    220,
+    15,
+    8,
+    621,
+    320,
+    49698,
+    366,
+    220,
+    15,
+    8,
+    770,
+    481,
+    16,
+    8,
+    151645
+   ],
+   "completion": " (abs(qa)//abs(qb)) * (1 if (qa < 0) == (qb < 0) else -1)",
+   "completion_hex": "2028616273287161292f2f6162732871622929202a20283120696620287161203c203029203d3d20287162203c20302920656c7365202d3129",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 200,
+    "decode_calls": 33
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 31,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P2-floor",
+   "token_ids": [
+    320,
+    15445,
+    442,
+    75807,
+    8,
+    421,
+    75807,
+    961,
+    220,
+    15,
+    770,
+    220,
+    15,
+    271,
+    1986,
+    729,
+    47417,
+    279,
+    7546,
+    74762,
+    315,
+    1565,
+    15445,
+    63,
+    553,
+    1565,
+    49698,
+    7808,
+    51562,
+    8841,
+    8225,
+    54910,
+    13,
+    1416,
+    1565,
+    49698,
+    63,
+    374,
+    7168,
+    11,
+    432,
+    4675,
+    220,
+    15,
+    13,
+    151645
+   ],
+   "completion": " (qa // qb) if qb != 0 else 0\n\nThis function calculates the integer quotient of `qa` by `qb`, rounding toward negative infinity. If `qb` is zero, it returns 0.",
+   "completion_hex": "20287161202f2f2071622920696620716220213d203020656c736520300a0a546869732066756e6374696f6e2063616c63756c617465732074686520696e74656765722071756f7469656e74206f66206071616020627920607162602c20726f756e64696e6720746f77617264206e6567617469766520696e66696e6974792e2049662060716260206973207a65726f2c2069742072657475726e7320302e",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 193,
+    "decode_calls": 48
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 1,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 1,
+     "reference_id": 88496,
+     "previous_argmax": 320,
+     "actual_id": 320,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "D7P2-ceil",
+   "token_ids": [
+    481,
+    4080,
+    15445,
+    442,
+    75807,
+    340,
+    73594,
+    151645
+   ],
+   "completion": " -(-qa // qb)\n```",
+   "completion_hex": "202d282d7161202f2f207162290a606060",
+   "stop": "eog",
+   "exact_reference_with_eog": false,
+   "work": {
+    "forward_input_tokens": 157,
+    "decode_calls": 10
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 6,
+    "unedited_words_different": 0,
+    "split": {
+     "step_1based": 6,
+     "reference_id": 8,
+     "previous_argmax": 340,
+     "actual_id": 340,
+     "score_previous_minus_new": [
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 4,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T0P1-tie_first",
+   "token_ids": [
+    2115,
+    421,
+    3647,
+    17671,
+    8,
+    2651,
+    3647,
+    27704,
+    8,
+    770,
+    1290,
+    151645
+   ],
+   "completion": " left if abs(left) <= abs(right) else right",
+   "completion_hex": "206c65667420696620616273286c65667429203c3d206162732872696768742920656c7365207269676874",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T0P1-tie_second",
+   "token_ids": [
+    2115,
+    421,
+    3647,
+    17671,
+    8,
+    366,
+    3647,
+    27704,
+    8,
+    770,
+    1290,
+    151645
+   ],
+   "completion": " left if abs(left) < abs(right) else right",
+   "completion_hex": "206c65667420696620616273286c65667429203c206162732872696768742920656c7365207269676874",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T0P2-tie_first",
+   "token_ids": [
+    2115,
+    421,
+    3647,
+    17671,
+    8,
+    2651,
+    3647,
+    27704,
+    8,
+    770,
+    1290,
+    151645
+   ],
+   "completion": " left if abs(left) <= abs(right) else right",
+   "completion_hex": "206c65667420696620616273286c65667429203c3d206162732872696768742920656c7365207269676874",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T0P2-tie_second",
+   "token_ids": [
+    2115,
+    421,
+    3647,
+    17671,
+    8,
+    366,
+    3647,
+    27704,
+    8,
+    770,
+    1290,
+    151645
+   ],
+   "completion": " left if abs(left) < abs(right) else right",
+   "completion_hex": "206c65667420696620616273286c65667429203c206162732872696768742920656c7365207269676874",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T1P1-tie_first",
+   "token_ids": [
+    8287,
+    421,
+    3647,
+    36618,
+    8,
+    2651,
+    3647,
+    75883,
+    8,
+    770,
+    13440,
+    151645
+   ],
+   "completion": " alpha if abs(alpha) <= abs(beta) else beta",
+   "completion_hex": "20616c7068612069662061627328616c70686129203c3d2061627328626574612920656c73652062657461",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T1P1-tie_second",
+   "token_ids": [
+    8287,
+    421,
+    3647,
+    36618,
+    8,
+    366,
+    3647,
+    75883,
+    8,
+    770,
+    13440,
+    151645
+   ],
+   "completion": " alpha if abs(alpha) < abs(beta) else beta",
+   "completion_hex": "20616c7068612069662061627328616c70686129203c2061627328626574612920656c73652062657461",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T1P2-tie_first",
+   "token_ids": [
+    8287,
+    421,
+    3647,
+    36618,
+    8,
+    2651,
+    3647,
+    75883,
+    8,
+    770,
+    13440,
+    151645
+   ],
+   "completion": " alpha if abs(alpha) <= abs(beta) else beta",
+   "completion_hex": "20616c7068612069662061627328616c70686129203c3d2061627328626574612920656c73652062657461",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T1P2-tie_second",
+   "token_ids": [
+    8287,
+    421,
+    3647,
+    36618,
+    8,
+    366,
+    3647,
+    75883,
+    8,
+    770,
+    13440,
+    151645
+   ],
+   "completion": " alpha if abs(alpha) < abs(beta) else beta",
+   "completion_hex": "20616c7068612069662061627328616c70686129203c2061627328626574612920656c73652062657461",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T2P1-tie_first",
+   "token_ids": [
+    342,
+    421,
+    3647,
+    3268,
+    8,
+    2651,
+    3647,
+    3203,
+    8,
+    770,
+    305,
+    151645
+   ],
+   "completion": " g if abs(g) <= abs(h) else h",
+   "completion_hex": "206720696620616273286729203c3d2061627328682920656c73652068",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T2P1-tie_second",
+   "token_ids": [
+    342,
+    421,
+    3647,
+    3268,
+    8,
+    366,
+    3647,
+    3203,
+    8,
+    770,
+    305,
+    151645
+   ],
+   "completion": " g if abs(g) < abs(h) else h",
+   "completion_hex": "206720696620616273286729203c2061627328682920656c73652068",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T2P2-tie_first",
+   "token_ids": [
+    342,
+    421,
+    3647,
+    3268,
+    8,
+    2651,
+    3647,
+    3203,
+    8,
+    770,
+    305,
+    151645
+   ],
+   "completion": " g if abs(g) <= abs(h) else h",
+   "completion_hex": "206720696620616273286729203c3d2061627328682920656c73652068",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T2P2-tie_second",
+   "token_ids": [
+    342,
+    421,
+    3647,
+    3268,
+    8,
+    366,
+    3647,
+    3203,
+    8,
+    770,
+    305,
+    151645
+   ],
+   "completion": " g if abs(g) < abs(h) else h",
+   "completion_hex": "206720696620616273286729203c2061627328682920656c73652068",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T3P1-tie_first",
+   "token_ids": [
+    274,
+    421,
+    3647,
+    1141,
+    8,
+    2651,
+    3647,
+    1155,
+    8,
+    770,
+    259,
+    151645
+   ],
+   "completion": " s if abs(s) <= abs(t) else t",
+   "completion_hex": "207320696620616273287329203c3d2061627328742920656c73652074",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T3P1-tie_second",
+   "token_ids": [
+    274,
+    421,
+    3647,
+    1141,
+    8,
+    366,
+    3647,
+    1155,
+    8,
+    770,
+    259,
+    151645
+   ],
+   "completion": " s if abs(s) < abs(t) else t",
+   "completion_hex": "207320696620616273287329203c2061627328742920656c73652074",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T3P2-tie_first",
+   "token_ids": [
+    274,
+    421,
+    3647,
+    1141,
+    8,
+    2651,
+    3647,
+    1155,
+    8,
+    770,
+    259,
+    151645
+   ],
+   "completion": " s if abs(s) <= abs(t) else t",
+   "completion_hex": "207320696620616273287329203c3d2061627328742920656c73652074",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T3P2-tie_second",
+   "token_ids": [
+    274,
+    421,
+    3647,
+    1141,
+    8,
+    366,
+    3647,
+    1155,
+    8,
+    770,
+    259,
+    151645
+   ],
+   "completion": " s if abs(s) < abs(t) else t",
+   "completion_hex": "207320696620616273287329203c2061627328742920656c73652074",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T4P1-tie_first",
+   "token_ids": [
+    272,
+    16,
+    421,
+    3647,
+    1337,
+    16,
+    8,
+    2651,
+    3647,
+    1337,
+    17,
+    8,
+    770,
+    272,
+    17,
+    151645
+   ],
+   "completion": " c1 if abs(c1) <= abs(c2) else c2",
+   "completion_hex": "2063312069662061627328633129203c3d206162732863322920656c7365206332",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 139,
+    "decode_calls": 17
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 16,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T4P1-tie_second",
+   "token_ids": [
+    272,
+    16,
+    421,
+    3647,
+    1337,
+    16,
+    8,
+    366,
+    3647,
+    1337,
+    17,
+    8,
+    770,
+    272,
+    17,
+    151645
+   ],
+   "completion": " c1 if abs(c1) < abs(c2) else c2",
+   "completion_hex": "2063312069662061627328633129203c206162732863322920656c7365206332",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 139,
+    "decode_calls": 17
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 16,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T4P2-tie_first",
+   "token_ids": [
+    272,
+    16,
+    421,
+    3647,
+    1337,
+    16,
+    8,
+    2651,
+    3647,
+    1337,
+    17,
+    8,
+    770,
+    272,
+    17,
+    151645
+   ],
+   "completion": " c1 if abs(c1) <= abs(c2) else c2",
+   "completion_hex": "2063312069662061627328633129203c3d206162732863322920656c7365206332",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 17
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 16,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T4P2-tie_second",
+   "token_ids": [
+    272,
+    16,
+    421,
+    3647,
+    1337,
+    16,
+    8,
+    366,
+    3647,
+    1337,
+    17,
+    8,
+    770,
+    272,
+    17,
+    151645
+   ],
+   "completion": " c1 if abs(c1) < abs(c2) else c2",
+   "completion_hex": "2063312069662061627328633129203c206162732863322920656c7365206332",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 141,
+    "decode_calls": 17
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 16,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T5P1-tie_first",
+   "token_ids": [
+    45559,
+    421,
+    3647,
+    7,
+    4284,
+    8,
+    2651,
+    3647,
+    7,
+    392,
+    8,
+    770,
+    17910,
+    151645
+   ],
+   "completion": " ua if abs(ua) <= abs(ub) else ub",
+   "completion_hex": "2075612069662061627328756129203c3d206162732875622920656c7365207562",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 15
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 14,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T5P1-tie_second",
+   "token_ids": [
+    45559,
+    421,
+    3647,
+    7,
+    4284,
+    8,
+    366,
+    3647,
+    7,
+    392,
+    8,
+    770,
+    17910,
+    151645
+   ],
+   "completion": " ua if abs(ua) < abs(ub) else ub",
+   "completion_hex": "2075612069662061627328756129203c206162732875622920656c7365207562",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 15
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 14,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T5P2-tie_first",
+   "token_ids": [
+    45559,
+    421,
+    3647,
+    7,
+    4284,
+    8,
+    2651,
+    3647,
+    7,
+    392,
+    8,
+    770,
+    17910,
+    151645
+   ],
+   "completion": " ua if abs(ua) <= abs(ub) else ub",
+   "completion_hex": "2075612069662061627328756129203c3d206162732875622920656c7365207562",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 136,
+    "decode_calls": 15
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 14,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T5P2-tie_second",
+   "token_ids": [
+    45559,
+    421,
+    3647,
+    7,
+    4284,
+    8,
+    366,
+    3647,
+    7,
+    392,
+    8,
+    770,
+    17910,
+    151645
+   ],
+   "completion": " ua if abs(ua) < abs(ub) else ub",
+   "completion_hex": "2075612069662061627328756129203c206162732875622920656c7365207562",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 136,
+    "decode_calls": 15
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 14,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T6P1-tie_first",
+   "token_ids": [
+    2218,
+    421,
+    3647,
+    955,
+    64,
+    8,
+    2651,
+    3647,
+    94034,
+    8,
+    770,
+    25469,
+    151645
+   ],
+   "completion": " fa if abs(fa) <= abs(fb) else fb",
+   "completion_hex": "2066612069662061627328666129203c3d206162732866622920656c7365206662",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 131,
+    "decode_calls": 14
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 13,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T6P1-tie_second",
+   "token_ids": [
+    2218,
+    421,
+    3647,
+    955,
+    64,
+    8,
+    366,
+    3647,
+    94034,
+    8,
+    770,
+    25469,
+    151645
+   ],
+   "completion": " fa if abs(fa) < abs(fb) else fb",
+   "completion_hex": "2066612069662061627328666129203c206162732866622920656c7365206662",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 131,
+    "decode_calls": 14
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 13,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T6P2-tie_first",
+   "token_ids": [
+    2218,
+    421,
+    3647,
+    955,
+    64,
+    8,
+    2651,
+    3647,
+    94034,
+    8,
+    770,
+    25469,
+    151645
+   ],
+   "completion": " fa if abs(fa) <= abs(fb) else fb",
+   "completion_hex": "2066612069662061627328666129203c3d206162732866622920656c7365206662",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 135,
+    "decode_calls": 14
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 13,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T6P2-tie_second",
+   "token_ids": [
+    2218,
+    421,
+    3647,
+    955,
+    64,
+    8,
+    366,
+    3647,
+    94034,
+    8,
+    770,
+    25469,
+    151645
+   ],
+   "completion": " fa if abs(fa) < abs(fb) else fb",
+   "completion_hex": "2066612069662061627328666129203c206162732866622920656c7365206662",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 135,
+    "decode_calls": 14
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 13,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T7P1-tie_first",
+   "token_ids": [
+    289,
+    421,
+    3647,
+    3622,
+    8,
+    2651,
+    3647,
+    13174,
+    8,
+    770,
+    1147,
+    151645
+   ],
+   "completion": " w if abs(w) <= abs(z) else z",
+   "completion_hex": "207720696620616273287729203c3d20616273287a2920656c7365207a",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T7P1-tie_second",
+   "token_ids": [
+    289,
+    421,
+    3647,
+    3622,
+    8,
+    366,
+    3647,
+    13174,
+    8,
+    770,
+    1147,
+    151645
+   ],
+   "completion": " w if abs(w) < abs(z) else z",
+   "completion_hex": "207720696620616273287729203c20616273287a2920656c7365207a",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 128,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T7P2-tie_first",
+   "token_ids": [
+    289,
+    421,
+    3647,
+    3622,
+    8,
+    2651,
+    3647,
+    13174,
+    8,
+    770,
+    1147,
+    151645
+   ],
+   "completion": " w if abs(w) <= abs(z) else z",
+   "completion_hex": "207720696620616273287729203c3d20616273287a2920656c7365207a",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  },
+  {
+   "id": "T7P2-tie_second",
+   "token_ids": [
+    289,
+    421,
+    3647,
+    3622,
+    8,
+    366,
+    3647,
+    13174,
+    8,
+    770,
+    1147,
+    151645
+   ],
+   "completion": " w if abs(w) < abs(z) else z",
+   "completion_hex": "207720696620616273287729203c20616273287a2920656c7365207a",
+   "stop": "eog",
+   "exact_reference_with_eog": true,
+   "work": {
+    "forward_input_tokens": 132,
+    "decode_calls": 13
+   },
+   "comparison": {
+    "reference": "forced_reference",
+    "shared_rows": 12,
+    "unedited_words_different": 0,
+    "split": null
+   },
+   "assessment": {
+    "flags": [
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass",
+     "pass"
+    ],
+    "status": "scored",
+    "all_pass": true,
+    "all_pass_and_eog": true,
+    "primary_and_eog": true,
+    "primary_pass": 6,
+    "primary_fail": 0,
+    "primary_unknown": 0,
+    "stress_pass": 6,
+    "stress_fail": 0,
+    "stress_unknown": 0
+   }
+  }
+ ]
+}
