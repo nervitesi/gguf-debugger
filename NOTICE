@@ -1,0 +1,9 @@
+GGUF Debugger 0.1.0
+Copyright 2026 Nervitesi
+
+The files native/compact_model.cpp, native/qwen_midloop.cpp,
+native/qwen_loop_variants.cpp and native/qwen_cache_loop.cpp retain the
+MIT notices of the ggml authors. Preserve them in redistributions.
+The native build uses an external llama.cpp checkout at revision
+171527522610996f5f0acf12334e185156ca8f44.
+External dependencies retain their respective licenses.

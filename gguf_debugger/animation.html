@@ -1,0 +1,383 @@
+<div id="gguf-trace-player">
+  <style>
+    #gguf-trace-player {color:var(--foreground,CanvasText);font:var(--font-size-base,14px)/1.5 system-ui;max-width:100%;color-scheme:light dark}
+    #gguf-trace-player h2 {margin:0 0 8px;font-size:1.3em}
+    #gguf-trace-player .controls {display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}
+    #gguf-trace-player .seek {display:grid;gap:4px;margin:14px 0}
+    #gguf-trace-player .flow {display:grid;grid-template-columns:minmax(0,1fr) 65px minmax(0,1.5fr);align-items:center;gap:12px;margin:18px 0}
+    #gguf-trace-player .sources {display:grid;gap:12px;overflow-wrap:anywhere}
+    #gguf-trace-player .focus {padding:18px 0;overflow-wrap:anywhere;min-width:0}
+    #gguf-trace-player .name {font-size:1.15em;font-weight:600}
+    #gguf-trace-player .small {font-size:.9em}
+    #gguf-trace-player .quiet {color:var(--muted-foreground,GrayText)}
+    #gguf-trace-player .connector {width:100%;height:40px;color:var(--viz-series-1,var(--foreground,CanvasText))}
+    #gguf-trace-player .connector line {stroke:var(--border,GrayText);stroke-width:1}
+    #gguf-trace-player .brain {display:block;width:100%;height:clamp(300px,52vw,460px);touch-action:none}
+    #gguf-trace-player .brain-key {display:flex;flex-wrap:wrap;gap:16px;margin:8px 0}
+    #gguf-trace-player .brain-key span {display:inline-flex;gap:6px;align-items:center}
+    #gguf-trace-player .brain-key i {width:9px;height:9px;border-radius:50%;background:var(--muted-foreground,GrayText);opacity:.45}
+    #gguf-trace-player .brain-key .visited {background:var(--viz-series-1,var(--blue,light-dark(#1766b0,#69beff)));opacity:.5}
+    #gguf-trace-player .brain-key .active {background:var(--viz-series-1,var(--blue,light-dark(#1766b0,#69beff)));opacity:1;box-shadow:0 0 8px currentColor}
+    #gguf-trace-player .brain-key .edited {background:var(--viz-series-2,var(--orange,light-dark(#a75405,#ffbd66)));opacity:1}
+    #gguf-trace-player .details {display:grid;gap:6px;min-height:85px;margin:14px 0;overflow-wrap:anywhere}
+    #gguf-trace-player .effect {display:grid;gap:6px;margin:14px 0}
+    #gguf-trace-player .effect-row {display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+    #gguf-trace-player .event-name {font-weight:600;overflow-wrap:anywhere}
+    #gguf-trace-player [hidden] {display:none!important}
+    @media(max-width:440px){#gguf-trace-player .flow{grid-template-columns:minmax(0,1fr);gap:0}#gguf-trace-player .connector{height:22px}}
+    @media(prefers-reduced-motion:reduce){#gguf-trace-player *{animation:none!important;transition:none!important}}
+  </style>
+  <h2>Percorso delle attivazioni · Cervello 3D</h2>
+  <div class="small" data-role="startup" role="status">Il lettore non è ancora avviato. Se i pulsanti restano inattivi, usa il collegamento HTTP locale restituito dal debugger.</div>
+  <div class="small quiet" data-role="context"></div>
+  <div class="controls">
+    <button type="button" class="btn btn-primary" data-role="play">Riproduci</button>
+    <button type="button" class="btn" data-role="back">Indietro</button>
+    <button type="button" class="btn" data-role="next">Avanti</button>
+    <button type="button" class="btn" data-role="edit">Vai alla modifica</button>
+    <button type="button" class="btn" data-role="weight">Vai al peso</button>
+    <label class="form-label">Velocità
+      <select class="form-select" data-role="speed">
+        <option value="1400">Lenta</option><option value="750" selected>Normale</option><option value="300">Veloce</option>
+      </select>
+    </label>
+  </div>
+  <div class="seek">
+    <label class="form-label" for="gguf-trace-frame" data-role="position">Evento</label>
+    <input class="form-range" id="gguf-trace-frame" type="range" min="0" value="0" data-role="seek">
+  </div>
+  <canvas class="brain" data-role="brain" role="img" aria-label="Rete tridimensionale delle dipendenze registrate">Rete 3D dei tensori. I dettagli dell'evento sono disponibili sotto la rappresentazione.</canvas>
+  <div class="brain-key small" aria-label="Legenda della rete">
+    <span><i></i>Nel grafo</span><span><i class="visited"></i>Percorso attraversato</span>
+    <span><i class="active"></i>Evento corrente</span><span><i class="edited"></i>Modifica registrata</span>
+  </div>
+  <div class="small" data-role="network" aria-live="polite"></div>
+  <div class="controls">
+    <label class="form-label" for="gguf-brain-rotation">Ruota il cervello · trascina oppure usa il cursore</label>
+    <input class="form-range" id="gguf-brain-rotation" data-role="rotation" type="range" min="-180" max="180" value="-18">
+  </div>
+  <div class="small quiet">Forma simbolica. Ogni punto rappresenta un tensore, ogni strada una dipendenza presente nella traccia. La luce indica l'esecuzione registrata.</div>
+  <div data-role="stage" aria-live="polite">
+    <div class="event-name" data-role="event"></div>
+    <div class="flow">
+      <div class="sources" data-role="sources"></div>
+      <svg class="connector" viewBox="0 0 65 40" role="img" aria-label="Collegamento fra sorgenti e nodo osservato">
+        <line x1="4" y1="20" x2="61" y2="20"></line>
+        <circle data-role="signal" cx="5" cy="20" r="4" fill="currentColor"></circle>
+      </svg>
+      <div class="focus">
+        <div class="name" data-role="node"></div>
+        <div class="small quiet" data-role="identity"></div>
+        <div class="small" data-role="shape"></div>
+      </div>
+    </div>
+    <div class="details" data-role="details"></div>
+    <div class="effect" data-role="effect" hidden></div>
+  </div>
+  <div class="small quiet" data-role="coverage"></div>
+  <div hidden data-role="data">__TRACE_DATA__</div>
+  <script>
+  (() => {
+    const root = document.getElementById("gguf-trace-player");
+    const get = name => root.querySelector('[data-role="' + name + '"]');
+    const data = JSON.parse(get("data").textContent);
+    let index = 0, timer = null, signalAnimation = null;
+    const frames = data.frames;
+    const remember=()=>{
+      const host=window.openai;
+      if(host && typeof host.setWidgetState==="function")host.setWidgetState({
+        modelContent:{model:data.model,event:index,graph_epoch:frames[index].graph_epoch,tensor_id:frames[index].tensor?.tensor_id ?? null},
+        privateContent:{yaw,pitch}
+      }).catch(()=>{});
+    };
+    const canvas = get("brain"), ctx = canvas.getContext("2d"), graphs = new Map();
+    let yaw = -18 * Math.PI/180, pitch = -.2, pulseStart = null, pulseRequest = null;
+    let graph = null, currentId = null, activeIds = new Set(), editedIds = new Set();
+    const tensorKey = tensor => tensor.tensor_id == null ? "name:" + tensor.name : String(tensor.tensor_id);
+    // Identities are local to a graph epoch. Source records provide actual edges.
+    frames.forEach((frame, frameIndex) => {
+      const epoch = frame.graph_epoch;
+      if(!graphs.has(epoch)) graphs.set(epoch,{nodes:new Map(),edges:new Map()});
+      const network = graphs.get(epoch), tensor = frame.tensor;
+      if(!tensor) return;
+      const add = (record, observed=false) => {
+        const id = tensorKey(record);
+        if(!network.nodes.has(id)) network.nodes.set(id,{id,name:record.name || id,first:frameIndex,observedAt:Infinity});
+        const node=network.nodes.get(id);
+        if(observed) node.observedAt=Math.min(node.observedAt,frameIndex);
+        return id;
+      };
+      const target=add(tensor,frame.event.event==="tensor");
+      (tensor.sources || []).forEach(source => {
+        const from=add(source), key=JSON.stringify([from,target]);
+        if(from!==target && !network.edges.has(key)) network.edges.set(key,{from,to:target,first:frameIndex});
+      });
+    });
+    graphs.forEach(network => {
+      const parents=new Map();
+      network.edges.forEach(edge=>{
+        if(!parents.has(edge.to))parents.set(edge.to,[]);
+        parents.get(edge.to).push(edge.from);
+      });
+      const ranks=new Map();
+      function rank(id,chain=new Set()) {
+        if(ranks.has(id))return ranks.get(id);
+        if(chain.has(id) || chain.size>=64)return 0;
+        const next=new Set(chain);next.add(id);
+        const value=Math.min(64,Math.max(0,...(parents.get(id)||[]).map(parent=>rank(parent,next)+1)));
+        ranks.set(id,value);return value;
+      }
+      network.nodes.forEach(node=>rank(node.id));
+      const maxRank=Math.max(1,...ranks.values()), groups=new Map();
+      network.nodes.forEach(node=>{
+        const value=ranks.get(node.id);
+        if(!groups.has(value))groups.set(value,[]);
+        groups.get(value).push(node);
+      });
+      groups.forEach((nodes,depth)=>nodes.forEach((node,i)=>{
+        // Deterministic 3D placement. Coordinates carry no anatomical meaning.
+        const x=-.84+1.68*depth/maxRank;
+        const radius=Math.sqrt(Math.max(.08,1-Math.pow((Math.abs(x)-.45)/.55,2)));
+        const angle=i*2.399963+depth*.81;
+        const spread=nodes.length===1 ? .25 : Math.sqrt((i+.5)/nodes.length)*.88;
+        node.point={x,y:Math.cos(angle)*radius*.69*spread,z:Math.sin(angle)*radius*.60*spread};
+      }));
+    });
+    // Two folded, neutral shells provide a symbolic spatial reference only.
+    const shell=[];
+    function surface(side,latitude,longitude) {
+      const fold=1+.035*Math.sin(longitude*12+latitude*5)*Math.sin(latitude*9);
+      return {x:side*(.45+.52*Math.sin(latitude)*Math.cos(longitude)),
+        y:.73*Math.cos(latitude)*fold,z:.62*Math.sin(latitude)*Math.sin(longitude)*fold};
+    }
+    [-1,1].forEach(side=>{
+      for(let lat=1;lat<12;lat++) {
+        const path=[];for(let j=0;j<=72;j++)path.push(surface(side,lat*Math.PI/12,j*Math.PI/36));shell.push(path);
+      }
+      for(let lon=0;lon<16;lon++) {
+        const path=[];for(let j=0;j<=40;j++)path.push(surface(side,j*Math.PI/40,lon*Math.PI/8));shell.push(path);
+      }
+    });
+    const colorProbe=document.createElement("span");colorProbe.hidden=true;root.append(colorProbe);
+    const resolveColor=value=>{colorProbe.style.color=value;return getComputedStyle(colorProbe).color;};
+    const palette=()=>({neutral:resolveColor("var(--muted-foreground,GrayText)"),
+      signal:resolveColor("var(--viz-series-1,var(--blue,light-dark(#1766b0,#69beff)))"),
+      edit:resolveColor("var(--viz-series-2,var(--orange,light-dark(#a75405,#ffbd66)))")});
+    function paint(now=performance.now()) {
+      pulseRequest=null;
+      if(!ctx)return;
+      const width=canvas.getBoundingClientRect().width, height=canvas.getBoundingClientRect().height;
+      if(!width || !height)return;
+      const ratio=Math.min(2,window.devicePixelRatio || 1);
+      if(canvas.width!==Math.round(width*ratio) || canvas.height!==Math.round(height*ratio)) {
+        canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+      }
+      ctx.setTransform(ratio,0,0,ratio,0,0);ctx.clearRect(0,0,width,height);
+      const colors=palette(), scale=Math.min(width/2.65,height/2.05);
+      function project(point) {
+        const x=point.x*Math.cos(yaw)+point.z*Math.sin(yaw), z=-point.x*Math.sin(yaw)+point.z*Math.cos(yaw);
+        const y=point.y*Math.cos(pitch)-z*Math.sin(pitch), depth=point.y*Math.sin(pitch)+z*Math.cos(pitch);
+        const perspective=3.6/(3.6-depth);
+        return {x:width/2+x*scale*perspective,y:height/2+y*scale*perspective,z:depth,s:perspective};
+      }
+      function stroke(points,color,alpha,lineWidth) {
+        ctx.beginPath();points.forEach((point,i)=>{const p=project(point);if(i===0)ctx.moveTo(p.x,p.y);else ctx.lineTo(p.x,p.y);});
+        ctx.strokeStyle=color;ctx.globalAlpha=alpha;ctx.lineWidth=lineWidth;ctx.stroke();
+      }
+      shell.forEach(path=>stroke(path,colors.neutral,.10,.65));
+      const elapsed=pulseStart===null ? 1 : Math.min(1,(now-pulseStart)/600);
+      if(graph) {
+        const edges=[...graph.edges.values()];
+        edges.sort((a,b)=>project(graph.nodes.get(a.from).point).z-project(graph.nodes.get(b.from).point).z);
+        edges.forEach(edge=>{
+          const from=graph.nodes.get(edge.from).point,to=graph.nodes.get(edge.to).point;
+          const active=edge.to===currentId && edge.first<=index;
+          const visited=edge.first<=index;
+          const edited=editedIds.has(edge.to);
+          const color=edited ? colors.edit : colors.signal;
+          stroke([from,to],visited ? color : colors.neutral,active ? .95 : visited ? .28 : .10,active ? 2.2 : 1);
+          if(active && pulseStart!==null && elapsed<1) {
+            const p=project({x:from.x+(to.x-from.x)*elapsed,y:from.y+(to.y-from.y)*elapsed,z:from.z+(to.z-from.z)*elapsed});
+            ctx.globalAlpha=1;ctx.fillStyle=color;ctx.shadowColor=color;ctx.shadowBlur=14;
+            ctx.beginPath();ctx.arc(p.x,p.y,3.2*p.s,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+          }
+        });
+        [...graph.nodes.values()].map(node=>({node,p:project(node.point)})).sort((a,b)=>a.p.z-b.p.z).forEach(({node,p})=>{
+          const active=activeIds.has(node.id), visited=node.first<=index, edited=editedIds.has(node.id);
+          ctx.fillStyle=edited ? colors.edit : visited ? colors.signal : colors.neutral;
+          ctx.globalAlpha=active ? 1 : visited ? .62 : .22;
+          const radius=(active ? 5.5 : node.observedAt===Infinity ? 2.1 : 3)*p.s;
+          ctx.shadowColor=ctx.fillStyle;ctx.shadowBlur=active ? 19 : 0;
+          ctx.beginPath();ctx.arc(p.x,p.y,radius,0,Math.PI*2);ctx.fill();ctx.shadowBlur=0;
+          if(node.id===currentId) {ctx.globalAlpha=.8;ctx.strokeStyle=ctx.fillStyle;ctx.lineWidth=1.3;ctx.beginPath();ctx.arc(p.x,p.y,radius+5,0,Math.PI*2);ctx.stroke();}
+        });
+      }
+      ctx.globalAlpha=1;
+      if(pulseStart!==null && elapsed<1)pulseRequest=requestAnimationFrame(paint);
+    }
+    function drawBrain(frame,animate) {
+      graph=graphs.get(frame.graph_epoch);currentId=frame.tensor ? tensorKey(frame.tensor) : null;
+      activeIds=new Set(currentId===null ? [] : [currentId]);editedIds=new Set();
+      if(frame.tensor)(frame.tensor.sources||[]).forEach(source=>activeIds.add(tensorKey(source)));
+      frames.slice(0,index+1).forEach(previous=>{
+        if(previous.graph_epoch===frame.graph_epoch && previous.event.event==="debug_edit" && previous.tensor)editedIds.add(tensorKey(previous.tensor));
+      });
+      const nodes=graph ? graph.nodes.size : 0, edges=graph ? graph.edges.size : 0;
+      const visited=graph ? [...graph.nodes.values()].filter(node=>node.first<=index).length : 0;
+      get("network").textContent="Epoca " + (frame.graph_epoch ?? "non indicata") + " · " + visited + "/" + nodes + " tensori incontrati · " + edges + " dipendenze registrate";
+      canvas.setAttribute("aria-label",get("network").textContent + (frame.tensor ? " · Evento corrente " + frame.tensor.name : " · Confine del passo"));
+      if(pulseRequest!==null)cancelAnimationFrame(pulseRequest);
+      pulseStart=animate && frame.tensor && !matchMedia("(prefers-reduced-motion: reduce)").matches ? performance.now() : null;
+      paint();
+    }
+    let dragging=null;
+    canvas.onpointerdown=event=>{dragging={x:event.clientX,y:event.clientY,yaw,pitch};canvas.setPointerCapture(event.pointerId);};
+    canvas.onpointermove=event=>{
+      if(!dragging)return;
+      yaw=dragging.yaw+(event.clientX-dragging.x)*.008;pitch=Math.max(-1,Math.min(1,dragging.pitch+(event.clientY-dragging.y)*.008));
+      get("rotation").value=Math.round(((yaw*180/Math.PI+180)%360+360)%360-180);
+      if(pulseRequest!==null)cancelAnimationFrame(pulseRequest);paint();
+    };
+    canvas.onpointerup=canvas.onpointercancel=()=>{dragging=null;remember();};
+    get("rotation").oninput=event=>{yaw=Number(event.target.value)*Math.PI/180;if(pulseRequest!==null)cancelAnimationFrame(pulseRequest);paint();remember();};
+    if(typeof ResizeObserver!=="undefined")new ResizeObserver(()=>{if(pulseRequest!==null)cancelAnimationFrame(pulseRequest);paint();}).observe(canvas);
+    const labels = {tensor:"Tensore acquisito",debug_edit:"Modifica registrata",debug_edit_skipped:"Modifica non applicata",debug_weight_view:"Peso osservato dal vivo",debug_ready:"Pausa del debugger",
+      token:"Token scelto",logits:"Logits salvati",summary:"Registrazione conclusa",error:"Errore registrato"};
+    const format = value => typeof value === "number" ? value.toLocaleString("it-IT",{maximumFractionDigits:5}) : String(value);
+    const line = (parent, text, quiet=false) => {
+      const item = document.createElement("div"); item.textContent = text;
+      if (quiet) item.className = "small quiet";
+      parent.append(item);
+    };
+    const stop = () => {
+      if(timer !== null) clearTimeout(timer);timer=null;get("play").textContent="Riproduci";
+      if(pulseRequest!==null)cancelAnimationFrame(pulseRequest);pulseStart=null;paint();
+    };
+    function draw(animate=false) {
+      const frame = frames[index], event = frame.event, tensor = frame.tensor;
+      get("seek").value = index;
+      get("position").textContent = "Evento " + (index+1) + " di " + frames.length;
+      get("event").textContent = (labels[event.event] || event.event) +
+        (event.phase ? " · " + event.phase : "") + (event.graph_epoch ? " · Epoca " + event.graph_epoch : "");
+      get("node").textContent = tensor ? tensor.name : event.event === "token" ? JSON.stringify(event.piece) : "Confine del passo";
+      get("identity").textContent = tensor ? "Tensore " + tensor.tensor_id + " · " + tensor.op + " · " + (tensor.buffer_backend || "backend non indicato") : "";
+      get("shape").textContent = tensor ? tensor.dtype + " · [" + tensor.shape.join(", ") + "]" : "";
+      get("sources").replaceChildren(); get("details").replaceChildren(); get("effect").replaceChildren();
+      if (tensor && tensor.sources && tensor.sources.length) {
+        tensor.sources.forEach(source => {
+          line(get("sources"),source.name || "Sorgente " + source.tensor_id);
+          line(get("sources"),source.dtype + " · [" + source.shape.join(", ") + "]",true);
+        });
+      } else line(get("sources"),"Sorgenti non incluse in questo evento",true);
+      if (tensor) {
+        line(get("details"),format(tensor.captured_bytes || 0) + " byte acquisiti · " +
+          (tensor.capture_partial ? "Cattura parziale" : "Tensore completo"));
+        const stats = tensor.sample_stats || {};
+        if (stats.min != null) line(get("details"),"Min " + format(stats.min) + " · Max " + format(stats.max) +
+          (stats.rms != null ? " · RMS " + format(stats.rms) : ""));
+        if (tensor.samples && tensor.samples.length) line(get("details"),"Campioni " + tensor.samples.slice(0,8).map(format).join(", "));
+        if (tensor.omission_reason) line(get("details"),"Limite registrato · " + tensor.omission_reason,true);
+      }
+      if (event.event === "debug_edit" || event.event === "debug_edit_skipped") {
+        const selection = event.selection || {};
+        line(get("details"),"Fattore ×" + format(event.factor) +
+          (selection.expert_ids ? " · Esperti originali " + selection.expert_ids.join(", ") :
+           event.expert_slot == null ? " · Tutti gli slot" : " · Slot " + event.expert_slot));
+        if (selection.channel_ranges) line(get("details"),"Canali [inizio, fine) · " + selection.channel_ranges.map(r=>"["+r[0]+", "+r[1]+")").join(" · "));
+        if (selection.matched_elements != null) line(get("details"),"Elementi selezionati " + format(selection.matched_elements));
+        if (selection.unselected_expert_ids && selection.unselected_expert_ids.length) line(get("details"),"Esperti assenti " + selection.unselected_expert_ids.join(", "));
+        if (event.event === "debug_edit") line(get("details"),"Snapshot " + event.before_tensor_event_index + " → " + event.after_tensor_event_index);
+      }
+      if (event.event === "debug_ready") {
+        line(get("details"),event.pause_kind === "node" ? "Breakpoint · " + event.name : "Pausa fra token · Passo " + event.step);
+        if (event.top_tokens) line(get("details"),"Candidati " + event.top_tokens.map(t => JSON.stringify(t.piece) + " (" + format(t.logit) + ")").join(" · "));
+        if (event.edit_error) line(get("details"),"Modifica rifiutata · " + event.edit_error);
+      }
+      if (event.event === "debug_weight_view" && event.weight_view) {
+        const view=event.weight_view;
+        line(get("details"),view.weight_name + " · " + view.weight_type);
+        if (view.status!=="observed") line(get("details"),"Esperto " + view.original_expert_id + " non instradato: nessun peso letto",true);
+        else {
+          if (view.weight_read_source==="canonical_gguf_for_repacked_buffer") line(get("details"),"Peso dal GGUF originale verificato · Input e uscita dal modello in pausa",true);
+          if (view.original_expert_id!=null) line(get("details"),"Esperto originale " + view.original_expert_id + " · Indice matrice " + view.matrix_expert_id);
+          line(get("details"),"Pesi decodificati · Colonne da " + view.column_start + " · Colori normalizzati al riquadro");
+          const amplitude=Math.max(1e-20,...view.rows.flatMap(row=>row.weights.map(Math.abs)));
+          view.rows.forEach(row=>{
+            line(get("details"),"Canale " + row.output_channel + " · Uscita osservata " + format(row.observed_output));
+            const grid=document.createElement("div");grid.style.display="grid";grid.style.gridTemplateColumns="repeat(8,minmax(0,1fr))";grid.style.gap="2px";
+            row.weights.forEach((value,column)=>{
+              const cell=document.createElement("span");cell.textContent=format(value);
+              cell.title="Colonna " + (view.column_start+column) + " · Input " + format(view.input_values[column]);
+              if (view.cpu_reference && view.cpu_reference.effective_input_values) cell.title += " · Input CPU ricostruito " + format(view.cpu_reference.effective_input_values[column]);
+              cell.style.background="hsla("+(value<0 ? 12 : 210)+",75%,50%,"+(.08+.6*Math.abs(value)/amplitude)+")";
+              cell.style.fontSize="10px";cell.style.padding="2px";grid.append(cell);
+            });get("details").append(grid);
+            line(get("details"),"Prodotto F32 di riferimento " + format(row.decoded_f32_dot) + " · Scarto dall'uscita " + format(row.dot_minus_observed),true);
+            if (row.cpu_vec_dot!=null && view.cpu_reference) line(get("details"),"Riferimento CPU con input " + view.cpu_reference.input_type + " · " + format(row.cpu_vec_dot) + " · Scarto dall'uscita " + format(row.cpu_dot_minus_observed),true);
+          });
+          if (view.cpu_reference && view.cpu_reference.status==="computed_reference") line(get("details"),"Input CPU ricostruito · Errore massimo di quantizzazione " + format(view.cpu_reference.max_input_quantization_abs) + " · Il workspace privato del kernel non è catturato.",true);
+          line(get("details"),view.activation_revision>0 ? "L'uscita include una modifica registrata; i pesi mostrati non sono stati cambiati." :
+            "La quantizzazione e l'accumulo possono spiegare parte dello scarto. Questi prodotti di riferimento richiedono prove causali.",true);
+        }
+      }
+      if (event.event === "token") line(get("details"),"ID " + event.token_id + " · Logit " + format(event.logit) + " · " + (event.selection || "greedy"));
+      if (event.event === "summary") line(get("details"),event.status + " · " + event.tensor_events + " eventi tensore");
+      const comparison = frame.comparison;
+      get("effect").hidden = !comparison;
+      if (comparison) {
+        line(get("effect"),"Confronto registrato con il riferimento");
+        const candidate = comparison.candidates[0];
+        [["ID argmax",comparison.reference_argmax_token_id + " → " + candidate.argmax_token_id],
+         ["Logit del token di riferimento",format(comparison.reference_argmax_logit) + " → " + format(candidate.logit_at_reference_argmax)],
+         ["RMSE sui logits",format(candidate.rmse)]].forEach(([key,value]) => {
+            const row = document.createElement("div"); row.className="effect-row";
+            const a=document.createElement("span"), b=document.createElement("strong");
+            a.textContent=key; b.textContent=value; row.append(a,b); get("effect").append(row);
+         });
+      }
+      get("back").disabled=index===0; get("next").disabled=index===frames.length-1;
+      drawBrain(frame,animate);
+      if(signalAnimation)signalAnimation.cancel();
+      if(animate && tensor && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        signalAnimation=get("signal").animate([{transform:"translateX(0)"},{transform:"translateX(55px)"}],{duration:350,fill:"forwards"});
+      }
+    }
+    function tick() {
+      if(index >= frames.length-1){stop();return;}
+      index++; draw(true); timer=setTimeout(tick,Number(get("speed").value));
+    }
+    get("play").onclick=()=>{
+      if(timer!==null){stop();remember();return;}
+      if(index===frames.length-1)index=0;
+      get("play").textContent="Pausa"; draw(); timer=setTimeout(tick,Number(get("speed").value));remember();
+    };
+    get("next").onclick=()=>{stop(); index=Math.min(frames.length-1,index+1); draw(true);remember();};
+    get("back").onclick=()=>{stop(); index=Math.max(0,index-1); draw(true);remember();};
+    get("seek").oninput=event=>{stop(); index=Number(event.target.value); draw(true);remember();};
+    get("edit").onclick=()=>{stop(); index=frames.findIndex(f=>f.event.event==="debug_edit"); draw(true);remember();};
+    get("edit").disabled=!frames.some(f=>f.event.event==="debug_edit");
+    get("weight").onclick=()=>{stop();index=frames.findIndex(f=>f.event.event==="debug_weight_view");draw(true);remember();};
+    get("weight").disabled=!frames.some(f=>f.event.event==="debug_weight_view");
+    get("seek").max=frames.length-1;
+    get("context").textContent=data.model + " · Ordine degli eventi registrati";
+    get("coverage").textContent=(data.truncated ? "Visualizzazione limitata ai primi " + frames.length + " eventi. " : "") +
+      "Grafo osservato con filtri " + (data.filters.length ? data.filters.join(", ") : "nessuno") + ". " +
+      "La velocità del replay è scelta dal lettore.";
+    function restore(state) {
+      if(state?.modelContent?.model!==data.model)return;
+      const savedIndex=state.modelContent.event, saved=state.privateContent;
+      if(Number.isInteger(savedIndex))index=Math.max(0,Math.min(frames.length-1,savedIndex));
+      if(Number.isFinite(saved?.yaw))yaw=saved.yaw;
+      if(Number.isFinite(saved?.pitch))pitch=Math.max(-1,Math.min(1,saved.pitch));
+      get("rotation").value=Math.round(((yaw*180/Math.PI+180)%360+360)%360-180);
+    }
+    restore(window.openai?.widgetState);
+    window.addEventListener("openai:set_globals",event=>{
+      const state=event.detail?.globals?.widgetState;
+      if(state){stop();restore(state);draw();}
+    });
+    draw();
+    get("startup").textContent="Lettore pronto · Riproduzione manuale o automatica";
+  })();
+  </script>
+</div>

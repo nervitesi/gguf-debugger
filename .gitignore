@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+vendor/
+models/
+traces/
+experiments/
+*.gguf
+!examples/demo_tensore.gguf
+!examples/synthetic_llama.gguf
+.env
+.env.*
