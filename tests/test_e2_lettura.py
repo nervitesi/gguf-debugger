@@ -10,6 +10,16 @@ from research.e2.verify import read
 
 
 class FirstComparison(unittest.TestCase):
+    def test_published_comparisons_and_all_replays(self):
+        x = audit.audit()
+        self.assertEqual(x,read('lettura/report.json'))
+        for backend in ('cpu','metal'):
+            data = x['new'][backend]
+            self.assertEqual(sum(m['n'] for m in data.values() if 'arms' in m),120)
+            self.assertEqual(len(data['near']['vs_greedy']['group_deltas']),12)
+            self.assertEqual(len(data['reverse']['vs_greedy']['group_deltas']),12)
+            self.assertEqual(data['guard']['activated'],0)
+
     def test_new_partitions(self):
         new = design.tasks('new')
         old = [v for k in NAMES for v in cases(k)]

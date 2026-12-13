@@ -176,6 +176,29 @@ def evaluate(split, backend, params):
     return report,data
 
 
+def diagnostics(backend):
+    """Descriptive checks after opening these results. Never used to select a threshold."""
+    doc = read('lettura/new-'+backend+'.json')
+    groups = {}
+    for kind in ('name','ordinal','far','reverse'):
+        paired = [(t,row) for t,row in zip(tasks('new'),doc['rows'],strict=True) if t['variant']==kind]
+        insist(len(paired)==24 and all(r['alternate']['selected'] for _,r in paired),'unobserved fork')
+        scores = [r['alternate']['observations'][-1]['rule'] for _,r in paired]
+        groups[kind] = dict(positive=sum(s>0 for s in scores),
+            first_above_second=sum(a>b for a,b in zip(scores[::2],scores[1::2])),
+            classified=sum((s>0 if v['side']==0 else s<0) for s,(v,_) in zip(scores,paired)),
+            first_mean=fsum(scores[::2])/12,second_mean=fsum(scores[1::2])/12)
+        if kind=='reverse':
+            both_reversed = 0
+            for t,r in paired:
+                a,b = t['arguments']
+                wrong = {f' abs({a}) {op} abs({b}) else {a}' for op in ('<','<=')}
+                both_reversed += t['prefix'].endswith(f'return {b} if') and (
+                    {r['greedy']['text'],r['alternate']['text']}==wrong)
+            groups[kind]['wrong_direction_both_branches'] = both_reversed
+    return groups
+
+
 def audit():
     p = frozen()
     root = dict(registration=sha(ROOT/'frozen.json'),oracle=oracle(),fit=check_fit(p,read('lettura/fit-x.json')))
@@ -183,6 +206,8 @@ def audit():
         out, data = {}, {}
         for backend in BACKENDS:
             out[backend],data[backend] = evaluate(split,backend,p)
+            if split=='new':
+                out[backend]['diagnostics'] = diagnostics(backend)
         out['device_differences'] = {k:[t['id'] for (t,a),(_,b) in zip(data['cpu'],data['metal'],strict=True)
                                         if a[k]['tokens']!=b[k]['tokens']] for k in METHODS}
         root[split] = out
@@ -203,4 +228,4 @@ if __name__ == '__main__':
     for split in ('old','new'):
         for b in BACKENDS:
             print(split,b,{k:[s['arms'][a].get('pairs',s['arms'][a]['ok']) for a in METHODS]
-                           for k,s in r[split][b].items() if k!='chunk_differences'})
+                           for k,s in r[split][b].items() if 'arms' in s})
