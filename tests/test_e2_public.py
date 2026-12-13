@@ -5,10 +5,39 @@ import importlib.util
 import json
 import unittest
 
-from research.e2 import design as d, verify, view
+from research.e2 import closure, design as d, verify, view
 
 
 class Public(unittest.TestCase):
+    def test_precision_crossover_and_failed_controls(self):
+        trial=verify.read('precision.json')
+        summary=closure.precision(trial)
+        self.assertEqual(summary['batches_with_ties'],[1,8,9,16])
+        self.assertEqual(summary['batches_with_nan'],[17,62])
+        self.assertEqual(summary,verify.read('closure.json')['precision'])
+        for key in ('metal_16','metal_17','up_20_metal','up_21_cpu'):
+            other=copy.deepcopy(trial)
+            other['runs'][key]['nodes']['ffn_swiglu-0']['max']+=1
+            with self.assertRaisesRegex(ValueError,'precision node'):
+                closure.precision(other)
+        trial['runs']['metal_17_plain']['nan']=0
+        with self.assertRaisesRegex(ValueError,'observer parity'):
+            closure.precision(trial)
+
+    def test_uniform_softmax_and_gates(self):
+        doc=verify.read('ones.json')
+        receipt=verify.read('closure.json')
+        self.assertEqual(receipt['ones'],closure.uniform_weights(doc))
+        doc['runs']['readout']['cpu']['rows'][1]['spans'][0]=.001
+        with self.assertRaisesRegex(ValueError,'uniform vocabulary'):
+            closure.uniform_weights(doc)
+        for backend in d.BACKENDS:
+            report=closure.by_wording(backend)
+            self.assertEqual(receipt['wording'][backend],report)
+            self.assertEqual(report['ordinal']['pairs'],7)
+            self.assertEqual(report['name']['pairs'],0)
+            self.assertEqual(report['detector'],dict(free=34,fork=64,early=0))
+
     def test_published_results(self):
         r=verify.verify()
         self.assertEqual(r,verify.read('audit.json'))
