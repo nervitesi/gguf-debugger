@@ -7,7 +7,8 @@ dist/
 vendor/
 models/
 traces/
-experiments/
+experiments/*
+!experiments/e1_analysis.py
 *.gguf
 !examples/demo_tensore.gguf
 !examples/synthetic_llama.gguf
