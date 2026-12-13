@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Follow a Qwen decision through the model
 
+The [research handoff in Italian](NEXT_STEPS_CODEX.txt) summarizes the results and proposes the next comparison.
+
 The [ternary study](research/ternary/README.md) completed 960 CPU/Metal responses without retraining. Restoring 64 activation-selected columns reduced local error but lost correct responses against the original. Ternarizing all 168 block matrices lost every control. No candidate was promoted.
 
 The [E2 report in Italian](research/e2/README.md) follows the choice between `<` and `<=` through Qwen's 24 blocks. A trained LoRA solved 7 of 32 pairs. A direct fit to the effect of an example solved none. On [120 fresh requests](research/e2/lettura/README.md), adding the live readout to the trained LoRA left the nearest-to-zero score at 2 of 24 pairs and raised the farthest-from-zero score from 0 to 10 of 12. Neither model was promoted.

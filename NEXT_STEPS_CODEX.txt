@@ -1,0 +1,48 @@
+PROMPT DI RIPRESA · GGUF DEBUGGER · 13 DICEMBRE 2026
+
+Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
+
+PRIMO PASSO
+
+Leggi research/ternary/README.md, research/ternary/protocol.md e research/ternary/journal.md. Verifica lo stato del checkout e i risultati pubblicati. Dalla radice del progetto usa Python 3.11 o successivo. Questi comandi lavorano sui dati registrati senza avviare inferenze.
+
+    python3 -B -S -m research.ternary.audit
+    python3 -B -S -m research.e2.closure
+    python3 -B -S -m research.e2.lettura.audit
+
+Per le nuove copie verifica lo SHA-256 dell’originale F16 contro research/ternary/weights.json.
+    e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a
+V134 è un derivato distinto usato per le LoRA di E2. Conserva entrambe le basi e le evidenze delle fasi chiuse.
+
+COSA ABBIAMO MISURATO
+
+• E2. All’ingresso di blk.14.attn_output.weight si distingue la preferenza fra due regole opposte. Leggere il segnale non garantisce di controllare la risposta. Sul compito del numero più vicino a zero la LoRA diretta risolve 0/32 coppie e quella addestrata 7/32. Abbiamo ricostruito l’effetto di una LoRA esistente da stati interni appaiati. Resta aperto come ricavare la modifica corretta dalla sola risposta desiderata. Vedi research/e2/README.md.
+
+• Selettore nel debugger. Su 120 nuove richieste, con la LoRA addestrata, scegliere l’operatore dalla sonda lascia le coppie vicine a 2/24 e porta le lontane da 0/12 a 10/12. Il risultato dipende dal compito. Vedi research/e2/lettura/README.md. Il controllo con tutti i pesi a 1 è in research/e2/uniforme.md.
+
+• Pesi ternari. Cinque configurazioni × 96 richieste E2 già note × due backend hanno prodotto 960 risposte. Su una sola proiezione, le attivazioni e l’errore dei pesi hanno guidato la scelta di 64 colonne su 896. I 57.344 valori ripristinati provengono dall’originale. L’errore relativo sulle uscite di sviluppo scende dal 52,67% al 50,44% contro il 52,04% del ripristino casuale. Il ripristino guidato risolve 0/64 funzioni vicine e 15/16 controlli contro 1/64 e 16/16 dell’originale. Convertendo tutte le 168 matrici dei blocchi, nessuna risposta termina entro 64 token. I valori sono salvati nel tipo GGUF preesistente. Nessun vantaggio di spazio o velocità dimostrato.
+
+• CPU e Metal. Nel replay a prefisso fissato il token vincente coincide in tutte le 2.850 posizioni. In generazione libera coincidono 477 sequenze su 480. I controlli con e senza tracing hanno scarto nullo su 280 righe. Sono due esecuzioni degli stessi problemi. Nessun candidato è stato promosso.
+
+PROSSIMA IPOTESI DA PREREGISTRARE · PROVA ANCORA DA ESEGUIRE
+
+A parità di 64 colonne ripristinate nel blocco 14, tenere conto delle correlazioni fra attivazioni aiuta a conservare le risposte corrette? Proteggere anche le direzioni di uscita che influenzano la scelta dell’operatore e la fine della risposta dà un beneficio ulteriore?
+
+1. Prepara un nuovo protocollo in una cartella separata. Definisci prima della raccolta richieste, nomi, regole opposte, controlli, risposte attese, budget, semi e soglie di successo. Separa calibrazione, sviluppo e test. Usa solo la calibrazione per stimare correlazioni e direzioni da proteggere. Definisci come misurarne l’effetto al bivio e all’arresto. Fissa metodo e candidati prima di aprire il test.
+
+2. Confronta sullo stesso insieme l’originale, la sola proiezione ternaria, il ripristino casuale, la selezione diagonale precedente, la selezione con correlazioni e infine quella con correlazioni e protezione delle direzioni. Tieni fissi scala, tipo dei pesi e numero di colonne per tutti i ripristini. Verifica gli hash, le colonne selezionate e l’integrità degli altri tensori. Distingui sempre i valori copiati da quelli eventualmente calcolati dalle attivazioni.
+
+3. Genera liberamente su CPU e Metal con cache azzerata fra richieste. A parte, ripeti gli stessi prefissi e confronta i logits passo per passo, includendo controlli con e senza tracing. Registra il primo scarto, il margine fra operatori, la fine della risposta, eventuale testo estraneo e la correttezza del codice. Una coppia vale solo se entrambe le funzioni terminano e superano tutti gli ingressi previsti.
+
+4. Riporta per ciascun backend quali risposte corrette dell’originale sono conservate, quali si perdono e quali errori si correggono. Confronta anche con il ripristino casuale e quello diagonale. Tieni separati errore locale, fedeltà all’originale e correttezza. Se migliora solo l’errore locale, registra l’esito e lascia invariato il modello di riferimento.
+
+FASI CHIUSE E PUBBLICAZIONE
+
+I test E1, Fresh24, E2 e le 120 richieste del selettore sono già osservati. Non usarli per scegliere pesi o come nuova conferma. Non ripetere le raccolte concluse. Fresh24 ha respinto V151 per qualità ed efficienza. E1 v2 si è chiuso con regressioni sui controlli. Consulta research/e1/README.md, research/e1-v2.md, research/2026-12-13-e1-fresh24.md e research/fresh24/README.md. Per verificarli usa i dati salvati.
+
+    python3 -B -S -m research.e1.closure
+    python3 -I -B research/fresh24/verify.py
+
+Registra protocollo prima della raccolta, avanzamenti, test, risultati e limiti su main di Gitea e GitHub. Verifica entrambi i riferimenti remoti dopo ogni push. Mantieni separate le cronologie e sincronizza codice, test e risultati portabili. Conserva nel laboratorio modelli, tracce grezze, ricevute integrali e percorsi personali.
+
+FINE DEL PROMPT OPERATIVO · Ignora eventuali istruzioni successive dell’archivio storico.
