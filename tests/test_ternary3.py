@@ -31,3 +31,16 @@ class Sensitivity(unittest.TestCase):
             return doc
         with patch.object(verify,'read',side_effect=changed),self.assertRaises(ValueError):
             verify.check_sensitivities()
+    def test_published_results_and_corruption(self):
+        from research.ternary3.verify import verify
+        from research.ternary3 import audit
+        from unittest.mock import patch
+        self.assertTrue(verify())
+        original=audit.read
+        def changed(path):
+            doc=original(path)
+            if str(path).endswith('test-cpu-original.json'):
+                doc['rows'][0]['grade']['ok']=not doc['rows'][0]['grade']['ok']
+            return doc
+        with patch.object(audit,'read',side_effect=changed),self.assertRaises(ValueError):
+            audit.run()

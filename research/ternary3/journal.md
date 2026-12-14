@@ -7,3 +7,5 @@ Calibrazione conclusa su 40 stati di 24 richieste nuove. Stimate differenze fini
 Colonne e hash dei sette modelli pubblicati prima delle risposte di sviluppo/test, Gitea 24ab944 e GitHub 422e042. La selezione causale resta una stima nel sottospazio di 32 dimensioni. Il ripristino usa i coefficienti originali. Nessun aggiornamento addestrato. Tutti i byte esterni alla singola proiezione sono verificati identici.
 
 In corso 504 risposte libere, con replay separati, su CPU e Metal. Quattro test superati, compreso il rifiuto di punteggi di sensibilità alterati. I risultati parziali non determinano nuove configurazioni.
+
+Conclusione. Terminate 504 risposte libere, 252/252 coppie CPU/Metal identiche. Audit di 2.016 posizioni di replay e 306.302.976 coppie di logits, un vincitore diverso nel diagonale a storia imposta, massimo scarto 0,0180976391. Tracing nullo su 672 righe. Cache riprovata su 28 rapporti senza inferenze, ricevuta alterata rifiutata. Sei ricostruzioni esatte e temporanei rimossi. Nessun criterio superato. Causale 7/8 controlli contro 8/8 dell’originale e della protezione precedente. Nessuna coppia corretta. Report e limiti nel README.

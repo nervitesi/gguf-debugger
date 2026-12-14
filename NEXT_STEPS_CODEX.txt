@@ -2,7 +2,17 @@ PROMPT DI RIPRESA · GGUF DEBUGGER · FASE CONCLUSA
 
 Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
 
-STATO DOPO L’ESECUZIONE DEL PIANO
+ULTIMO STATO · SENSIBILITÀ CAUSALI
+
+La fase research/ternary3 è conclusa. Leggi research/ternary3/README.md e il diario. Il nuovo esecutore isolato gguf-causal misura differenze finite native sul residuo dopo l’attenzione del blocco 14. Quaranta stati di calibrazione, 32 direzioni fissate, 2.560 perturbazioni principali. I controlli delle sensibilità, baseline, sham e identità del residuo passano. La stima resta parziale nel sottospazio scelto. Nessun riaddestramento.
+
+Completate 504 risposte, tutte le 252 coppie CPU/Metal identiche in generazione libera. Nel replay un solo vincitore differisce su 2.016 posizioni. Nessun candidato corregge una coppia di regole opposte. Il ripristino causale conserva 7/8 controlli contro 8/8 dell’originale e della protezione precedente. Nessun candidato promosso. Ricostruzione esatta dei sei GGUF, tracing on/off e retry dalla cache verificati. Le colonne conservate prendono i valori dall’originale. I 60 prompt di questa fase sono ora osservati.
+
+    python3 -B -S -m research.ternary3.verify
+
+La prossima ipotesi motivata parte dal primo errore nella generazione libera. Spesso Qwen emette min(a,b) o max(a,b) prima di raggiungere il confronto fra operatori misurato su un prefisso corretto imposto. Per correggere serve un obiettivo che sposti l’uscita verso la risposta desiderata, insieme a controlli di conservazione. Preregistrare nuovi prompt e limiti prima di procedere. Non ampliare la selezione ternaria sugli esiti appena osservati. Un eventuale confronto causale richiede anche il controllo di una metrica casuale nello stesso sottospazio. Queste ulteriori prove sono proposte da verificare.
+
+STATO PRECEDENTE · TERNARY2
 
 La prova in research/ternary2 è conclusa. Leggi research/ternary2/README.md e research/ternary2/journal.md. Sono completate 432 risposte native CPU/Metal e l’audit. La covarianza riduce l’errore di sviluppo dal 57,44% al 46,96%. Nessuna coppia di regole opposte corretta da alcun candidato. Il ripristino protetto conserva gli otto controlli originali, gli altri ne perdono uno. Nessun candidato promosso. I valori ripristinati vengono dall’originale. Questi 60 prompt sono ora osservati. Conserva il piano sotto come documentazione dell’esperimento eseguito.
 
