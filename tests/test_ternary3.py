@@ -19,3 +19,15 @@ class Sensitivity(unittest.TestCase):
     def test_oracles(self):
         for s in ('calibration','development','test'):
             for v in cases(s):self.assertTrue(assess(v,v['ref'],True)['ok'],v['id'])
+    def test_sensitivity_records_and_corruption(self):
+        from research.ternary3 import verify
+        from unittest.mock import patch
+        self.assertTrue(verify.check_sensitivities())
+        original=verify.read
+        def changed(path):
+            doc=original(path)
+            if str(path).endswith('sensitivity-rows.json'):
+                next(iter(doc.values()))['measure']['scores'][0][0]+=1
+            return doc
+        with patch.object(verify,'read',side_effect=changed),self.assertRaises(ValueError):
+            verify.check_sensitivities()
