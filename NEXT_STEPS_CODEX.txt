@@ -1,5 +1,17 @@
 PROMPT DI RIPRESA · E3 · ESTRAZIONE ALGORITMICA · 14 DICEMBRE 2026
 
+ULTIMO STATO · E3b COMPLETATA
+
+Leggi research/e3b/README.md e journal.md. Lo screening identifica addizione e copia di lettere con 12/12 corrette su CPU e Metal. La copia è poi corretta su tutte le 26 lettere A..Z, con una formulazione. Il suo ricostruttore lineare riproduce A..L ma fallisce su M..Z. L’addizione originale raggiunge 42/44 fit, 22/22 sviluppo e 17/22 conferma, con partizioni sbilanciate per formulazione. Non attribuire la differenza alla sola frase.
+
+Il sostituto polinomiale dell’addizione usa sei coefficienti calcolati dalle risposte Qwen, inclusi i due errori di fit, e ottiene 22/22 in conferma CPU e Metal. I controlli casuale e rimescolato ottengono 0/22 e 2/22. È una ricostruzione funzionale su numeri già separati. La struttura polinomiale e l’arrotondamento sono scelti da noi. L’equivalenza con il meccanismo neurale fallisce, il sito scelto sullo sviluppo trasferisce il primo token del donatore in 13/22 casi, e l’astrazione lineare ne prevede solo 3/22.
+
+I due esecutori autonomi funzionano senza GGUF e senza attivazioni di test, con Python standard su CPU e kernel Swift/Metal sulla GPU. La copia mantiene 0/7 corretti in entrambe le repliche della conferma. Gli scambi del residuo finale di Qwen trasferiscono la lettera in 7/7 casi, confermando la presenza del risultato già calcolato. Le operazioni che lo trovano nel prompt restano da isolare. Nessun circuito neurale generalizzabile validato e nessun riaddestramento di Qwen.
+
+    python3 -B -S -m research.e3b.audit
+
+Per proseguire, indagare il trasferimento della rappresentazione del simbolo e il controllo che lo seleziona. La regressione dell’intero residuo su pochi simboli non generalizza. Non scegliere nuovi candidati sui casi di conferma appena osservati. Preregistrare nuovi prompt, domini e controlli, distinguendo la ricostruzione funzionale da una decompilazione causale. Il diario documenta anche una correzione di sincronizzazione delle sottocartelle, completata prima delle inferenze relative. Il piano E3 seguente conserva il contesto storico e la direzione generale.
+
 Usa Qwen2.5-Coder 0,5B Instruct come oggetto di studio. Individua il calcolo matematico che realizza una capacità appresa, verifica come influisce sulle decisioni e ricostruiscilo in un’architettura diversa, molto più piccola e autonoma. La domanda centrale è quanta parte del meccanismo possiamo trasferire conservandone il comportamento anche quando interveniamo sui suoi stati interni.
 
 E3 è stata eseguita ed è conclusa con esito negativo per il confronto nelle condizioni provate. Leggi research/e3/README.md e journal.md. Il pilota A/B ottiene 24/48 e risponde sempre A. Il pilota numerico ottiene 18/24, sotto soglia su CPU e Metal. Il candidato autonomo di 21 coefficienti ricavati dai margini risponde sempre A, concorda con Qwen ma risolve solo 9/20 casi di conferma. Anche la risposta costante A e i controlli casuale e rimescolato ottengono 9/20. Non attribuire a questo candidato un circuito di confronto estratto.
