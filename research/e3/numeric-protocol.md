@@ -1,0 +1,5 @@
+# Secondo pilota con uscita numerica
+
+Il primo pilota ha prodotto A in tutte le 48 risposte per dispositivo. Lo sviluppo sulle cifre raggiunge soltanto 11/20 con etichette fisse. La competenza per quel formato è respinta. Il candidato algebrico relativo alle etichette resta un controllo di approssimazione di un comportamento errato.
+
+Secondo pilota separato, fissato prima delle risposte. Chiedere direttamente il maggiore fra due interi, senza etichette arbitrarie. Usare le 12 coppie numeriche del pilota precedente, due formulazioni nuove e numeri rappresentati come interi decimali. Sono problemi già osservati nel diverso formato, dunque una diagnosi di formulazione. Non sono una nuova conferma indipendente. Criterio almeno 90% risposte con numero corretto ed EOS su entrambi i backend. Nessuna correzione del decoder o esempio risolto. Se fallisce anche questo pilota, registrare il limite del modello e chiudere E3 come tentativo senza circuito validato. Se riesce, preregistrare prima della raccolta un nuovo esperimento di estrazione specifico per l’uscita numerica.
