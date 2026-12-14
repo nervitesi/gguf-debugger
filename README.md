@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Follow a Qwen decision through the model
 
+The [first divergence diagnosis](research/firstdivergence/README.md) separates five initial choices, five operators and six missed stops among 16 unsuccessful answers. All 24 CPU/Metal sequences agree and all eight controls pass. The model is unchanged.
+
 The [causal sensitivity study](research/ternary3/README.md) completed 504 native CPU/Metal responses. Internal measurements passed validation, while causal restoration lost one control and solved no opposite-rule pairs. No candidate was promoted.
 
 The [covariance restoration study](research/ternary2/README.md) completed 432 native CPU/Metal responses. Local development error fell from 57.44% to 46.96%, with no correct opposite-rule pairs. The protected variant preserved all eight original controls. No candidate was promoted.

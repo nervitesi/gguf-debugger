@@ -37,6 +37,8 @@ ctest --test-dir build --output-on-failure
 
 ## Segui una decisione di Qwen nel modello
 
+La [diagnosi del primo scarto](research/firstdivergence/README.md) distingue cinque scelte iniziali, cinque operatori e sei arresti mancati fra 16 risposte non corrette. Tutte le 24 sequenze CPU/Metal coincidono e gli otto controlli passano. Modello invariato.
+
 La [protezione tramite sensibilità causali](research/ternary3/README.md) completa 504 risposte native CPU/Metal. Le misure interne sono verificate, ma il ripristino causale perde un controllo e non corregge coppie di regole opposte. Nessun candidato promosso.
 
 La [ricostruzione con covarianza](research/ternary2/README.md) completa 432 risposte native CPU/Metal. L’errore locale scende dal 57,44% al 46,96%, senza correggere coppie di regole opposte. La variante protetta conserva gli otto controlli originali. Nessun candidato promosso.

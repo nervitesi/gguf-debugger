@@ -14,3 +14,14 @@ class Divergence(unittest.TestCase):
         self.assertTrue(assess(v,alternative,True)['ok'])
     def test_reference_answers(self):
         for v in cases('test'):self.assertTrue(assess(v,v['ref'],True)['ok'])
+    def test_published_audit_and_altered_first_position(self):
+        from research.firstdivergence.verify import verify
+        from research.firstdivergence import audit
+        from unittest.mock import patch
+        self.assertTrue(verify())
+        original=audit.read
+        def changed(path):
+            doc=original(path)
+            if str(path).endswith('cpu.json'):doc['rows'][0]['first']=7
+            return doc
+        with patch.object(audit,'read',side_effect=changed),self.assertRaises(ValueError):audit.run()

@@ -2,7 +2,17 @@ PROMPT DI RIPRESA · GGUF DEBUGGER · FASE CONCLUSA
 
 Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
 
-ULTIMO STATO · SENSIBILITÀ CAUSALI
+ULTIMO STATO · PRIMO SCARTO DELLA GENERAZIONE LIBERA
+
+La diagnosi research/firstdivergence è conclusa. Leggi README.md e journal.md di quella cartella. Ventiquattro nuove richieste su CPU e Metal, 48 generazioni libere e replay distinti dell’intera risposta fino a EOS. Tutte le sequenze e i primi scarti coincidono fra dispositivi. Nessun aggiornamento dei pesi o intervento sulle attivazioni. Otto controlli su otto corretti e nessuna coppia di regole opposte corretta.
+
+Sedici risposte falliscono il criterio completo. Cinque divergono dalla soluzione di riferimento al primo token, cinque all’operatore inclusivo/stretto, sei a EOS dopo avere già scritto tutto il codice corretto. Le categorie indicano il primo scarto e non tutte le cause successive. I programmi equivalenti vengono accettati semanticamente. Residui al primo scarto conservati nei rapporti, anche quando il punto coincide con il primo passo successivo al prompt. Gli stati successivi al primo scarto su una risposta imposta sono controfattuali.
+
+    python3 -B -S -m research.firstdivergence.verify
+
+La prossima ipotesi può distinguere arresto autonomo, scelta dell’operatore e costruzione dell’espressione. Un rilevatore di arresto deve usare soltanto il testo generato. Il recupero ipotetico dei sei casi a EOS usa il riferimento e non dimostra un rilevatore già funzionante. La sola correzione di EOS non recupererebbe coppie intere in questa coorte. Per una correzione dei pesi verificare l’effetto causale sul seguito realmente generato, con controlli sulle risposte già corrette. Preregistrare nuove richieste prima di un’ulteriore conferma. I prompt di questa diagnosi sono ormai osservati.
+
+STATO PRECEDENTE · SENSIBILITÀ CAUSALI
 
 La fase research/ternary3 è conclusa. Leggi research/ternary3/README.md e il diario. Il nuovo esecutore isolato gguf-causal misura differenze finite native sul residuo dopo l’attenzione del blocco 14. Quaranta stati di calibrazione, 32 direzioni fissate, 2.560 perturbazioni principali. I controlli delle sensibilità, baseline, sham e identità del residuo passano. La stima resta parziale nel sottospazio scelto. Nessun riaddestramento.
 
