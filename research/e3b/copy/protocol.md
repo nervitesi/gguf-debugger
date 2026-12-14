@@ -1,0 +1,11 @@
+# Ricostruzione della copia di una lettera
+
+La conferma dell’addizione ottiene 17/22 per Qwen e 22/22 per il sostituto, su entrambi i dispositivi. La fedeltà causale fallisce. Si passa alla successiva capacità che ha superato lo screening, copia di lettere, 12/12 nel pilota A..L.
+
+Usare come fit soltanto le 12 catture del pilota A..L già conservate. Nuovo sviluppo M..S, nuova conferma T..Z. Stessa formulazione del pilota. Il dominio totale ha 26 lettere. Non rivendicare comprensione linguistica generale. Soglia originale almeno 90% in ciascun insieme. Il candidato deve raggiungere almeno 90% accuratezza e accordo con Qwen, distinguendo fedeltà del residuo da semplice accordo sul testo.
+
+Ricostruzione lineare del residuo finale normalizzato del modello dalle righe dell’embedding originale per i token con spazio prima della lettera. Verificare che ogni lettera abbia una codifica di un solo token. Fit centrato tramite kernel ridge con lambda=0,01 traccia(XXᵀ)/12. I bersagli sono gli stati interni originali, senza usare lettere attese come target del calcolo. Lettura tramite le righe originali dei token A..Z senza spazio. Conservare forma a rango ridotto e tutte le matrici riutilizzate. Baseline casuale con matrice di ricostruzione di pari norma, controllo con stati bersaglio rimescolati seme 217037 e copia manuale. Gli embedding di tutte le lettere sono pesi del modello disponibili prima della conferma. Nessuna attivazione di conferma entra nel candidato.
+
+Congelare i coefficienti prima di osservare sviluppo e conferma. Esecuzione autonoma CPU e Metal con solo matrici e codice, senza GGUF o runtime Qwen. Il preprocessore riceve una lettera isolata e ne calcola l’indice, senza operazioni di lettura del prompt. Le funzioni autonome riproducono soltanto la copia sul dominio dichiarato. Il loro arresto è esterno.
+
+Su conferma scambiare il residuo finale con quello della lettera successiva ciclica, confrontando perturbazioni casuali di pari norma e ripristino neutro. È una verifica di trasferimento della rappresentazione già calcolata. Non identifica da sola le operazioni con cui Qwen trova la lettera nel testo. Se il candidato non riproduce il residuo e i controfattuali, riportare equivalenza causale non dimostrata. Nessun circuito validato per convenzione in base alla sola accuratezza.
