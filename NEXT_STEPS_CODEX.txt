@@ -2,7 +2,13 @@ PROMPT DI RIPRESA · GGUF DEBUGGER · FASE CONCLUSA
 
 Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
 
-ULTIMO STATO · PRIMO SCARTO DELLA GENERAZIONE LIBERA
+ULTIMO STATO · ARRESTO E CORREZIONI NEL DECODER
+
+Prova conclusa in research/stopcode. Leggi README.md e journal.md della cartella. 480 generazioni con il GGUF originale invariato. Il solo arresto esterno recupera i sei casi noti e tre su nomi nuovi. Le regole combinate risolvono 6/8 coppie nuove e 22/24 funzioni inclusi 8 controlli invariati, con sequenze concordi CPU/Metal. Dipendono dalla formulazione esplicita e perdono 120 singoli ingressi su una funzione già errata. Il solo arresto è l’impostazione iniziale di research.stopcode.complete. La prossima conferma richiede nuove formulazioni e una verifica delle regressioni per ingresso. Evitare di scambiare le regole scritte nel decoder per una correzione appresa da Qwen.
+
+    python3 -B -S -m research.stopcode.audit
+
+STATO PRECEDENTE · PRIMO SCARTO DELLA GENERAZIONE LIBERA
 
 La diagnosi research/firstdivergence è conclusa. Leggi README.md e journal.md di quella cartella. Ventiquattro nuove richieste su CPU e Metal, 48 generazioni libere e replay distinti dell’intera risposta fino a EOS. Tutte le sequenze e i primi scarti coincidono fra dispositivi. Nessun aggiornamento dei pesi o intervento sulle attivazioni. Otto controlli su otto corretti e nessuna coppia di regole opposte corretta.
 

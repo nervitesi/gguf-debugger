@@ -18,3 +18,14 @@ class Stop(unittest.TestCase):
         self.assertEqual(decide('both',prompt,' y if abs(y)',' <'),{'replace':' <='})
         self.assertFalse(decide('both','Return the minimum.','',' min'))
         self.assertFalse(decide('stop',prompt,'',' min'))
+
+    def test_decision_replay(self):
+        from research.stopcode.audit import check, cases
+        v = cases('test')[0]
+        row = dict(id=v['id'], events=[dict(piece=' x\n',end=False,command={})])
+        with self.assertRaisesRegex(ValueError, 'decision'):
+            check(v,row,'stop')
+
+    def test_published_results(self):
+        from research.stopcode.audit import audit, read, HERE
+        self.assertEqual(audit(),read(HERE/'audit.json'))

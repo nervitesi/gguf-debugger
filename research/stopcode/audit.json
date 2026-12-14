@@ -1,0 +1,748 @@
+{
+  "known": {
+    "cpu": {
+      "base": {
+        "correct": 8,
+        "pairs": [],
+        "controls": 8,
+        "external": 0,
+        "eog": 13,
+        "steps": 1003,
+        "edits": 0,
+        "base": {
+          "gains": [],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        }
+      },
+      "stop": {
+        "correct": 14,
+        "pairs": [],
+        "controls": 8,
+        "external": 11,
+        "eog": 13,
+        "steps": 573,
+        "edits": 0,
+        "base": {
+          "gains": [
+            "test-andalusite-far-1",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-near-1",
+            "test-kyanite-far-1",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "success": true
+      },
+      "operator": {
+        "correct": 19,
+        "pairs": [
+          "test-andalusite-far",
+          "test-andalusite-near",
+          "test-iolite-near",
+          "test-kyanite-far",
+          "test-kyanite-near"
+        ],
+        "controls": 8,
+        "external": 11,
+        "eog": 13,
+        "steps": 573,
+        "edits": 5,
+        "base": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-far-1",
+            "test-andalusite-near-0",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-near-0",
+            "test-iolite-near-1",
+            "test-kyanite-far-0",
+            "test-kyanite-far-1",
+            "test-kyanite-near-0",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-near-0",
+            "test-iolite-near-0",
+            "test-kyanite-far-0",
+            "test-kyanite-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 60
+        },
+        "success": true
+      },
+      "initial": {
+        "correct": 15,
+        "pairs": [],
+        "controls": 8,
+        "external": 16,
+        "eog": 8,
+        "steps": 491,
+        "edits": 5,
+        "base": {
+          "gains": [
+            "test-andalusite-far-1",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-far-1",
+            "test-iolite-near-1",
+            "test-kyanite-far-1",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 138,
+          "inputs_gained": 372
+        },
+        "stop": {
+          "gains": [
+            "test-iolite-far-1"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 138,
+          "inputs_gained": 372
+        },
+        "success": true
+      },
+      "both": {
+        "correct": 23,
+        "pairs": [
+          "test-andalusite-far",
+          "test-andalusite-near",
+          "test-heliodor-near",
+          "test-iolite-far",
+          "test-iolite-near",
+          "test-kyanite-far",
+          "test-kyanite-near"
+        ],
+        "controls": 8,
+        "external": 16,
+        "eog": 8,
+        "steps": 491,
+        "edits": 13,
+        "base": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-far-1",
+            "test-andalusite-near-0",
+            "test-andalusite-near-1",
+            "test-heliodor-far-0",
+            "test-heliodor-near-0",
+            "test-heliodor-near-1",
+            "test-iolite-far-0",
+            "test-iolite-far-1",
+            "test-iolite-near-0",
+            "test-iolite-near-1",
+            "test-kyanite-far-0",
+            "test-kyanite-far-1",
+            "test-kyanite-near-0",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 120,
+          "inputs_gained": 390
+        },
+        "stop": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-near-0",
+            "test-heliodor-far-0",
+            "test-heliodor-near-0",
+            "test-iolite-far-0",
+            "test-iolite-far-1",
+            "test-iolite-near-0",
+            "test-kyanite-far-0",
+            "test-kyanite-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 120,
+          "inputs_gained": 450
+        },
+        "success": true
+      }
+    },
+    "metal": {
+      "base": {
+        "correct": 8,
+        "pairs": [],
+        "controls": 8,
+        "external": 0,
+        "eog": 13,
+        "steps": 1003,
+        "edits": 0,
+        "base": {
+          "gains": [],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        }
+      },
+      "stop": {
+        "correct": 14,
+        "pairs": [],
+        "controls": 8,
+        "external": 11,
+        "eog": 13,
+        "steps": 573,
+        "edits": 0,
+        "base": {
+          "gains": [
+            "test-andalusite-far-1",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-near-1",
+            "test-kyanite-far-1",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "success": true
+      },
+      "operator": {
+        "correct": 19,
+        "pairs": [
+          "test-andalusite-far",
+          "test-andalusite-near",
+          "test-iolite-near",
+          "test-kyanite-far",
+          "test-kyanite-near"
+        ],
+        "controls": 8,
+        "external": 11,
+        "eog": 13,
+        "steps": 573,
+        "edits": 5,
+        "base": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-far-1",
+            "test-andalusite-near-0",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-near-0",
+            "test-iolite-near-1",
+            "test-kyanite-far-0",
+            "test-kyanite-far-1",
+            "test-kyanite-near-0",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-near-0",
+            "test-iolite-near-0",
+            "test-kyanite-far-0",
+            "test-kyanite-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 60
+        },
+        "success": true
+      },
+      "initial": {
+        "correct": 15,
+        "pairs": [],
+        "controls": 8,
+        "external": 16,
+        "eog": 8,
+        "steps": 491,
+        "edits": 5,
+        "base": {
+          "gains": [
+            "test-andalusite-far-1",
+            "test-andalusite-near-1",
+            "test-heliodor-near-1",
+            "test-iolite-far-1",
+            "test-iolite-near-1",
+            "test-kyanite-far-1",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 138,
+          "inputs_gained": 372
+        },
+        "stop": {
+          "gains": [
+            "test-iolite-far-1"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 138,
+          "inputs_gained": 372
+        },
+        "success": true
+      },
+      "both": {
+        "correct": 23,
+        "pairs": [
+          "test-andalusite-far",
+          "test-andalusite-near",
+          "test-heliodor-near",
+          "test-iolite-far",
+          "test-iolite-near",
+          "test-kyanite-far",
+          "test-kyanite-near"
+        ],
+        "controls": 8,
+        "external": 16,
+        "eog": 8,
+        "steps": 491,
+        "edits": 13,
+        "base": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-far-1",
+            "test-andalusite-near-0",
+            "test-andalusite-near-1",
+            "test-heliodor-far-0",
+            "test-heliodor-near-0",
+            "test-heliodor-near-1",
+            "test-iolite-far-0",
+            "test-iolite-far-1",
+            "test-iolite-near-0",
+            "test-iolite-near-1",
+            "test-kyanite-far-0",
+            "test-kyanite-far-1",
+            "test-kyanite-near-0",
+            "test-kyanite-near-1"
+          ],
+          "losses": [],
+          "comparable": 13,
+          "inputs_lost": 120,
+          "inputs_gained": 390
+        },
+        "stop": {
+          "gains": [
+            "test-andalusite-far-0",
+            "test-andalusite-near-0",
+            "test-heliodor-far-0",
+            "test-heliodor-near-0",
+            "test-iolite-far-0",
+            "test-iolite-far-1",
+            "test-iolite-near-0",
+            "test-kyanite-far-0",
+            "test-kyanite-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 120,
+          "inputs_gained": 450
+        },
+        "success": true
+      }
+    },
+    "different": {
+      "base": [],
+      "stop": [],
+      "operator": [],
+      "initial": [],
+      "both": []
+    }
+  },
+  "fresh": {
+    "cpu": {
+      "base": {
+        "correct": 8,
+        "pairs": [],
+        "controls": 8,
+        "external": 0,
+        "eog": 19,
+        "steps": 832,
+        "edits": 0,
+        "base": {
+          "gains": [],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        }
+      },
+      "stop": {
+        "correct": 11,
+        "pairs": [],
+        "controls": 8,
+        "external": 5,
+        "eog": 19,
+        "steps": 628,
+        "edits": 0,
+        "base": {
+          "gains": [
+            "test-brioche-near-1",
+            "test-polenta-near-1",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "success": true
+      },
+      "operator": {
+        "correct": 13,
+        "pairs": [
+          "test-brioche-near",
+          "test-saffron-near"
+        ],
+        "controls": 8,
+        "external": 5,
+        "eog": 19,
+        "steps": 628,
+        "edits": 2,
+        "base": {
+          "gains": [
+            "test-brioche-near-0",
+            "test-brioche-near-1",
+            "test-polenta-near-1",
+            "test-saffron-near-0",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-near-0",
+            "test-saffron-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 24
+        },
+        "success": true
+      },
+      "initial": {
+        "correct": 14,
+        "pairs": [],
+        "controls": 8,
+        "external": 15,
+        "eog": 9,
+        "steps": 468,
+        "edits": 10,
+        "base": {
+          "gains": [
+            "test-brioche-far-1",
+            "test-brioche-near-1",
+            "test-marzipan-far-1",
+            "test-polenta-far-1",
+            "test-polenta-near-1",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 156,
+          "inputs_gained": 864
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-far-1",
+            "test-marzipan-far-1",
+            "test-polenta-far-1"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 156,
+          "inputs_gained": 864
+        },
+        "success": true
+      },
+      "both": {
+        "correct": 22,
+        "pairs": [
+          "test-brioche-far",
+          "test-brioche-near",
+          "test-marzipan-far",
+          "test-polenta-far",
+          "test-polenta-near",
+          "test-saffron-near"
+        ],
+        "controls": 8,
+        "external": 15,
+        "eog": 9,
+        "steps": 468,
+        "edits": 18,
+        "base": {
+          "gains": [
+            "test-brioche-far-0",
+            "test-brioche-far-1",
+            "test-brioche-near-0",
+            "test-brioche-near-1",
+            "test-marzipan-far-0",
+            "test-marzipan-far-1",
+            "test-marzipan-near-0",
+            "test-polenta-far-0",
+            "test-polenta-far-1",
+            "test-polenta-near-0",
+            "test-polenta-near-1",
+            "test-saffron-far-0",
+            "test-saffron-near-0",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 120,
+          "inputs_gained": 900
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-far-0",
+            "test-brioche-far-1",
+            "test-brioche-near-0",
+            "test-marzipan-far-0",
+            "test-marzipan-far-1",
+            "test-marzipan-near-0",
+            "test-polenta-far-0",
+            "test-polenta-far-1",
+            "test-polenta-near-0",
+            "test-saffron-far-0",
+            "test-saffron-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 120,
+          "inputs_gained": 924
+        },
+        "success": true
+      }
+    },
+    "metal": {
+      "base": {
+        "correct": 8,
+        "pairs": [],
+        "controls": 8,
+        "external": 0,
+        "eog": 19,
+        "steps": 832,
+        "edits": 0,
+        "base": {
+          "gains": [],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        }
+      },
+      "stop": {
+        "correct": 11,
+        "pairs": [],
+        "controls": 8,
+        "external": 5,
+        "eog": 19,
+        "steps": 628,
+        "edits": 0,
+        "base": {
+          "gains": [
+            "test-brioche-near-1",
+            "test-polenta-near-1",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "success": true
+      },
+      "operator": {
+        "correct": 13,
+        "pairs": [
+          "test-brioche-near",
+          "test-saffron-near"
+        ],
+        "controls": 8,
+        "external": 5,
+        "eog": 19,
+        "steps": 628,
+        "edits": 2,
+        "base": {
+          "gains": [
+            "test-brioche-near-0",
+            "test-brioche-near-1",
+            "test-polenta-near-1",
+            "test-saffron-near-0",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 0,
+          "inputs_gained": 0
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-near-0",
+            "test-saffron-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 0,
+          "inputs_gained": 24
+        },
+        "success": true
+      },
+      "initial": {
+        "correct": 14,
+        "pairs": [],
+        "controls": 8,
+        "external": 15,
+        "eog": 9,
+        "steps": 468,
+        "edits": 10,
+        "base": {
+          "gains": [
+            "test-brioche-far-1",
+            "test-brioche-near-1",
+            "test-marzipan-far-1",
+            "test-polenta-far-1",
+            "test-polenta-near-1",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 156,
+          "inputs_gained": 864
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-far-1",
+            "test-marzipan-far-1",
+            "test-polenta-far-1"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 156,
+          "inputs_gained": 864
+        },
+        "success": true
+      },
+      "both": {
+        "correct": 22,
+        "pairs": [
+          "test-brioche-far",
+          "test-brioche-near",
+          "test-marzipan-far",
+          "test-polenta-far",
+          "test-polenta-near",
+          "test-saffron-near"
+        ],
+        "controls": 8,
+        "external": 15,
+        "eog": 9,
+        "steps": 468,
+        "edits": 18,
+        "base": {
+          "gains": [
+            "test-brioche-far-0",
+            "test-brioche-far-1",
+            "test-brioche-near-0",
+            "test-brioche-near-1",
+            "test-marzipan-far-0",
+            "test-marzipan-far-1",
+            "test-marzipan-near-0",
+            "test-polenta-far-0",
+            "test-polenta-far-1",
+            "test-polenta-near-0",
+            "test-polenta-near-1",
+            "test-saffron-far-0",
+            "test-saffron-near-0",
+            "test-saffron-near-1"
+          ],
+          "losses": [],
+          "comparable": 19,
+          "inputs_lost": 120,
+          "inputs_gained": 900
+        },
+        "stop": {
+          "gains": [
+            "test-brioche-far-0",
+            "test-brioche-far-1",
+            "test-brioche-near-0",
+            "test-marzipan-far-0",
+            "test-marzipan-far-1",
+            "test-marzipan-near-0",
+            "test-polenta-far-0",
+            "test-polenta-far-1",
+            "test-polenta-near-0",
+            "test-saffron-far-0",
+            "test-saffron-near-0"
+          ],
+          "losses": [],
+          "comparable": 24,
+          "inputs_lost": 120,
+          "inputs_gained": 924
+        },
+        "success": true
+      }
+    },
+    "different": {
+      "base": [],
+      "stop": [],
+      "operator": [],
+      "initial": [],
+      "both": []
+    }
+  }
+}

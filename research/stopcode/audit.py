@@ -69,6 +69,8 @@ def summary(group,backend):
             base = rows
         else:
             for r,old in zip(rows,base):
+                if 'guard' in r['id']:
+                    insist(r==old,'control changed')
                 for event,ref in zip(r['events'],old['events']):
                     insist(event['top']==ref['top'] and event['max']==ref['max'],'common prefix')
                     if event.get('command'):
