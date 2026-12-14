@@ -15,3 +15,5 @@ if __name__=='__main__':
         a,b=json.loads(line)
         label,score=predict(model,a,b)
         print(json.dumps(dict(label=label,margin=score)),flush=True)
+    import resource
+    print(json.dumps(dict(peak_rss_bytes=resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)),file=sys.stderr)
