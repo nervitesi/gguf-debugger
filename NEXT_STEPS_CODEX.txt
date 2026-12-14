@@ -1,8 +1,49 @@
-PROMPT DI RIPRESA · GGUF DEBUGGER · FASE CONCLUSA
+PROMPT DI RIPRESA · E3 · ESTRAZIONE ALGORITMICA · 14 DICEMBRE 2026
 
-Riprendi la ricerca sul Qwen2.5-Coder 0,5B Instruct originale. Vogliamo capire quali pesi servono per produrre una risposta corretta, come conservarla dopo una modifica e come correggere gli errori senza guastare le risposte già giuste. Lavora su copie del GGUF, senza riaddestramento. Riferisci i progressi in italiano.
+Usa Qwen2.5-Coder 0,5B Instruct come oggetto di studio. Individua il calcolo matematico che realizza una capacità appresa, verifica come influisce sulle decisioni e ricostruiscilo in un’architettura diversa, molto più piccola e autonoma. La domanda centrale è quanta parte del meccanismo possiamo trasferire conservandone il comportamento anche quando interveniamo sui suoi stati interni.
 
-ULTIMO STATO · ARRESTO E CORREZIONI NEL DECODER
+E3 è una proposta da preregistrare. Nessun circuito autonomo è stato ancora validato. Mantieni congelato il GGUF F16 originale, SHA-256 e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a. Lavora senza riaddestramento. Documenta ogni calcolo di coefficienti a partire dalle attivazioni, con dati, ipotesi e gradi di libertà. Comunica in italiano.
+
+PRIMO PASSO · SCEGLI UNA CAPACITÀ DIMOSTRABILE
+
+Leggi research/e2/README.md, research/ternary3/README.md, research/firstdivergence/README.md e research/stopcode/README.md. Usa le registrazioni esistenti per orientarti. La LoRA inversa ha riprodotto una trasformazione nota da stati appaiati. Le regole esterne del decoder hanno risolto 6/8 coppie sui nomi nuovi sfruttando istruzioni esplicite. Entrambi i risultati aiutano a progettare i controlli. La provenienza di un algoritmo interno resta da dimostrare.
+
+Crea research/e3/ con protocollo, diario e test. Inizia con il confronto diretto fra due interi. Per esempio, chiedi quale posizione contiene il numero maggiore e fai rispondere con una sola etichetta. Varia ordine, segno, parità, cifre, formulazione e corrispondenza fra posizioni ed etichette. Definisci come trattare le uguaglianze. Separa la scelta numerica dalla scrittura di codice Python.
+
+Prima delle inferenze pubblica il protocollo del pilota, i criteri di competenza di Qwen e una regola di arresto se il modello fallisce. Usa un pilota separato per accertare che l’originale sappia svolgere il compito senza esempi risolti o correzioni del decoder. Se fallisce, documenta il limite e cerca una capacità più elementare con un nuovo protocollo. Non selezionare solo le risposte corrette.
+
+PIANO DI ESTRAZIONE
+
+1. Preregistra ipotesi, budget, semi, metriche, soglie di successo e controlli negativi. Separa scoperta, sviluppo e conferma per famiglie di numeri e formulazioni. Riserva combinazioni e lunghezze mai viste. Pubblica le impronte delle partizioni prima della raccolta. I dati delle fasi precedenti sono osservati. Congela circuito, interfaccia e criteri prima di aprire la conferma.
+
+2. Registra attivazioni, token e logits lungo i 24 blocchi di Qwen. Confronta coppie minime in cui cambia soltanto la decisione richiesta e controlli in cui cambiano i nomi o la forma ma resta la stessa decisione. Cerca segnali stabili fra contesti. Misura separatamente la generazione libera e i replay a prefisso imposto. Verifica CPU e Metal, tracing attivo e disattivo, integrità della cache e primo scarto.
+
+3. Individua un circuito candidato. Scambia stati fra casi appaiati, neutralizza componenti e ripristinali. Confronta l’effetto con interventi neutri e perturbazioni casuali di pari norma. Misura quanto il circuito sia necessario e quanto basti da solo a riprodurre la scelta. Verifica anche compiti estranei. Una sonda che predice la risposta può leggere un segnale senza essere il meccanismo che lo determina.
+
+4. Scrivi le trasformazioni candidate come equazioni o come piccolo programma eseguibile. Per ogni operazione conserva il collegamento a tensori, stati e interventi di Qwen. Distingui ciò che deriva dalle misure da ciò che abbiamo progettato. Confronta con una regola manuale, un circuito casuale di pari dimensione e una variante con le associazioni fra stati rimescolate. Se conservano lo stesso vantaggio, riesamina l’attribuzione a Qwen.
+
+5. Ricostruisci il calcolo in un esecutore indipendente, per esempio un piccolo grafo di operazioni o una macchina ricorrente con memoria di lavoro. Scegli la struttura in base alle misure. Definisci quale ingresso riceve e cosa restituisce. Il preprocessore può codificare gli input, ma non deve calcolare la risposta. Se riceve numeri già separati, limita la conclusione al confronto numerico. Per rivendicare la comprensione linguistica includi e misura anche la lettura del testo.
+
+6. Esegui il candidato in un processo isolato senza GGUF, runtime Qwen, attivazioni salvate per i casi di test, tabelle di risposte o servizi esterni. Confronta accuratezza rispetto alla verità matematica, accordo con Qwen inclusi i suoi errori, e risposta a interventi corrispondenti negli stati dei due sistemi. Predici l’effetto degli interventi prima di misurarlo sulla conferma. Se il candidato corregge Qwen, documenta separatamente l’origine della correzione.
+
+7. Misura parametri, byte complessivi, memoria di picco, operazioni e latenza a parità di compito e hardware, includendo codifica, memoria, eventuali cicli e decodifica. Confronta con Qwen e con una soluzione diretta semplice. Esplicita quali capacità sono escluse dal confronto. Nessuna dimensione obiettivo o accelerazione è già dimostrata.
+
+VERDETTO E STRUMENTI
+
+Riporta separatamente la capacità di leggere un segnale, l’evidenza di un ruolo causale, la fedeltà della ricostruzione e l’autonomia del nuovo esecutore. Risposte uguali da sole dimostrano accordo comportamentale. Richiedi anche tracciabilità delle operazioni e previsioni causali confermate prima di parlare di meccanismo estratto. Mostra fallimenti, regressioni, incertezza fra gruppi e limiti. Una singola capacità non dimostra ragionamento generale. Prova la composizione di due circuiti soltanto dopo averli verificati singolarmente.
+
+Estendi il debugger MCP per riprodurre i passaggi convalidati. Parti da ricerca dei circuiti, interventi, registrazione e confronto di equivalenza. Aggiungi riduzione, traduzione e composizione quando esistono esperimenti riproducibili. Ogni strumento deve esporre origine dei dati, trasformazioni, risultati e limiti. I nomi e le funzioni proposte per E3 sono ancora da implementare.
+
+Riferimento metodologico iniziale da valutare per i suoi limiti su piccoli Transformer e compiti algoritmici, Discovering Interpretable Algorithms by Decompiling Transformers to RASP, https://arxiv.org/abs/2602.08857.
+
+Aggiorna il diario e il prompt a ogni fase. Pubblica protocollo prima della raccolta, avanzamenti, test, risultati e limiti su main di Gitea e GitHub. Verifica entrambi i riferimenti dopo ogni push. Rispetta le cronologie separate. Sincronizza solo materiale portabile e conserva nel laboratorio modelli, tracce grezze, ricevute integrali e percorsi personali.
+
+FINE DEL PROMPT OPERATIVO
+
+APPENDICE · FASI PRECEDENTI
+Le istruzioni e le proposte che seguono sono documentazione storica. Per riprendere il lavoro usa E3 in apertura.
+
+FASE CONCLUSA · ARRESTO E CORREZIONI NEL DECODER
 
 Prova conclusa in research/stopcode. Leggi README.md e journal.md della cartella. 480 generazioni con il GGUF originale invariato. Il solo arresto esterno recupera i sei casi noti e tre su nomi nuovi. Le regole combinate risolvono 6/8 coppie nuove e 22/24 funzioni inclusi 8 controlli invariati, con sequenze concordi CPU/Metal. Dipendono dalla formulazione esplicita e perdono 120 singoli ingressi su una funzione già errata. Il solo arresto è l’impostazione iniziale di research.stopcode.complete. La prossima conferma richiede nuove formulazioni e una verifica delle regressioni per ingresso. Evitare di scambiare le regole scritte nel decoder per una correzione appresa da Qwen.
 
@@ -78,5 +119,3 @@ I test E1, Fresh24, E2 e le 120 richieste del selettore sono già osservati. Non
     python3 -I -B research/fresh24/verify.py
 
 Registra protocollo prima della raccolta, avanzamenti, test, risultati e limiti su main di Gitea e GitHub. Verifica entrambi i riferimenti remoti dopo ogni push. Mantieni separate le cronologie e sincronizza codice, test e risultati portabili. Conserva nel laboratorio modelli, tracce grezze, ricevute integrali e percorsi personali.
-
-FINE DEL PROMPT OPERATIVO · Ignora eventuali istruzioni successive dell’archivio storico.
