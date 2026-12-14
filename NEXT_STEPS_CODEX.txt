@@ -1,6 +1,16 @@
 PROMPT DI RIPRESA · E3 · ESTRAZIONE ALGORITMICA · 14 DICEMBRE 2026
 
-ULTIMO STATO · E3b COMPLETATA
+ULTIMO STATO · E3c COMPLETATA
+
+Leggi research/e3c/README.md e journal.md. Registrate tutte le 336 teste durante la copia. La testa 16/7 concentra l’attenzione sulla lettera, 82,17% nella scoperta e 69,47% nella conferma. Il simbolo è il massimo di attenzione in tutti i 12 nuovi prompt, con cifre irrilevanti. Qwen risponde correttamente 12/12 su CPU e Metal.
+
+Scambi confinati alle 64 coordinate delle teste, azzeramenti e rumore di pari norma. Nessuno degli 11 gruppi trasferisce il primo token al donatore sullo sviluppo. La testa 16/7 è selezionata per parità secondo la regola prefissata. In conferma trasferisce solo 1/12, con effetto netto sui margini circa +1,857. Il criterio di sufficienza fallisce. Gli azzeramenti conservano tutti i primi token originali nei casi misurati. Il seguito dopo gli interventi non è stato generato. Nessun modello autonomo nuovo e nessun riaddestramento.
+
+L’analisi retrospettiva dei vecchi scambi E3b rileva 7/7 trasferimenti dai residui dei blocchi 20..23 e 0/7 dai precedenti. È un risultato su dati già osservati e con cache del ricevente mantenuta. Non localizza la nascita dell’informazione. Il prossimo esperimento dovrebbe distinguere il contributo delle letture 15..18, dei feed-forward e del recupero dalla cache fino ai residui 20..23, con nuovi controlli e protocollo. Le query/key delle teste selezionate dipendono dai blocchi precedenti e restano da ricostruire. Non attribuire una decompilazione autonoma al solo allineamento dell’attenzione.
+
+    python3 -B -S -m research.e3c.audit
+
+STATO PRECEDENTE · E3b COMPLETATA
 
 Leggi research/e3b/README.md e journal.md. Lo screening identifica addizione e copia di lettere con 12/12 corrette su CPU e Metal. La copia è poi corretta su tutte le 26 lettere A..Z, con una formulazione. Il suo ricostruttore lineare riproduce A..L ma fallisce su M..Z. L’addizione originale raggiunge 42/44 fit, 22/22 sviluppo e 17/22 conferma, con partizioni sbilanciate per formulazione. Non attribuire la differenza alla sola frase.
 
