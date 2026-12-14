@@ -170,3 +170,10 @@ target_compile_features(gguf-e2 PRIVATE cxx_std_17)
 target_include_directories(gguf-e2 PRIVATE "${LLAMA_CPP_DIR}/vendor/nlohmann" "${LLAMA_CPP_DIR}/src")
 target_link_libraries(gguf-e2 PRIVATE llama)
 set_target_properties(gguf-e2 PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")
+
+# Causal finite differences of residual activations, isolated from the frozen E2 binary.
+add_executable(gguf-causal native/causal.cpp)
+target_compile_features(gguf-causal PRIVATE cxx_std_17)
+target_include_directories(gguf-causal PRIVATE "${LLAMA_CPP_DIR}/vendor/nlohmann" "${LLAMA_CPP_DIR}/src")
+target_link_libraries(gguf-causal PRIVATE llama)
+set_target_properties(gguf-causal PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin")

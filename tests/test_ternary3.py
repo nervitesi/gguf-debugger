@@ -1,0 +1,21 @@
+import unittest
+import numpy as np
+from research.ternary3.sensitivity import basis,derivative,agreement
+from research.ternary3.design import cases
+from research.e2.score import assess
+class Sensitivity(unittest.TestCase):
+    def test_linear_response(self):
+        q=basis();np.testing.assert_allclose(q.T@q,np.eye(32),atol=1e-14)
+        g=np.arange(896)/896;epsilon=.17
+        scores=[]
+        for column in q.T:
+            for sign in (1,-1):scores.append([5+sign*epsilon*(column@g),3])
+        np.testing.assert_allclose(derivative(scores,epsilon),q.T@g,atol=1e-13)
+    def test_reliability_thresholds(self):
+        self.assertTrue(agreement([1,2],[1,2])['ok'])
+        self.assertFalse(agreement([1,2],[-1,-2])['ok'])
+        self.assertFalse(agreement([1,2],[2,4])['ok'])
+        self.assertTrue(agreement([0,0],[0,0])['ok'])
+    def test_oracles(self):
+        for s in ('calibration','development','test'):
+            for v in cases(s):self.assertTrue(assess(v,v['ref'],True)['ok'],v['id'])
