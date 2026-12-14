@@ -2,7 +2,13 @@ PROMPT DI RIPRESA · E3 · ESTRAZIONE ALGORITMICA · 14 DICEMBRE 2026
 
 Usa Qwen2.5-Coder 0,5B Instruct come oggetto di studio. Individua il calcolo matematico che realizza una capacità appresa, verifica come influisce sulle decisioni e ricostruiscilo in un’architettura diversa, molto più piccola e autonoma. La domanda centrale è quanta parte del meccanismo possiamo trasferire conservandone il comportamento anche quando interveniamo sui suoi stati interni.
 
-E3 è una proposta da preregistrare. Nessun circuito autonomo è stato ancora validato. Mantieni congelato il GGUF F16 originale, SHA-256 e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a. Lavora senza riaddestramento. Documenta ogni calcolo di coefficienti a partire dalle attivazioni, con dati, ipotesi e gradi di libertà. Comunica in italiano.
+E3 è stata eseguita ed è conclusa con esito negativo per il confronto nelle condizioni provate. Leggi research/e3/README.md e journal.md. Il pilota A/B ottiene 24/48 e risponde sempre A. Il pilota numerico ottiene 18/24, sotto soglia su CPU e Metal. Il candidato autonomo di 21 coefficienti ricavati dai margini risponde sempre A, concorda con Qwen ma risolve solo 9/20 casi di conferma. Anche la risposta costante A e i controlli casuale e rimescolato ottengono 9/20. Non attribuire a questo candidato un circuito di confronto estratto.
+
+Le 148 sequenze del pilota e delle partizioni coincidono CPU/Metal. Otto rapporti riaperti dalla cache senza inferenze e sedici baselines fra esecutore E2 ed E3 verificati. La lettura finale dai pesi si ricalcola con errore inferiore a 0,000003. Gli scambi al sito 39 scelto sullo sviluppo spostano i margini, senza cambiare la decisione in conferma. L’equivalenza causale del candidato autonomo resta non dimostrata. I ripristini neutrali non sono identici bit per bit fra prefill e decode e gli scarti sono documentati. Due risultati del primo raccoglitore sono andati persi prima del salvataggio, come descritto nel diario.
+
+    python3 -B -S -m research.e3.audit
+
+Per una nuova fase cerca prima una capacità robustamente dimostrata dal modello sorgente con un nuovo protocollo. Le 100 coppie di cifre e i piloti di E3 sono osservati. Non ripeterli come nuova conferma. Il piano che segue conserva la direzione generale, da adattare a una capacità verificata. Nessun circuito autonomo è stato validato. Mantieni congelato il GGUF F16 originale, SHA-256 e068c194d738e7a137fdc3f36f9352b67c24fde3d1f07f62fa408f5958bbae3a. Lavora senza riaddestramento. Documenta ogni calcolo di coefficienti a partire dalle attivazioni, con dati, ipotesi e gradi di libertà. Comunica in italiano.
 
 PRIMO PASSO · SCEGLI UNA CAPACITÀ DIMOSTRABILE
 
